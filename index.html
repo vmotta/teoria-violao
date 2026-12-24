@@ -80,6 +80,19 @@ input[type=range]{accent-color:var(--acc2)}
 .dcell.scaleNote{background:#123a4d;color:#bfe9ff;font-size:.82rem;cursor:pointer;border:1px dashed var(--acc3)}
 .dcell[data-midi]{cursor:pointer}
 optgroup{color:var(--acc)}
+
+.balao{position:relative;background:#1e2a3a;border:2px solid #4cc9f0;border-radius:18px;padding:1rem 1.1rem;margin:1rem 0;font-size:1.05rem}
+.balao:after{content:"";position:absolute;left:44px;bottom:-16px;border:8px solid transparent;border-top-color:#4cc9f0}
+.balao b{color:#ffd166}
+.prof{display:flex;gap:1rem;align-items:flex-end;margin:.4rem 0}
+.prof .avatar{font-size:3rem;line-height:1}
+.guiaTopo{background:#14141c;border:2px solid #ffd166;border-radius:16px;padding:1rem;margin:0 0 1.2rem}
+.guiaTopo h3{margin-top:0;color:#ffd166}
+.passosVisuais{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
+.passoV{flex:1;min-width:150px;background:#1e1e28;border:2px solid #33334a;border-radius:14px;padding:.8rem;text-align:center}
+.passoV .num{display:inline-flex;width:38px;height:38px;border-radius:50%;background:#ef476f;color:#fff;font-weight:800;align-items:center;justify-content:center;font-size:1.2rem}
+.passoV .ico{font-size:2rem;display:block;margin:.3rem 0}
+.ilustra{text-align:center;margin:.6rem 0}
 .didactic{margin-top:1.2rem}.didactic hr{border:1px solid var(--bord);margin:1.2rem 0}.didactic ol li,.didactic ul li{margin:.35rem 0}
 @media(max-width:640px){html{font-size:19px}header h1{font-size:1.4rem}section{padding:.9rem}}
 
@@ -1078,7 +1091,50 @@ check:["Tenho horário fixo de estudo","Gravo e comparo minha evolução"],
 quiz:[["Ordem certa da trilha?",["Braço → intervalos → acordes → campo","Samba → braço → ouvido","Escalas antes das notas"],0,"Base antes de aplicação."],["20 min todo dia ou 2h no domingo?",["20 min todo dia","2h no domingo","Tanto faz"],0,"Constância fixa."]],
 next:"Volte ao braço e suba o nível de cada exercício."}
 };
+
+/* GUIA_VISUAL: camada didática visual em todas as lições */
+const GUIA_VISUAL={
+ braco:["O braço é um mapa de ruas","Cada corda é uma rua e cada casa é um número. Quem conhece o mapa nunca se perde.","🎸","Ache as notas naturais da 6ª corda","Use as oitavas para pular de rua","Diga o nome em voz alta ao tocar"],
+ escalas:["Escala é uma escada de notas","Os degraus têm tamanhos: tom (degrau grande) e meio tom (degrau pequeno). A fórmula da escada decide o clima.","🪜","Escolha a tônica","Siga a fórmula de tons e semitons","Toque subindo e descendo dizendo os graus"],
+ caged:["CAGED são 5 peças de quebra-cabeça","As formas C, A, G, E e D se encaixam e cobrem o braço inteiro, sem buraco.","🧩","Monte uma forma","Ache as tônicas dentro dela","Deslize para a próxima forma"],
+ acordes:["Acorde é um sanduíche de notas","A fundamental é o pão de baixo, a terça decide o sabor (maior ou menor) e a quinta sustenta.","🥪","Comece pela fundamental","Some a terça: maior ou menor?","Some quinta e sétima"],
+ campo:["Campo harmônico é uma família","Sete acordes moram na mesma casa (a tonalidade). Cada um tem um papel: repousar, andar ou pedir volta.","🏠","Escolha a tonalidade","Monte um acorde por grau","Ouça quem repousa e quem pede"],
+ ciclo:["O ciclo é uma roda-gigante","Cada casa da roda é uma tonalidade. Andar no sentido horário soma um sustenido; ao contrário, um bemol.","🎡","Clique numa nota da roda","Veja a família dela (campo)","Ande uma quinta ou uma quarta"],
+ intervalos:["Intervalo é a distância entre duas notas","Como medir passos: meio tom é um passo curto, a oitava é voltar para casa um andar acima.","📏","Ouça as duas notas","Conte os semitons","Associe ao começo de uma música conhecida"],
+ ouvido:["Ouvido se treina como músculo","Pouco todo dia: ouvir, cantar de volta e só depois tocar. Cantar é o segredo.","👂","Ouça o som","Cante de volta","Confira no violão"],
+ samba:["Samba é conversa entre baixo e batida","O polegar marca o coração (tempos 1 e 2) e os dedos respondem no contratempo.","🥁","Marque 1 e 2 com o polegar","Some o abafado","Aplique numa música do Jorge Aragão"],
+ musicas:["Música é a teoria com nome e sobrenome","Cada música junta tudo: batida, acordes, campo e forma. Aprenda uma por vez, inteira.","🎵","Ouça marcando os tempos","Toque a progressão devagar","Some a batida por último"],
+ progresso:["Progresso é escada, não elevador","Um degrau por semana, registrado. O que você anota, você repete; o que repete, fixa.","📈","Marque o que estudou","Anote o andamento do metrônomo","Revise a semana no domingo"],
+ arpejos:["Arpejo é o acorde desfilando","Em vez de todas as notas juntas, elas passam uma a uma, como um desfile.","🎺","Monte o acorde","Toque nota por nota","Mire nas notas do acorde ao frasear"],
+ sambadidatico:["Samba didático: tudo junto, devagar","Batida, acordes, teoria e Jorge Aragão no mesmo lugar, explicado como para 12 anos.","🎤","Faça um exercício por vez","Leia a explicação simples","Aplique na música"],
+ exerciciosbraco:["O braço se decora por bairros","Uma região por semana, com padrões que se repetem. Cinco minutos por dia vencem uma hora no domingo.","🗺️","Escolha uma região","Ache as notas clicando","Repita o padrão na ordem"],
+ pentablues:["Pentatônica é o atalho que funciona","Cinco notas escolhidas a dedo: quase nenhuma briga com o acorde. A escala de blues soma uma nota temperada, a blue note, que dá o choro.","🎷","Escolha a tônica e o tipo","Veja a caixinha no braço","Toque fraseando, com pausas"],
+ metododidatico:["Aprender é entrar na piscina","Olhar a foto não ensina a nadar: um pouco todo dia, tentando lembrar antes de olhar.","🏊","Siga a trilha de 20 minutos","Responda os flashcards em voz alta","Explique de volta no fim"]
+};
+function ilustracaoSVG(ico){
+ return `<svg viewBox="0 0 320 90" style="max-width:340px;width:100%" role="img" aria-label="ilustração da lição">
+ <rect x="10" y="25" width="300" height="42" rx="8" fill="#2a1f16" stroke="#ffd166" stroke-width="2"/>
+ ${[0,1,2,3,4,5].map(i=>`<line x1="10" y1="${31+i*6.5}" x2="310" y2="${31+i*6.5}" stroke="#c9c9d6" stroke-width="1"/>`).join("")}
+ ${[60,110,160,210,260].map(x=>`<line x1="${x}" y1="25" x2="${x}" y2="67" stroke="#ffd166" stroke-width="2"/>`).join("")}
+ <circle cx="85" cy="46" r="11" fill="#ef476f"/><circle cx="185" cy="40" r="11" fill="#06d6a0"/><circle cx="235" cy="52" r="11" fill="#4cc9f0"/>
+ <text x="160" y="18" text-anchor="middle" font-size="26">${ico}</text></svg>`;
+}
+function guiaVisual(m,el){
+ const g=GUIA_VISUAL[m.id];if(!g)return;
+ const div=document.createElement("div");div.className="guiaTopo";
+ div.innerHTML=`<h3>👨‍🏫 Comece por aqui — explicação simples</h3>
+ <div class="ilustra">${ilustracaoSVG(g[2])}</div>
+ <div class="prof"><div class="avatar">🎸</div><div class="balao" style="flex:1"><b>${g[0]}.</b> ${g[1]}</div></div>
+ <div class="passosVisuais">
+  <div class="passoV"><span class="num">1</span><span class="ico">👀</span><b>Veja</b><br>${g[3]}</div>
+  <div class="passoV"><span class="num">2</span><span class="ico">🖐️</span><b>Faça</b><br>${g[4]}</div>
+  <div class="passoV"><span class="num">3</span><span class="ico">👂</span><b>Ouça e confira</b><br>${g[5]}</div>
+ </div>
+ <div class="balao">💬 <b>Regra de ouro desta lição:</b> devagar e certo vence rápido e errado. Se travou, volte um passo — é assim que se aprende, não é sinal de fraqueza.</div>`;
+ el.insertBefore(div,el.firstChild);
+}
 function appendDidactic(m,el){
+ guiaVisual(m,el);
  const d=DID[m.id];if(!d)return;
  const sec=document.createElement("div");sec.className="didactic";
  let h=`<hr><h3>🎯 Para que serve</h3><p class="lead">${d.serve}</p>`;
@@ -1644,6 +1700,131 @@ module("metododidatico","D · Método de estudo",el=>{
    });
  }
  drawMix();
+});
+
+
+/* PENTATÔNICA E ESCALA DE BLUES */
+module("pentablues","P · Pentatônica e Blues",el=>{
+ el.innerHTML=`<h2>Pentatônica e escala de blues</h2>
+ <p class="lead">A <b>pentatônica</b> é a escala de 5 notas mais usada do mundo: quase nenhuma nota briga com o acorde, por isso ela é a porta de entrada do improviso. A <b>escala de blues</b> é a pentatônica menor mais uma nota temperada, a <b>blue note</b> (♭5), que dá o choro e a tensão do blues — e tempera o samba também.</p>
+ <div class="kid"><b>Explicando fácil, como para 12 anos:</b> imagine uma caixa de lápis com só 5 cores que combinam entre si — qualquer desenho sai bonito. A blue note é um lápis de cor estranha: usado rapidinho, de passagem, deixa o desenho com emoção.</div>
+ <div class="controls">
+  <label>Tônica <select id="pbRoot"></select></label>
+  <label>Tipo <select id="pbTipo">
+   <option value="menor">Pentatônica menor (1 ♭3 4 5 ♭7)</option>
+   <option value="maior">Pentatônica maior (1 2 3 5 6)</option>
+   <option value="blues">Escala de blues (1 ♭3 4 ♭5 5 ♭7)</option>
+  </select></label>
+  <label>Posição (caixinha) <select id="pbPos">
+   <option value="0">Posição 1 (tônica na 6ª corda)</option>
+   <option value="1">Posição 2</option>
+   <option value="2">Posição 3</option>
+   <option value="3">Posição 4</option>
+   <option value="4">Posição 5</option>
+   <option value="todas">Braço inteiro (todas as posições)</option>
+  </select></label>
+  <button class="act" id="pbPlay">▶ Ouvir a escala</button>
+  <button class="sec" id="pbLick">▶ Ouvir frase de exemplo</button>
+ </div>
+ <p id="pbInfo" class="lead"></p>
+ <div class="board" id="pbBoard"></div>
+ <div class="grid">
+ <div class="box"><b>Como nasce a pentatônica menor</b><br>É a escala menor natural sem o 2º e o 6º graus — justamente as notas que mais brigam. Sobram 1 ♭3 4 5 ♭7. Em Mi menor: Mi Sol Lá Si Ré.</div>
+ <div class="box"><b>Como nasce a pentatônica maior</b><br>É a escala maior sem o 4º e o 7º graus: 1 2 3 5 6. É a mesma caixinha da menor relativa — Sol maior pentatônica = Mi menor pentatônica, muda a tônica.</div>
+ <div class="box"><b>A blue note (♭5)</b><br>Entre o 4 e o 5 mora a nota do choro. Regra de ouro: <b>não pare nela</b> — passe por ela deslizando ou com bend, resolvendo no 4 ou no 5. Parada, ela soa desafinada; de passagem, soa blues.</div>
+ <div class="box"><b>Bend e vibrato</b><br>Na pentatônica, empurrar a corda (bend) da ♭3 até a 3ª maior é o gesto clássico do blues. Comece com meio tom, conferindo a afinação com a nota de destino tocada antes.</div>
+ <div class="box"><b>Frasear é conversar</b><br>Não toque a escala inteira sem parar: toque 3–4 notas, respire (pausa), responda com outras 3–4. Pergunta e resposta — como numa conversa, e como o Jorge Aragão canta: frase curta, respiro, resposta.</div>
+ <div class="box"><b>No samba</b><br>Use a pentatônica maior sobre o I e a menor sobre o ii–V para enfeitar a harmonia entre um acorde e outro, sem sair da batida. A blue note de passagem tempera a baixaria.</div>
+ </div>
+ <h3>Passo a passo para estudar</h3>
+ <ol>
+ <li><b>Semana 1:</b> posição 1 em Mi menor e Lá menor, subindo e descendo com metrônomo lento, dizendo o nome das notas.</li>
+ <li><b>Semana 2:</b> mesma caixinha em outras tônicas (deslize o desenho), e a blue note de passagem entre 4 e 5.</li>
+ <li><b>Semana 3:</b> posições 2 e 3, conectando com a 1 sem olhar para a mão.</li>
+ <li><b>Semana 4:</b> frasear sobre uma progressão ii–V–I e sobre uma música do Jorge Aragão, gravando e ouvindo de volta.</li>
+ </ol>`;
+ const $=id=>el.querySelector(id);
+ const rootSel=$("#pbRoot");
+ rootSel.innerHTML=NOTES.map((n,i)=>`<option value="${i}">${n}</option>`).join("");
+ rootSel.value=4; // Mi
+ const FORMULAS={menor:{iv:[0,3,5,7,10],graus:["1","♭3","4","5","♭7"]},
+                 maior:{iv:[0,2,4,7,9],graus:["1","2","3","5","6"]},
+                 blues:{iv:[0,3,5,6,7,10],graus:["1","♭3","4","♭5","5","♭7"]}};
+ // caixinhas da pentatônica menor (deslocamentos por corda a partir da tônica na 6ª)
+ const BOXES=[
+  {6:[0,3],5:[0,2],4:[0,2],3:[0,2],2:[0,3],1:[0,3]},
+  {6:[3,5],5:[2,5],4:[2,5],3:[2,4],2:[3,5],1:[3,5]},
+  {6:[5,7],5:[5,7],4:[5,7],3:[4,7],2:[5,8],1:[5,7]},
+  {6:[7,10],5:[7,10],4:[7,9],3:[7,9],2:[8,10],1:[7,10]},
+  {6:[10,12],5:[10,12],4:[9,12],3:[9,12],2:[10,12],1:[10,12]}
+ ];
+ const OPEN={6:4,5:9,4:2,3:7,2:11,1:4};
+ const BASE={6:40,5:45,4:50,3:55,2:59,1:64};
+ function rootFret(root){ // casa da tônica na 6ª corda (0..11)
+   return ((root-OPEN[6])%12+12)%12;
+ }
+ function draw(){
+   const root=+rootSel.value,tipo=$("#pbTipo").value,pos=$("#pbPos").value;
+   const f=FORMULAS[tipo];
+   const notas=f.iv.map((x,i)=>`${f.graus[i]}=${pcName(root+x)}`).join(" · ");
+   $("#pbInfo").innerHTML=`<b>${pcName(root)} ${tipo==="blues"?"blues":"pentatônica "+tipo}</b> — ${notas}${tipo==="blues"?' · a <b>♭5 ('+pcName(root+6)+')</b> é a blue note, em rosa':""}`;
+   const rf=rootFret(root);
+   // conjunto de casas a mostrar
+   let cells={};
+   if(pos==="todas"){
+     for(let st=6;st>=1;st--)for(let fr=0;fr<=15;fr++){
+       const pc=(OPEN[st]+fr)%12,rel=((pc-root)%12+12)%12;
+       if(f.iv.includes(rel))cells[st+"-"+fr]={pc,rel};
+     }
+   }else{
+     const box=BOXES[+pos];
+     // para maior, a caixinha é a da menor relativa (tônica 3 casas abaixo na 6ª)
+     const base=tipo==="maior"?rf-3:rf;
+     for(let st=6;st>=1;st++)(box[st]||[]).forEach(off=>{
+       let fr=base+off; if(fr<0)fr+=12;
+       const pc=(OPEN[st]+fr)%12,rel=((pc-root)%12+12)%12;
+       cells[st+"-"+fr]={pc,rel};
+     });
+     if(tipo==="blues"){ // blue notes dentro da região da caixinha
+       const frs=Object.keys(cells).map(k=>+k.split("-")[1]);
+       const lo=Math.min(...frs),hi=Math.max(...frs);
+       for(let st=6;st>=1;st--)for(let fr=lo;fr<=hi;fr++){
+         const pc=(OPEN[st]+fr)%12,rel=((pc-root)%12+12)%12;
+         if(rel===6)cells[st+"-"+fr]={pc,rel};
+       }
+     }
+   }
+   const frs=Object.keys(cells).map(k=>+k.split("-")[1]);
+   const lo=Math.max(0,Math.min(...frs)-0),hi=Math.min(15,Math.max(...frs));
+   let h=`<div class="fretboard" style="grid-template-columns:3.2rem repeat(${hi-lo+1},1fr);min-width:${(hi-lo+2)*64}px">`;
+   h+=`<div class="cell head">corda\\casa</div>`;
+   for(let fr=lo;fr<=hi;fr++)h+=`<div class="cell head">${fr}</div>`;
+   for(let st=6;st>=1;st--){
+     h+=`<div class="cell head">${st}ª ${pcName(OPEN[st])}</div>`;
+     for(let fr=lo;fr<=hi;fr++){
+       const c=cells[st+"-"+fr];
+       let cls="cell",label="";
+       if(c){label=pcName(c.pc);cls+=" "+(c.rel===0?"root":(tipo==="blues"&&c.rel===6?"dim":"note"))}
+       h+=`<div class="${cls}" data-st="${st}" data-f="${fr}">${label}</div>`;
+     }
+   }
+   h+="</div>";
+   $("#pbBoard").innerHTML=h;
+   el.querySelectorAll("#pbBoard .cell[data-st]").forEach(c=>c.onclick=()=>playMidi(BASE[+c.dataset.st]+ +c.dataset.f,0,.7));
+ }
+ rootSel.onchange=draw;$("#pbTipo").onchange=draw;$("#pbPos").onchange=draw;
+ $("#pbPlay").onclick=()=>{
+   const root=+rootSel.value,f=FORMULAS[$("#pbTipo").value];
+   const seq=f.iv.concat([12]);
+   seq.forEach((x,i)=>playMidi(52+((root+x)%12)+(root+x>=12?12:0),i*.34,.55));
+ };
+ $("#pbLick").onclick=()=>{
+   const root=+rootSel.value;
+   // frase pergunta-e-resposta na pentatônica menor/blues
+   const frase=[12,10,7,10, 12,15,12,10,7,5,3,0];
+   frase.forEach((x,i)=>playMidi(52+((root+x)%12)+(root+x>=12?12:0),i*.3+(i>=4?.45:0),.5));
+ };
+ draw();
 });
 
 /* NAVEGAÇÃO */
