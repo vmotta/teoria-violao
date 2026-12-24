@@ -1375,6 +1375,172 @@ E|----3----2--------x---|
  renderQuiz();
 });
 
+
+/* EXERCÍCIOS INTERATIVOS POR REGIÃO DO BRAÇO */
+module("exerciciosbraco","E · Exercícios do braço",el=>{
+ el.innerHTML=`<h2>Exercícios interativos por região do braço</h2>
+ <p class="lead">Para gravar o braço rápido, o segredo é <b>padrão + repetição curta</b>: uma região por vez, sempre com o mesmo desenho, até o olho reconhecer sem pensar. Escolha a região e o exercício.</p>
+ <div class="kid"><b>Explicando fácil, como para 12 anos:</b> o braço é uma rua comprida dividida em bairros. Em vez de decorar a rua inteira de uma vez, você decora um bairro por semana — e os desenhos (padrões) se repetem de bairro em bairro, só mudam de casa.</div>
+ <div class="controls">
+  <label>Região:
+   <select id="exReg">
+    <option value="0-4">Região 1 · casas 0–4 (acordes abertos)</option>
+    <option value="5-8">Região 2 · casas 5–8 (pestanas)</option>
+    <option value="9-12">Região 3 · casas 9–12 (oitava)</option>
+    <option value="12-15">Região 4 · casas 12–15 (agudos)</option>
+    <option value="0-15">Braço inteiro · casas 0–15</option>
+   </select></label>
+  <label>Exercício:
+   <select id="exTipo">
+    <option value="ache">1 · Ache a nota (clique onde ela mora)</option>
+    <option value="padrao">2 · Padrão pentatônico (veja, ouça e repita)</option>
+    <option value="tres">3 · Padrão 3 notas por corda (escala maior)</option>
+    <option value="oitavas">4 · Oitavas (ache a mesma nota em outra corda)</option>
+   </select></label>
+  <button class="act" id="exNovo">Novo desafio</button>
+  <button class="sec" id="exOuvir">▶ Ouvir o padrão</button>
+ </div>
+ <p id="exMsg" class="lead"></p>
+ <p class="small">Pontos: <b id="exScore">0</b> · Sequência de acertos: <b id="exStreak">0</b> · Tempo do desafio: <b id="exTime">—</b></p>
+ <div class="board" id="exBoard"></div>
+ <div class="grid">
+ <div class="box"><b>Como usar para gravar rápido</b><br>5 minutos por dia numa região só. Primeiro o exercício 1 (ache a nota) até acertar sem pensar; depois os padrões 2 e 3 tocando junto com o metrônomo; o 4 conecta as regiões pelas oitavas.</div>
+ <div class="box"><b>Padrões que se repetem</b><br>A caixinha pentatônica tem o mesmo desenho em qualquer casa — muda só a tônica. O padrão de 3 notas por corda também: aprendeu um, aprendeu todos, é só deslizar.</div>
+ <div class="box"><b>Notas de referência</b><br>Casas com marcação (3, 5, 7, 9, 12) são suas placas de rua. Na 6ª e 1ª cordas: casa 3=Sol, 5=Lá, 7=Si, 8=Dó, 10=Ré, 12=Mi. Na 5ª: 3=Dó, 5=Ré, 7=Mi, 8=Fá, 10=Sol, 12=Lá.</div>
+ </div>`;
+ const OPEN={6:4,5:9,4:2,3:7,2:11,1:4}; // Mi Lá Ré Sol Si Mi (pc)
+ let score=0,streak=0,target=null,seq=[],seqPos=0,t0=null,timerInt=null,pattern=[];
+ const $=id=>el.querySelector(id);
+ function reg(){const[a,b]=$("#exReg").value.split("-").map(Number);return[a,b]}
+ function cells(){
+   const[a,b]=reg();const list=[];
+   for(let st=6;st>=1;st--)for(let f=a;f<=b;f++)list.push({st,f,pc:(OPEN[st]+f)%12,midi:40+(6-st)*5+(st<=2?1:0)+f-(st===6?0:0)});
+   // midi correto: 6ª=Mi2(40) 5ª=Lá2(45) 4ª=Ré3(50) 3ª=Sol3(55) 2ª=Si3(59) 1ª=Mi4(64)
+   const base={6:40,5:45,4:50,3:55,2:59,1:64};
+   list.forEach(c=>c.midi=base[c.st]+c.f);
+   return list;
+ }
+ function drawBoard(highlight){
+   const[a,b]=reg();
+   let h=`<div class="fretboard" style="grid-template-columns:3.2rem repeat(${b-a+1},1fr);min-width:${(b-a+2)*64}px">`;
+   h+=`<div class="cell head">corda\\casa</div>`;
+   for(let f=a;f<=b;f++)h+=`<div class="cell head">${f}${[3,5,7,9,12,15].includes(f)?" ●":""}</div>`;
+   for(let st=6;st>=1;st--){
+     h+=`<div class="cell head">${st}ª ${pcName(OPEN[st])}</div>`;
+     for(let f=a;f<=b;f++){
+       const pc=(OPEN[st]+f)%12;
+       const key=st+"-"+f;
+       let cls="cell",label="";
+       if(highlight&&highlight[key]){cls+=" "+highlight[key].cls;label=highlight[key].label||""}
+       h+=`<div class="${cls}" data-st="${st}" data-f="${f}" data-pc="${pc}">${label}</div>`;
+     }
+   }
+   h+="</div>";
+   $("#exBoard").innerHTML=h;
+   el.querySelectorAll("#exBoard .cell[data-st]").forEach(c=>c.onclick=()=>clickCell(+c.dataset.st,+c.dataset.f,+c.dataset.pc,c));
+ }
+ function msg(t){$("#exMsg").innerHTML=t}
+ function upd(){$("#exScore").textContent=score;$("#exStreak").textContent=streak}
+ function startTimer(){
+   t0=Date.now();clearInterval(timerInt);
+   timerInt=setInterval(()=>{if(t0)$("#exTime").textContent=((Date.now()-t0)/1000).toFixed(1)+"s"},100);
+ }
+ function stopTimer(){if(t0){$("#exTime").textContent=((Date.now()-t0)/1000).toFixed(1)+"s";t0=null;clearInterval(timerInt)}}
+ function novo(){
+   const tipo=$("#exTipo").value,[a,b]=reg();
+   seq=[];seqPos=0;pattern=[];
+   if(tipo==="ache"){
+     const list=cells().filter(c=>c.f>0||a===0);
+     target=list[Math.floor(Math.random()*list.length)];
+     msg(`🎯 <b>Ache a nota ${pcName(target.pc)}</b> na região das casas ${a}–${b}. Clique numa casa onde ela mora (qualquer corda vale!).`);
+     drawBoard(null);startTimer();
+   }else if(tipo==="oitavas"){
+     const list=cells().filter(c=>c.f>=a&&c.f<=b);
+     target=list[Math.floor(Math.random()*list.length)];
+     const hl={};hl[target.st+"-"+target.f]={cls:"root",label:pcName(target.pc)};
+     msg(`🎯 A nota marcada é <b>${pcName(target.pc)}</b> (${target.st}ª corda, casa ${target.f}). <b>Clique na mesma nota em outra corda</b>, dentro da região.`);
+     drawBoard(hl);startTimer();
+   }else{
+     // padrão: pentatônica menor (caixinha) ou 3 notas por corda (maior), tônica na 6ª corda no início da região
+     const rootFret=a===0?0:a;
+     const rootPc=(OPEN[6]+rootFret)%12;
+     const shape=tipo==="padrao"
+       ?{6:[0,3],5:[0,2],4:[0,2],3:[0,2],2:[0,3],1:[0,3]}   // pentatônica menor, 2 notas/corda
+       :{6:[0,2,4],5:[0,2,4],4:[1,3,4],3:[1,3,4],2:[2,4,5],1:[2,4,5]}; // maior 3 notas/corda (aprox. padrão)
+     const hl={};pattern=[];
+     [6,5,4,3,2,1].forEach(st=>{
+       shape[st].forEach(off=>{
+         const f=rootFret+off;
+         if(f<0||f>15)return;
+         const pc=(OPEN[st]+f)%12;
+         pattern.push({st,f,pc,midi:{6:40,5:45,4:50,3:55,2:59,1:64}[st]+f});
+         hl[st+"-"+f]={cls:pc===rootPc?"root":"note",label:pcName(pc)};
+       });
+     });
+     // região do desenho pode passar da região escolhida: redesenha com faixa do padrão
+     const oldReg=$("#exReg").value;
+     drawPatternBoard(hl,rootFret,rootFret+5);
+     seq=pattern.slice();seqPos=0;
+     msg(`🎸 <b>${tipo==="padrao"?"Padrão pentatônico menor":"Padrão de 3 notas por corda (escala maior)"}</b> a partir da casa ${rootFret} (tônica ${pcName(rootPc)}, em rosa). Clique em <b>▶ Ouvir o padrão</b> para escutar, depois <b>repita clicando nas casas na ordem</b>, da 6ª para a 1ª corda.`);
+     startTimer();
+   }
+   upd();
+ }
+ function drawPatternBoard(hl,a,b){
+   let h=`<div class="fretboard" style="grid-template-columns:3.2rem repeat(${b-a+1},1fr);min-width:${(b-a+2)*64}px">`;
+   h+=`<div class="cell head">corda\\casa</div>`;
+   for(let f=a;f<=b;f++)h+=`<div class="cell head">${f}</div>`;
+   for(let st=6;st>=1;st--){
+     h+=`<div class="cell head">${st}ª ${pcName(OPEN[st])}</div>`;
+     for(let f=a;f<=b;f++){
+       const pc=(OPEN[st]+f)%12,key=st+"-"+f;
+       let cls="cell",label="";
+       if(hl[key]){cls+=" "+hl[key].cls;label=hl[key].label||""}
+       h+=`<div class="${cls}" data-st="${st}" data-f="${f}" data-pc="${pc}">${label}</div>`;
+     }
+   }
+   h+="</div>";
+   $("#exBoard").innerHTML=h;
+   el.querySelectorAll("#exBoard .cell[data-st]").forEach(c=>c.onclick=()=>clickCell(+c.dataset.st,+c.dataset.f,+c.dataset.pc,c));
+ }
+ function clickCell(st,f,pc,cellEl){
+   const tipo=$("#exTipo").value;
+   const base={6:40,5:45,4:50,3:55,2:59,1:64};
+   playMidi(base[st]+f,0,.7);
+   if(tipo==="ache"){
+     if(pc===target.pc){score+=10;streak++;stopTimer();cellEl.classList.add("third");cellEl.textContent=pcName(pc);
+       msg(`✅ Isso! <b>${pcName(pc)}</b> mora aí (${st}ª corda, casa ${f}). +10 pontos. Clique em <b>Novo desafio</b> para outra nota.`);}
+     else{streak=0;cellEl.classList.add("dim");cellEl.textContent=pcName(pc);
+       msg(`❌ Aí é <b>${pcName(pc)}</b>. Continue procurando o <b>${pcName(target.pc)}</b> — dica: conte a partir da corda solta, cada casa é meio tom.`);}
+   }else if(tipo==="oitavas"){
+     if(pc===target.pc&&st!==target.st){score+=15;streak++;stopTimer();cellEl.classList.add("third");cellEl.textContent=pcName(pc);
+       msg(`✅ Perfeito! Mesma nota <b>${pcName(pc)}</b> em outra corda — é assim que as regiões se conectam. +15 pontos.`);}
+     else if(pc===target.pc){msg(`Essa é a mesma casa marcada. Procure a mesma nota em <b>outra corda</b>.`);}
+     else{streak=0;cellEl.classList.add("dim");cellEl.textContent=pcName(pc);
+       msg(`❌ Aí é <b>${pcName(pc)}</b>. A oitava fica 12 casas acima na mesma corda, ou 2 cordas abaixo e 2 casas à frente (regra clássica).`);}
+   }else{
+     const exp=seq[seqPos];
+     if(exp&&st===exp.st&&f===exp.f){
+       seqPos++;cellEl.classList.add("third");
+       if(seqPos>=seq.length){score+=30;streak++;stopTimer();
+         msg(`🏆 Padrão completo, sem errar a ordem! +30 pontos. Agora toque no violão de verdade, subindo e descendo, com metrônomo lento.`);}
+       else msg(`✔ ${seqPos} de ${seq.length}. Continue o padrão...`);
+     }else{streak=0;seqPos=0;msg(`❌ Fora da ordem — o padrão recomeça. Ouça de novo com <b>▶ Ouvir o padrão</b> e repita devagar.`);}
+   }
+   upd();
+ }
+ $("#exNovo").onclick=novo;
+ $("#exReg").onchange=novo;
+ $("#exTipo").onchange=novo;
+ $("#exOuvir").onclick=()=>{
+   if(pattern.length){pattern.forEach((n,i)=>playMidi(n.midi,i*.32,.5));
+     msg(`▶ Ouvindo o padrão (${pattern.length} notas). Agora repita clicando na ordem, da 6ª para a 1ª corda.`);}
+   else if(target){playMidi({6:40,5:45,4:50,3:55,2:59,1:64}[target.st]+target.f,0,1);
+     msg(`▶ Essa é a nota <b>${pcName(target.pc)}</b>. Agora ache onde ela mora no braço.`);}
+ };
+ novo();
+});
+
 /* NAVEGAÇÃO */
 const nav=document.getElementById("nav"),main=document.getElementById("main");
 MODULES.forEach((m,i)=>{
