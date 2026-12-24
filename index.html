@@ -82,6 +82,25 @@ input[type=range]{accent-color:var(--acc2)}
 optgroup{color:var(--acc)}
 .didactic{margin-top:1.2rem}.didactic hr{border:1px solid var(--bord);margin:1.2rem 0}.didactic ol li,.didactic ul li{margin:.35rem 0}
 @media(max-width:640px){html{font-size:19px}header h1{font-size:1.4rem}section{padding:.9rem}}
+
+.kid{background:#12261A;border:2px dashed #2E7D4F;border-radius:14px;padding:16px 18px;margin:14px 0}
+.kid b{color:#7BE0A3}
+.tab{font-family:ui-monospace,Consolas,monospace;font-size:1.0rem;line-height:1.35;background:#0B0B0D;border:2px solid #2E2E38;border-radius:12px;padding:16px;overflow-x:auto;white-space:pre;margin:14px 0}
+.diagrams{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0}
+.diagram{background:#0B0B0D;border:2px solid #2E2E38;border-radius:14px;padding:12px;text-align:center}
+.diagram b{font-size:1.3rem}
+.staff{background:#F5F5F0;border-radius:12px;padding:10px;margin:14px 0;overflow-x:auto}
+.pattern{font-family:ui-monospace,Consolas,monospace;font-size:1.25rem;letter-spacing:.1em;background:#0B0B0D;border-radius:12px;padding:16px;text-align:center;margin:14px 0}
+.chords{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.chord{background:#0B0B0D;border:2px solid #F2B705;border-radius:14px;padding:14px 18px;text-align:center;min-width:110px}
+.chord b{font-size:1.5rem;display:block}
+.chord span{color:#C9C9C2;font-size:.85em}
+.scard{background:#1e1e28;border:2px solid #333344;border-radius:16px;padding:22px;margin:18px 0}
+.scard.done{border-color:#2E7D4F}
+.scard.locked{opacity:.45}
+.badge{display:inline-block;background:#F2B705;color:#0B0B0D;font-weight:700;border-radius:999px;padding:2px 14px;font-size:.85em;margin-bottom:8px}
+.badge.ok{background:#2E7D4F;color:#fff}
+.small{color:#C9C9C2;font-size:.9em}
 </style>
 </head>
 <body>
@@ -1105,6 +1124,219 @@ module("arpejos","R · Arpejos",el=>{
  });
  el.querySelector("#arpStop").onclick=stopDid;
  draw();
+});
+
+
+/* SAMBA DIDÁTICO COMPLETO (explicação simples, cifras com dedos, tablaturas, partituras, teoria, pentatônica e CAGED) */
+module("sambadidatico","S · Samba didático",el=>{
+ const THEORY_HTML = "<div>\n    <h2>\ud83d\udcda Teoria completa destas pr\u00e1ticas</h2>\n    <p>Tudo o que voc\u00ea tocou nos exerc\u00edcios, explicado passo a passo \u2014 primeiro com uma compara\u00e7\u00e3o simples, depois com o nome t\u00e9cnico. Leia um bloco por vez e volte ao exerc\u00edcio correspondente.</p>\n\n    <h3>1 \u00b7 As notas e as cordas</h3>\n    <div class=\"kid\"><b>Explicando f\u00e1cil, como para 12 anos:</b> as cordas soltas s\u00e3o como os nomes dos moradores de uma rua: cada uma tem um nome fixo. Apertar numa casa \u00e9 o morador andando um passo para a frente \u2014 cada casa sobe meio tom.</div>\n    <div class=\"tab\">Cordas soltas (da mais grossa para a mais fina):\n6\u00aa corda: Mi (E)    3\u00aa corda: Sol (G)\n5\u00aa corda: L\u00e1 (A)    2\u00aa corda: Si (B)\n4\u00aa corda: R\u00e9 (D)    1\u00aa corda: Mi (E)\n\nCasas de refer\u00eancia (notas naturais):\n6\u00aa corda: casa 1=F\u00e1 \u00b7 3=Sol \u00b7 5=L\u00e1 \u00b7 7=Si \u00b7 8=D\u00f3 \u00b7 10=R\u00e9 \u00b7 12=Mi\n5\u00aa corda: casa 2=Si \u00b7 3=D\u00f3 \u00b7 5=R\u00e9 \u00b7 7=Mi \u00b7 8=F\u00e1 \u00b7 10=Sol \u00b7 12=L\u00e1</div>\n    <p><b>Teoria:</b> entre uma casa e a vizinha h\u00e1 <b>meio tom</b> (semitom), a menor dist\u00e2ncia da m\u00fasica ocidental. Dois meios-tons = <b>1 tom</b>. As notas naturais s\u00e3o D\u00f3 R\u00e9 Mi F\u00e1 Sol L\u00e1 Si; entre Mi\u2013F\u00e1 e Si\u2013D\u00f3 h\u00e1 s\u00f3 meio tom, entre as outras h\u00e1 1 tom. \u00c9 por isso que a 6\u00aa corda vai Mi (solta) \u2192 F\u00e1 (casa 1) \u2192 F\u00e1# (casa 2) \u2192 Sol (casa 3).</p>\n\n    <h3>2 \u00b7 A escala maior de Sol (a \"rua\" do nosso samba)</h3>\n    <div class=\"kid\"><b>Explicando f\u00e1cil, como para 12 anos:</b> escala \u00e9 uma escada de 7 degraus que sempre sobe no mesmo desenho: degrau grande, grande, pequeno, grande, grande, grande, pequeno. Mudando a rua (a nota inicial), o desenho continua igual.</div>\n    <div class=\"pattern\">Sol \u00b7 L\u00e1 \u00b7 Si \u00b7 D\u00f3 \u00b7 R\u00e9 \u00b7 Mi \u00b7 F\u00e1# \u00b7 Sol</div>\n    <div class=\"tab\">Escala de Sol maior numa corda s\u00f3 (6\u00aa corda):\nE|--0--2--4--5--7--9--11--12--|\n    Sol L\u00e1 Si D\u00f3 R\u00e9 Mi F\u00e1# Sol\n    T   T  ST  T  T  T   ST     (T=tom, ST=meio tom)</div>\n    <p><b>Teoria:</b> a f\u00f3rmula da escala maior \u00e9 <b>T\u2013T\u2013ST\u2013T\u2013T\u2013T\u2013ST</b>. Em Sol, ela pede F\u00e1# (e n\u00e3o F\u00e1 natural) \u2014 \u00e9 a \u00fanica nota alterada do tom de Sol maior. Todos os acordes dos exerc\u00edcios nascem destas 7 notas.</p>\n\n    <h3>3 \u00b7 Como nasce um acorde (tr\u00edades e t\u00e9trades)</h3>\n    <div class=\"kid\"><b>Explicando f\u00e1cil, como para 12 anos:</b> acorde \u00e9 empilhar notas pulando uma de cada vez, como montar uma torre com pe\u00e7as alternadas da escada: pega o degrau 1, pula o 2, pega o 3, pula o 4, pega o 5. Com 3 pe\u00e7as \u00e9 tr\u00edade; com a 4\u00aa pe\u00e7a (o degrau 7) vira t\u00e9trade \u2014 o som \"chique\" do samba e da bossa.</div>\n    <div class=\"tab\">Gmaj7 = Sol + Si + R\u00e9 + F\u00e1#   (1 \u00b7 3 \u00b7 5 \u00b7 7)\nAm7   = L\u00e1 + D\u00f3 + Mi + Sol    (1 \u00b7 \u266d3 \u00b7 5 \u00b7 \u266d7)\nD7    = R\u00e9 + F\u00e1# + L\u00e1 + D\u00f3   (1 \u00b7 3 \u00b7 5 \u00b7 \u266d7)\nCmaj7 = D\u00f3 + Mi + Sol + Si   (1 \u00b7 3 \u00b7 5 \u00b7 7)</div>\n    <p><b>Teoria:</b> o que muda o \"humor\" do acorde \u00e9 a <b>ter\u00e7a</b> (3 = maior, alegre; \u266d3 = menor, melanc\u00f3lico) e a <b>s\u00e9tima</b> (7 = maj7, suave e repousado; \u266d7 = dominante/menor, tenso e pedindo movimento). Por isso Gmaj7 e Cmaj7 soam como \"casa\", Am7 soa introspectivo e D7 soa como pergunta esperando resposta.</p>\n\n    <h3>4 \u00b7 Campo harm\u00f4nico: a fam\u00edlia de acordes do tom</h3>\n    <div class=\"kid\"><b>Explicando f\u00e1cil, como para 12 anos:</b> cada degrau da escada gera um acorde da fam\u00edlia. S\u00e3o 7 irm\u00e3os, cada um com seu temperamento: uns s\u00e3o a casa, uns s\u00e3o a rua, uns s\u00e3o a porta pedindo para entrar.</div>\n    <div class=\"tab\">Tom de Sol maior \u2014 campo harm\u00f4nico (t\u00e9trades):\nGrau:  I      ii     iii    IV     V      vi     vii\u00b0\nAcorde:Gmaj7  Am7    Bm7    Cmaj7  D7     Em7    F#m7(b5)\nFun\u00e7\u00e3o:repouso movimento movimento repouso tens\u00e3o movimento tens\u00e3o</div>\n    <p><b>Teoria:</b> letras mai\u00fasculas = acorde maior; min\u00fasculas = menor; \u00b0 = diminuto (meio-diminuto na t\u00e9trade). As tr\u00eas <b>fun\u00e7\u00f5es</b>: <b>t\u00f4nica</b> (I, vi \u2014 repouso), <b>subdominante</b> (ii, IV \u2014 movimento/afastamento) e <b>dominante</b> (V, vii\u00b0 \u2014 tens\u00e3o que resolve na t\u00f4nica). A progress\u00e3o dos exerc\u00edcios, <b>ii\u2013V\u2013I</b> (Am7\u2013D7\u2013Gmaj7), \u00e9 a frase mais comum da m\u00fasica popular: afastar \u2192 tensionar \u2192 repousar.</p>\n\n    <h3>5 \u00b7 Por que o D7 \"pede\" o Gmaj7 (o tr\u00edtono)</h3>\n    <div class=\"kid\"><b>Explicando f\u00e1cil, como para 12 anos:</b> dentro do D7 moram duas notas brigadas, F\u00e1# e D\u00f3, que ficam a meio tom de duas notas do Gmaj7. \u00c9 como um el\u00e1stico esticado: quando voc\u00ea troca para o Gmaj7, o el\u00e1stico solta e d\u00e1 aquela sensa\u00e7\u00e3o de al\u00edvio.</div>\n    <div class=\"tab\">D7:    R\u00e9 \u00b7 F\u00e1# \u00b7 L\u00e1 \u00b7 D\u00f3\n                \u2193 meio tom   \u2193 meio tom\nGmaj7: Sol \u00b7 Si \u00b7 R\u00e9 \u00b7 F\u00e1#\n       (F\u00e1# sobe para Sol; D\u00f3 desce para Si)</div>\n    <p><b>Teoria:</b> F\u00e1# e D\u00f3 formam um <b>tr\u00edtono</b> (3 tons), o intervalo mais inst\u00e1vel. Na resolu\u00e7\u00e3o V\u2192I, cada nota do tr\u00edtono anda meio tom para uma nota da t\u00f4nica. Esse \u00e9 o motor de quase toda harmonia tonal \u2014 e a raz\u00e3o de a baixaria funcionar: notas vizinhas (meio tom ou tom) conduzem o ouvido.</p>\n\n    <h3>6 \u00b7 Ritmo: compasso 2/4, s\u00edncope e o abafado</h3>\n    <div class=\"kid\"><b>Explicando f\u00e1cil, como para 12 anos:</b> compasso \u00e9 uma caixinha onde cabem 2 palmas por vez: 1-2, 1-2. No samba, a gra\u00e7a \u00e9 bater um pouquinho \"fora do lugar esperado\" \u2014 isso se chama s\u00edncope, e \u00e9 o que faz o balan\u00e7o em vez de uma marcha certinha.</div>\n    <div class=\"tab\">Contagem:    1    e    2    e    | 1    e    2    e\nBatida:      grave abafa agudo abafa | grave abafa agudo abafa\n             \u2193     \u270b    \u2191     \u270b</div>\n    <p><b>Teoria:</b> o samba \u00e9 em <b>2/4</b> (dois tempos de sem\u00ednima por compasso). O baixo marca o tempo 1; o acorde abafado acentua o contratempo, criando a <b>s\u00edncope</b> caracter\u00edstica. O abafado (percuss\u00e3o com a palma/cordas mortas) funciona como o tamborim: n\u00e3o tem nota, tem ritmo. Andamento t\u00edpico de estudo: 56\u201372 BPM; samba tocado costuma ficar entre 90\u2013110 BPM no metr\u00f4nomo em 2/4.</p>\n\n    <h3>7 \u00b7 Como ler cifra, tablatura e partitura</h3>\n    <div class=\"kid\"><b>Explicando f\u00e1cil, como para 12 anos:</b> s\u00e3o tr\u00eas jeitos de escrever a mesma m\u00fasica: a cifra \u00e9 o nome do acorde (o apelido da casinha), a tablatura \u00e9 o mapa dos dedos (qual corda, qual casa) e a partitura \u00e9 o desenho das notas para qualquer instrumento ler.</div>\n    <div class=\"tab\">Cifra:      | Am7 | D7 | Gmaj7 |   \u2192 qual acorde, em qual compasso\nTablatura:  e|--0--  (1\u00aa corda, casa 0 = solta)\n            B|--1--  (2\u00aa corda, casa 1)\n            G|--0--  (3\u00aa corda solta)      \u2192 onde p\u00f4r os dedos\n            D|--2--  (4\u00aa corda, casa 2)\n            A|--0--  (5\u00aa corda solta)\n            E|--x--  (6\u00aa corda n\u00e3o toca)   = Am7\nPartitura:  notas no pentagrama (5 linhas) \u2192 qual nota e quanto dura</div>\n    <p><b>Teoria:</b> na tablatura, as 6 linhas s\u00e3o as cordas (a de cima \u00e9 a 1\u00aa, a mais fina) e os n\u00fameros s\u00e3o as casas. Na partitura, a altura da nota no pentagrama diz o nome dela e o desenho (preta/branca, haste, bandeirola) diz a dura\u00e7\u00e3o. A cifra resume a harmonia: letra = nota fundamental (A=L\u00e1, B=Si, C=D\u00f3, D=R\u00e9, E=Mi, F=F\u00e1, G=Sol), \"m\" = menor, \"7\" = s\u00e9tima menor, \"maj7\" = s\u00e9tima maior.</p>\n\n    <h3>8 \u00b7 Baixaria: a teoria da nota de passagem</h3>\n    <div class=\"kid\"><b>Explicando f\u00e1cil, como para 12 anos:</b> entre dois acordes, o baixo pode andar por degraus vizinhos em vez de pular. Se o degrau est\u00e1 na escada do tom, chama nota de passagem diat\u00f4nica; se \u00e9 um degrau \"emprestado\" de fora, \u00e9 crom\u00e1tica \u2014 e cria ainda mais vontade de chegar.</div>\n    <div class=\"tab\">Gmaj7 \u2192 F\u00e1# \u2192 Am7   (F\u00e1# \u00e9 o grau 7 do tom: passagem diat\u00f4nica)\nAm7 \u2192 Sol# \u2192 Am7    (Sol# n\u00e3o \u00e9 do tom: passagem crom\u00e1tica, tens\u00e3o extra)\nD7 \u2192 R\u00e9 (baixo) \u2192 Gmaj7  (o baixo do V resolve na t\u00f4nica Sol)</div>\n    <p><b>Teoria:</b> baixaria \u00e9 <b>condu\u00e7\u00e3o de vozes</b> no baixo: ligar fundamentais por grau conjunto (tom/meio tom) ou por notas do pr\u00f3prio acorde (ter\u00e7a/quinta no baixo = invers\u00f5es). Regra pr\u00e1tica: chegue na fundamental do acorde novo exatamente no tempo 1; a nota de passagem mora no \u00faltimo contratempo do compasso anterior.</p>\n\n\n    <h3>9 \u00b7 Escala pentat\u00f4nica (a escala de 5 notas)</h3>\n    <div class=\"kid\"><b>Explicando f\u00e1cil, como para 12 anos:</b> penta quer dizer cinco. \u00c9 a escala maior tirando as duas notas \"brigadas\" que ficam a meio tom das vizinhas. Sobram 5 notas que combinam com quase tudo \u2014 \u00e9 a escala mais usada para solar, porque \u00e9 dif\u00edcil errar com ela.</div>\n    <p><b>Teoria:</b> a <b>pentat\u00f4nica maior</b> de Sol \u00e9 Sol\u2013L\u00e1\u2013Si\u2013R\u00e9\u2013Mi (graus 1, 2, 3, 5, 6 da escala maior; saem o 4 e o 7). A <b>pentat\u00f4nica menor</b> de Mi \u00e9 Mi\u2013Sol\u2013L\u00e1\u2013Si\u2013R\u00e9 (1, \u266d3, 4, 5, \u266d7) \u2014 repare: <b>as mesmas 5 notas</b>! Sol maior e Mi menor s\u00e3o tons relativos, ent\u00e3o a pentat\u00f4nica de Sol maior e a de Mi menor ocupam os mesmos desenhos no bra\u00e7o; o que muda \u00e9 a nota que voc\u00ea sente como \"casa\" (a t\u00f4nica, em amarelo nos diagramas).</p>\n    <div class=\"tab\">Pentat\u00f4nica maior de Sol:  Sol L\u00e1 Si R\u00e9 Mi   (1 2 3 5 6)\nPentat\u00f4nica menor de Mi:   Mi Sol L\u00e1 Si R\u00e9   (1 \u266d3 4 5 \u266d7)\nF\u00f3rmula maior: T\u2013T\u20131\u00bdT\u2013T\u20131\u00bdT \u00b7 F\u00f3rmula menor: 1\u00bdT\u2013T\u2013T\u20131\u00bdT\u2013T</div>\n    <p><b>Desenho 1 (posi\u00e7\u00e3o cl\u00e1ssica, casa 12 para Mi menor / casa 3 para Sol maior no mesmo formato):</b> o formato mais famoso \u00e9 o de \"caixinha\" com 2 notas por corda. Abaixo, o bra\u00e7o inteiro com as 5 notas \u2014 amarelo \u00e9 a t\u00f4nica de Mi (pentat\u00f4nica menor) e verde \u00e9 a t\u00f4nica de Sol (pentat\u00f4nica maior).</p>\n    <div id=\"sPentaBoard\"></div>\n    <p><b>Como praticar:</b> metr\u00f4nomo a 60 BPM, suba e des\u00e7a a caixinha da casa 12 (Mi menor) em colcheias; depois improvise frases curtas terminando sempre numa nota amarela (Mi) para sentir a \"casa\". Repita terminando nas verdes (Sol) e ou\u00e7a como o clima muda de menor para maior sem trocar de desenho.</p>\n\n    <h3>10 \u00b7 Sistema CAGED: os 5 desenhos que cobrem o bra\u00e7o inteiro</h3>\n    <div class=\"kid\"><b>Explicando f\u00e1cil, como para 12 anos:</b> CAGED s\u00e3o cinco desenhos de acorde com nome de letra: C, A, G, E e D. Pensa neles como cinco pe\u00e7as de quebra-cabe\u00e7a que se encaixam em fila pelo bra\u00e7o: onde um desenho termina, o pr\u00f3ximo come\u00e7a. Juntando os cinco, voc\u00ea enxerga o acorde em qualquer lugar do viol\u00e3o.</div>\n    <p><b>Teoria:</b> todo acorde maior pode ser montado em 5 formatos, derivados dos acordes abertos de <b>D\u00f3 (C), L\u00e1 (A), Sol (G), Mi (E) e R\u00e9 (D)</b>. Deslizando o formato com pestana (o indicador faz o papel da pestana do viol\u00e3o, \"movendo\" o desenho), o mesmo formato vira qualquer acorde. Exemplo: o formato E com pestana na casa 3 \u00e9 Sol maior (G); o formato A com pestana na casa 3 \u00e9 D\u00f3 maior (C). A ordem pelo bra\u00e7o \u00e9 sempre <b>C \u2192 A \u2192 G \u2192 E \u2192 D \u2192 C...</b></p>\n    <div id=\"sCagedDiagrams\"></div>\n    <div class=\"tab\">Os 5 formatos abertos (sem pestana):\nC: x32010   A: x02220   G: 320003   E: 022100   D: xx0232\nCom pestana, o desenho anda: formato E na casa 1 = F\u00e1 (F),\nna casa 3 = Sol (G), na casa 5 = L\u00e1 (A). Formato A na\ncasa 3 = D\u00f3 (C), na casa 5 = R\u00e9 (D).</div>\n\n    <h3>11 \u00b7 CAGED dentro da pentat\u00f4nica e das escalas maior e menor</h3>\n    <div class=\"kid\"><b>Explicando f\u00e1cil, como para 12 anos:</b> cada desenho do CAGED \u00e9 uma \"janela\" do bra\u00e7o. Dentro de cada janela moram as notas da escala daquele acorde. Ou seja: achou o desenho do acorde, achou junto as notas certas para solar ali \u2014 o acorde vira o mapa da escala.</div>\n    <p><b>Teoria:</b> cada formato CAGED corresponde a uma das 5 posi\u00e7\u00f5es da pentat\u00f4nica (e, completando com as 2 notas que faltam, a uma posi\u00e7\u00e3o da escala maior/menor completa). A t\u00f4nica do formato \u00e9 a refer\u00eancia: no formato E, a t\u00f4nica est\u00e1 nas cordas 6, 4 e 1; no formato A, nas cordas 5 e 3; e assim por diante. Estudando assim, voc\u00ea nunca sola \"no escuro\": enxerga o acorde dentro da escala e pode mirar nas notas do acorde (1, 3, 5) nos tempos fortes \u2014 \u00e9 isso que faz o solo soar musical em vez de aleat\u00f3rio.</p>\n    <div class=\"tab\">Mapa em Sol maior / Mi menor (posi\u00e7\u00f5es pelo bra\u00e7o):\nFormato E (pestana casa 3 = G)  \u2192 pentat\u00f4nica posi\u00e7\u00e3o 1 (casa 3)\nFormato D (casa 5)              \u2192 pentat\u00f4nica posi\u00e7\u00e3o 2\nFormato C (casa 7)              \u2192 pentat\u00f4nica posi\u00e7\u00e3o 3\nFormato A (pestana casa 10 = G) \u2192 pentat\u00f4nica posi\u00e7\u00e3o 4\nFormato G (casa 12)             \u2192 pentat\u00f4nica posi\u00e7\u00e3o 5\nE o ciclo recome\u00e7a na casa 15 (formato E de novo, uma oitava acima).</div>\n    <p><b>Escala maior e menor completas no mesmo mapa:</b> a pentat\u00f4nica tem 5 notas; a escala maior/menor tem 7. Para completar, adicione as 2 notas que faltam em cada posi\u00e7\u00e3o: em Sol maior, entram D\u00f3 (grau 4) e F\u00e1# (grau 7); em Mi menor natural, entram F\u00e1# (grau 2) e D\u00f3 (grau 6). No diagrama abaixo, as notas da pentat\u00f4nica est\u00e3o cheias e as 2 notas extras da escala completa est\u00e3o vazadas \u2014 o desenho CAGED continua sendo o mapa.</p>\n    <div id=\"sFullBoard\"></div>\n    <p><b>Como praticar:</b> escolha uma posi\u00e7\u00e3o, toque o acorde do formato CAGED correspondente, depois a pentat\u00f4nica daquela janela, depois a escala completa \u2014 sempre terminando na t\u00f4nica. Avance uma posi\u00e7\u00e3o por semana; em 5 semanas voc\u00ea cobre o bra\u00e7o inteiro sabendo onde est\u00e1 o acorde dentro da escala.</p>\n\n    <h3>Quiz r\u00e1pido</h3>\n    <div id=\"sQuiz\"></div>\n    <p id=\"sQuizScore\" class=\"small\"></p>\n  </div>";
+ el.innerHTML = `<h2>Samba didático completo</h2>
+ <p class="lead">O curso de samba inteiro dentro da teoria: exercícios em sequência com explicação como para uma criança de 12 anos, cifras com a posição de cada dedo, tablaturas, partituras e a teoria completa das práticas — incluindo escala pentatônica e o sistema CAGED dentro da pentatônica e das escalas maior e menor.</p>
+ <div class="scard"><h3>Seu progresso nos exercícios</h3>
+ <div class="progress"><div id="sBar"></div></div>
+ <p id="sProgText" class="small"></p>
+ <button class="sec" id="sReset">Recomeçar do zero</button></div>
+ <div id="sLessons"></div>` + THEORY_HTML;
+ const LESSONS=[
+ {title:"1 · A batida do samba",goal:"Sentir o balanço em 2 tempos: grave no 1, abafado e agudo no 2.",
+  body:`<div class="kid"><b>Explicando fácil, como para 12 anos:</b> imagina que o violão é um tambor com cordas. No tempo 1 você bate a parte grossa (o "tum"), depois encosta a mão para calar o som (o "tch"), no tempo 2 bate a parte fina (o "tá") e cala de novo. Tum-tch-tá-tch: é esse balanço que faz o corpo querer dançar.</div><div class="pattern">↓ grave · ✋ abafa · ↑ agudo · ✋ abafa</div>
+  <p>Com a mão direita: polegar (ou palheta) desce nas cordas graves no tempo <b>1</b>; abafe com a palma; suba nas cordas agudas no tempo <b>2</b>; abafe de novo. O segredo do samba é o abafado — é ele que faz o balanço.</p>
+  <p><b>Exercício:</b> cordas soltas abafadas (mão esquerda só encostando), metrônomo a 60 BPM, 2 minutos sem parar.</p><p><b>Tablatura da batida</b> (x = corda abafada, o "tch"):</p><div class="tab">e|--x---x---x---x--|
+B|--x---x---x---x--|
+G|--x---x---x---x--|
+D|--x---x---x---x--|
+A|--0---x---x---x--|
+E|------x-------x--|
+     1   e   2   e</div>
+<p><b>Partitura do ritmo</b> (2/4: grave no 1, agudo no 2):</p><div class="staff"><svg width="520" height="110" viewBox="0 0 520 110" role="img" aria-label="Partitura do ritmo do samba em dois por quatro">
+<g stroke="#0B0B0D" stroke-width="2"><line x1="20" y1="30" x2="500" y2="30"/><line x1="20" y1="42" x2="500" y2="42"/><line x1="20" y1="54" x2="500" y2="54"/><line x1="20" y1="66" x2="500" y2="66"/><line x1="20" y1="78" x2="500" y2="78"/></g>
+<text x="28" y="72" font-size="44" fill="#0B0B0D">&#119070;</text>
+<text x="86" y="46" font-size="26" font-weight="bold" fill="#0B0B0D">2</text><text x="86" y="76" font-size="26" font-weight="bold" fill="#0B0B0D">4</text>
+<g fill="#0B0B0D"><ellipse cx="180" cy="78" rx="11" ry="8"/><rect x="189" y="38" width="3" height="40"/><ellipse cx="300" cy="42" rx="11" ry="8"/><rect x="309" y="42" width="3" height="40"/><ellipse cx="420" cy="78" rx="11" ry="8"/><rect x="429" y="38" width="3" height="40"/></g>
+<g font-size="18" fill="#0B0B0D" text-anchor="middle"><text x="180" y="104">1 grave</text><text x="300" y="104">2 agudo</text><text x="420" y="104">1 grave</text></g></svg></div>`},
+ {title:"2 · Acordes básicos do samba",goal:"Montar os quatro acordes que sustentam a maioria dos sambas.",
+  body:`<div class="kid"><b>Explicando fácil, como para 12 anos:</b> acorde é um desenho que os dedos fazem nas cordas, como montar uma casinha com os dedos. Cada casinha tem um nome (Am7, D7...). A cifra é o nome da casinha; o diagrama mostra onde cada dedo mora.</div><div class="chords">
+    <div class="chord"><b>Am7</b><span>x02010</span></div>
+    <div class="chord"><b>D7</b><span>xx0212</span></div>
+    <div class="chord"><b>Gmaj7</b><span>320002</span></div>
+    <div class="chord"><b>Cmaj7</b><span>x32000</span></div></div>
+  <p>Os números indicam a casa de cada corda, da 6ª para a 1ª; <b>x</b> é corda que não toca e <b>0</b> é corda solta.</p>
+  <p><b>Exercício:</b> monte cada acorde, toque corda por corda conferindo se todas soam limpas, 5 vezes cada um.</p><p><b>Cifras e diagramas</b> (bolinha = dedo na casa; O = corda solta; X = não toca):</p><div class="diagrams" id="sDiagrams"></div>
+<p><b>Tablatura dos acordes</b> (um acorde por vez, corda por corda):</p><div class="tab">     Am7   D7   Gmaj7  Cmaj7
+e|----0-----2------2------0---|
+B|----1-----1------0------0---|
+G|----0-----2------0------0---|
+D|----2-----0------0------2---|
+A|----0-----x------2------3---|
+E|----x-----x------3------x---|</div>`},
+ {title:"3 · A progressão ii–V–I",goal:"Circular Am7 → D7 → Gmaj7, a progressão mais usada do samba e da bossa.",
+  body:`<div class="kid"><b>Explicando fácil, como para 12 anos:</b> pensa numa história de 3 partes: o Am7 é sair de casa, o D7 é a parte emocionante que pede um final, e o Gmaj7 é chegar em casa e relaxar. Quase todo samba conta essa historinha de novo e de novo.</div><div class="pattern">Am7 · D7 · Gmaj7 · Gmaj7</div>
+  <p>Um compasso por acorde, com a batida da lição 1. Repare: o Am7 é o <b>ii</b>, o D7 é o <b>V</b> que pede resolução, e o Gmaj7 é o <b>I</b>, a casa.</p>
+  <p><b>Exercício:</b> metrônomo a 60 BPM, 4 voltas seguidas sem parar nas trocas. Só aumente o BPM quando as trocas estiverem limpas.</p><p><b>Cifra da progressão:</b></p><div class="pattern">| Am7 | D7 | Gmaj7 | Gmaj7 |</div>
+<p><b>Tablatura</b> (baixo no tempo 1, acorde abafado no 2):</p><div class="tab">e|----x-----x-----x-----x---|
+B|----x-----x-----x-----x---|
+G|----x-----x-----x-----x---|
+D|----x-----0-----x-----x---|
+A|----0-----x-----2-----2---|
+E|----x-----x-----3-----3---|
+      Am7    D7    Gmaj7  Gmaj7</div>`},
+ {title:"4 · Baixaria simples",goal:"Ligar os acordes com notas de passagem no baixo, marca registrada do samba.",
+  body:`<div class="kid"><b>Explicando fácil, como para 12 anos:</b> baixaria é fazer o dedo do baixo "andar" de um acorde para o outro, como subir um degrau de escada em vez de pular direto. A nota de passagem é o degrau do meio.</div><p>Na troca de acorde, toque uma nota de passagem na corda grave antes de chegar no acorde novo. Exemplo na progressão anterior: saindo do Gmaj7 para o Am7, passe pela nota <b>Fá#</b> (6ª corda, casa 2) no último tempo.</p>
+  <div class="pattern">Gmaj7 … Fá# → Am7</div>
+  <p><b>Exercício:</b> progressão da lição 3 a 56 BPM, inserindo a nota de passagem em todas as voltas, 3 minutos.</p><p><b>Tablatura da baixaria</b> (o 2 na 6ª corda é o degrau, Fá#):</p><div class="tab">e|------------------x---|
+B|------------------x---|
+G|------------------x---|
+D|------------------x---|
+A|----2---------2---0---|
+E|----3----2--------x---|
+      Gmaj7  Fá#     Am7</div>
+<p><b>Cifra:</b></p><div class="pattern">| Gmaj7 &nbsp; Fá# (baixo) | Am7 |</div>`},
+ {title:"5 · Tocando uma música inteira",goal:"Juntar batida, progressão e baixaria numa forma completa, sem parar.",
+  body:`<div class="kid"><b>Explicando fácil, como para 12 anos:</b> agora é juntar tudo como um trem que não pode parar: se errar uma troca, continua tocando, porque o trem do samba segue andando e você pega ele na próxima estação (o próximo compasso).</div><div class="pattern">Am7 · D7 · Gmaj7 · Cmaj7<br>Am7 · D7 · Gmaj7 · Gmaj7</div>
+  <p>Dois ciclos seguidos formam uma volta completa. Toque 4 voltas sem interromper, mesmo se errar uma troca — no samba, o balanço não pode parar.</p>
+  <p><b>Exercício:</b> metrônomo a 72 BPM, 4 voltas completas. Grave no celular e ouça: o abafado está marcando o balanço?</p>
+  <p class="small">Próximo passo: aplicar esta estrutura na música que você está estudando, com a sequência de acordes dela.</p><p><b>Cifra completa da forma:</b></p><div class="pattern">| Am7 | D7 | Gmaj7 | Cmaj7 |<br>| Am7 | D7 | Gmaj7 | Gmaj7 |</div>
+<p><b>Partitura da forma</b> (um acorde por compasso):</p><div class="staff"><svg width="640" height="120" viewBox="0 0 640 120" role="img" aria-label="Partitura da forma com cifras">
+<g stroke="#0B0B0D" stroke-width="2"><line x1="16" y1="44" x2="624" y2="44"/><line x1="16" y1="56" x2="624" y2="56"/><line x1="16" y1="68" x2="624" y2="68"/><line x1="16" y1="80" x2="624" y2="80"/><line x1="16" y1="92" x2="624" y2="92"/></g>
+<g stroke="#0B0B0D" stroke-width="2"><line x1="168" y1="44" x2="168" y2="92"/><line x1="320" y1="44" x2="320" y2="92"/><line x1="472" y1="44" x2="472" y2="92"/><line x1="624" y1="44" x2="624" y2="92"/></g>
+<g font-size="24" font-weight="bold" fill="#0B0B0D" text-anchor="middle"><text x="92" y="32">Am7</text><text x="244" y="32">D7</text><text x="396" y="32">Gmaj7</text><text x="548" y="32">Cmaj7</text></g>
+<g fill="#0B0B0D"><ellipse cx="92" cy="80" rx="11" ry="8"/><rect x="101" y="44" width="3" height="36"/><ellipse cx="244" cy="68" rx="11" ry="8"/><rect x="253" y="44" width="3" height="24"/><ellipse cx="396" cy="92" rx="11" ry="8"/><rect x="405" y="52" width="3" height="40"/><ellipse cx="548" cy="74" rx="11" ry="8"/><rect x="557" y="44" width="3" height="30"/></g></svg></div>`}
+];
+ const CHORDS=[
+ ["Am7","x02010",[0,0,2,0,1,0],"Dedo 2 (médio) na 4ª corda, casa 2 · Dedo 1 (indicador) na 2ª corda, casa 1 · 5ª e 3ª e 1ª cordas soltas · 6ª corda não toca."],
+ ["D7","xx0212",[0,0,0,2,1,3],"Dedo 2 (médio) na 3ª corda, casa 2 · Dedo 1 (indicador) na 2ª corda, casa 1 · Dedo 3 (anelar) na 1ª corda, casa 2 · 4ª corda solta · 6ª e 5ª cordas não tocam."],
+ ["Gmaj7","320002",[3,2,0,0,0,1],"Dedo 3 (anelar) na 6ª corda, casa 3 · Dedo 2 (médio) na 5ª corda, casa 2 · Dedo 1 (indicador) na 1ª corda, casa 2 · 4ª, 3ª e 2ª cordas soltas."],
+ ["Cmaj7","x32000",[0,3,2,0,0,0],"Dedo 3 (anelar) na 5ª corda, casa 3 · Dedo 2 (médio) na 4ª corda, casa 2 · 3ª, 2ª e 1ª cordas soltas · 6ª corda não toca."]
+];
+ const CAGED=[
+ ["Formato C (Dó)","x32010",[0,3,2,0,1,0],"Dedo 3 na 5ª corda casa 3 · Dedo 2 na 4ª corda casa 2 · Dedo 1 na 2ª corda casa 1. Tônica na 5ª corda."],
+ ["Formato A (Lá)","x02220",[0,0,1,2,3,0],"Dedos 1, 2 e 3 nas cordas 4, 3 e 2, todos na casa 2 (ou pestana parcial do dedo 1). Tônica na 5ª corda solta."],
+ ["Formato G (Sol)","320003",[2,1,0,0,0,3],"Dedo 2 na 6ª corda casa 3 · Dedo 1 na 5ª corda casa 2 · Dedo 3 na 1ª corda casa 3. Tônica nas cordas 6 e 1."],
+ ["Formato E (Mi)","022100",[0,2,3,1,0,0],"Dedo 2 na 5ª corda casa 2 · Dedo 3 na 4ª corda casa 2 · Dedo 1 na 3ª corda casa 1. Tônica nas cordas 6, 4 e 1. É o formato de pestana mais usado."],
+ ["Formato D (Ré)","xx0232",[0,0,0,1,3,2],"Dedo 1 na 3ª corda casa 2 · Dedo 3 na 2ª corda casa 3 · Dedo 2 na 1ª corda casa 2. Tônica na 4ª corda solta."]
+];
+ const PENTA={
+ 6:{0:"rootE",3:"rootG",5:"note",7:"note",10:"note",12:"rootE",15:"rootG"},
+ 5:{0:"note",2:"note",5:"note",7:"rootE",10:"rootG",12:"note",14:"note"},
+ 4:{0:"note",2:"rootE",5:"rootG",7:"note",9:"note",12:"note",14:"rootE"},
+ 3:{0:"rootG",2:"note",4:"note",7:"note",9:"rootE",12:"rootG",14:"note"},
+ 2:{0:"note",3:"note",5:"rootE",8:"rootG",10:"note",12:"note",15:"rootE"},
+ 1:{0:"rootE",3:"rootG",5:"note",7:"note",10:"note",12:"rootE",15:"rootG"}
+};
+ const EXTRA=[[6,8],[6,2],[6,14],[5,3],[5,8],[5,15],[4,10],[4,4],[3,5],[3,11],[2,1],[2,13],[2,6],[1,8],[1,2],[1,14]];
+ const QUIZ=[
+ ["Qual é a única nota alterada do tom de Sol maior?",["Fá#","Dó#","Si♭"],0],
+ ["Na progressão Am7 – D7 – Gmaj7, qual acorde é o dominante (tensão)?",["Am7","D7","Gmaj7"],1],
+ ["O que o 'maj7' indica na cifra Gmaj7?",["Sétima menor","Sétima maior","Acorde diminuto"],1],
+ ["Na tablatura, o que significa a letra x numa corda?",["Tocar bem forte","Corda abafada / não toca","Casa 10"],1],
+ ["Por que o D7 pede resolução no Gmaj7?",["Porque é mais alto","Pelo trítono Fá#–Dó que resolve por meio tom","Porque tem mais notas"],1],
+ ["O compasso típico do samba é:",["3/4","2/4","6/8"],1]
+];
+ function diagram(name,shape,fingers,explain){
+  const W=210,H=250,x0=35,y0=55,dx=28,dy=42;let g="";
+  const strings=["Mi","Lá","Ré","Sol","Si","Mi"];
+  for(let f=0;f<5;f++){
+    g+=`<line x1="${x0}" y1="${y0+f*dy}" x2="${x0+5*dx}" y2="${y0+f*dy}" stroke="#F5F5F0" stroke-width="${f===0?6:2}"/>`;
+    if(f<4)g+=`<text x="${x0+5*dx+14}" y="${y0+(f+.5)*dy+6}" fill="#C9C9C2" font-size="17">${f+1}ª casa</text>`;
+  }
+  for(let c=0;c<6;c++){
+    g+=`<line x1="${x0+c*dx}" y1="${y0}" x2="${x0+c*dx}" y2="${y0+4*dy}" stroke="#F5F5F0" stroke-width="${6-c}"/>`;
+    g+=`<text x="${x0+c*dx}" y="${y0+4*dy+26}" fill="#C9C9C2" font-size="15" text-anchor="middle">${strings[c]}</text>`;
+    g+=`<text x="${x0+c*dx}" y="${y0+4*dy+46}" fill="#8A8A82" font-size="13" text-anchor="middle">${6-c}ª</text>`;
+  }
+  shape.split("").forEach((v,c)=>{
+    const x=x0+c*dx;
+    if(v==="x")g+=`<text x="${x}" y="${y0-16}" fill="#FF7B72" font-size="24" font-weight="bold" text-anchor="middle">X</text>`;
+    else if(v==="0")g+=`<circle cx="${x}" cy="${y0-24}" r="9" fill="none" stroke="#7BE0A3" stroke-width="3"/>`;
+    else{
+      const y=y0+(+v-.5)*dy;
+      g+=`<circle cx="${x}" cy="${y}" r="15" fill="#F2B705" stroke="#0B0B0D" stroke-width="2"/>`;
+      g+=`<text x="${x}" y="${y+7}" fill="#0B0B0D" font-size="20" font-weight="bold" text-anchor="middle">${fingers[c]}</text>`;
+    }
+  });
+  return `<div class="diagram" style="max-width:340px"><b>${name}</b><br><svg width="${W+70}" height="${H}" viewBox="0 0 ${W+70} ${H}" role="img" aria-label="Diagrama do acorde ${name} com número de cada dedo">${g}</svg><div class="small" style="text-align:left">${explain}</div></div>`;
+}
+
+ function fretboard(title,notes,extraNotes){
+  // notes: {string(6..1): {fret: "rootE"|"rootG"|"note"}} ; extraNotes similar set "s-f"
+  const W=760,H=230,x0=50,y0=40,dx=44,dy=28;let g="";
+  for(let f=0;f<=15;f++){
+    g+=`<line x1="${x0+f*dx}" y1="${y0}" x2="${x0+f*dx}" y2="${y0+5*dy}" stroke="#F5F5F0" stroke-width="${f===0?6:2}"/>`;
+    if(f>0)g+=`<text x="${x0+(f-.5)*dx}" y="${y0+5*dy+28}" fill="#C9C9C2" font-size="15" text-anchor="middle">${f}</text>`;
+  }
+  const names={6:"Mi",5:"Lá",4:"Ré",3:"Sol",2:"Si",1:"Mi"};
+  for(let st=6;st>=1;st--){
+    const y=y0+(6-st)*dy;
+    g+=`<line x1="${x0}" y1="${y}" x2="${x0+15*dx}" y2="${y}" stroke="#F5F5F0" stroke-width="${st}"/>`;
+    g+=`<text x="${x0-12}" y="${y+5}" fill="#C9C9C2" font-size="15" text-anchor="end">${names[st]}</text>`;
+  }
+  [3,5,7,9,15].forEach(f=>{g+=`<circle cx="${x0+(f-.5)*dx}" cy="${y0+2.5*dy}" r="6" fill="#3A3A46"/>`;});
+  g+=`<circle cx="${x0+11.5*dx}" cy="${y0+1.5*dy}" r="6" fill="#3A3A46"/><circle cx="${x0+11.5*dx}" cy="${y0+3.5*dy}" r="6" fill="#3A3A46"/>`;
+  Object.entries(notes).forEach(([st,frets])=>{
+    Object.entries(frets).forEach(([f,kind])=>{
+      const x=+f===0?x0-24:x0+(+f-.5)*dx, y=y0+(6-+st)*dy;
+      const fill=kind==="rootE"?"#F2B705":kind==="rootG"?"#2E7D4F":"#F5F5F0";
+      const label=kind==="rootE"?"Mi":kind==="rootG"?"Sol":"";
+      g+=`<circle cx="${x}" cy="${y}" r="12" fill="${fill}" stroke="#0B0B0D" stroke-width="2"/>`;
+      if(label)g+=`<text x="${x}" y="${y+4}" fill="${kind==="rootG"?"#fff":"#0B0B0D"}" font-size="11" font-weight="bold" text-anchor="middle">${label}</text>`;
+    });
+  });
+  (extraNotes||[]).forEach(([st,f])=>{
+    const x=x0+(f-.5)*dx, y=y0+(6-st)*dy;
+    g+=`<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="#7BE0A3" stroke-width="3"/>`;
+  });
+  return `<div class="diagram" style="max-width:100%;overflow-x:auto"><b>${title}</b><br><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}">${g}</svg><div class="small" style="text-align:left">Amarelo = Mi (tônica da pentatônica menor) · Verde cheio = Sol (tônica da pentatônica maior) · Branco = demais notas da pentatônica${extraNotes?" · Círculo vazado verde = notas extras da escala maior/menor completa":""}. Números embaixo = casas.</div></div>`;
+}
+
+ const KEY="curso_samba_progresso_v1";
+ let doneS=JSON.parse(localStorage.getItem(KEY)||"[]");
+ function renderLessons(){
+   const wrap=el.querySelector("#sLessons");wrap.innerHTML="";
+   LESSONS.forEach((l,i)=>{
+     const isDone=doneS.includes(i),locked=i>0&&!doneS.includes(i-1);
+     const s=document.createElement("div");
+     s.className="scard"+(isDone?" done":"")+(locked?" locked":"");
+     s.innerHTML=`<span class="badge${isDone?" ok":""}">${isDone?"✓ Concluído":locked?"🔒 Complete o anterior":"Exercício "+(i+1)}</span><h3>${l.title}</h3><p><b>Objetivo:</b> ${l.goal}</p>${l.body}<button class="act" ${locked?"disabled":""} data-i="${i}">${isDone?"Desmarcar":"Concluí este exercício ✓"}</button>`;
+     wrap.appendChild(s);
+   });
+   wrap.querySelectorAll("button[data-i]").forEach(b=>b.onclick=()=>{
+     const i=+b.dataset.i;
+     doneS=doneS.includes(i)?doneS.filter(x=>x!==i):[...doneS,i].sort();
+     localStorage.setItem(KEY,JSON.stringify(doneS));renderLessons();fillDiagrams();
+   });
+   el.querySelector("#sBar").style.width=(doneS.length/LESSONS.length*100)+"%";
+   el.querySelector("#sProgText").textContent=doneS.length+" de "+LESSONS.length+" exercícios concluídos. O progresso fica salvo neste navegador.";
+ }
+ function fillDiagrams(){
+   const dg=el.querySelector("#sDiagrams");
+   if(dg)dg.innerHTML=`<p style="flex-basis:100%"><b>Como ler:</b> o número dentro da bolinha amarela é o dedo — <b>1</b> indicador, <b>2</b> médio, <b>3</b> anelar, <b>4</b> mindinho. <span style="color:#7BE0A3">O verde</span> = corda solta (toca sem dedo). <span style="color:#FF7B72">X vermelho</span> = corda que não toca. As linhas verticais são as cordas (da 6ª, mais grossa, à 1ª, mais fina) e as horizontais são as casas.</p>`+CHORDS.map(c=>diagram(c[0],c[1],c[2],c[3])).join("");
+ }
+ el.querySelector("#sReset").onclick=()=>{doneS=[];localStorage.removeItem(KEY);renderLessons();fillDiagrams();};
+ renderLessons();fillDiagrams();
+ const pb=el.querySelector("#sPentaBoard");
+ if(pb)pb.innerHTML=fretboard("Pentatônica de Sol maior / Mi menor no braço inteiro",PENTA,null);
+ const fb=el.querySelector("#sFullBoard");
+ if(fb)fb.innerHTML=fretboard("Escala completa de Sol maior / Mi menor natural (pentatônica + 2 notas)",PENTA,EXTRA);
+ const cg=el.querySelector("#sCagedDiagrams");
+ if(cg)cg.innerHTML=`<div class="diagrams">`+CAGED.map(c=>diagram(c[0],c[1],c[2],c[3])).join("")+`</div>`;
+ let answered={};
+ function renderQuiz(){
+   const q=el.querySelector("#sQuiz");if(!q)return;q.innerHTML="";
+   QUIZ.forEach((item,i)=>{
+     const d=document.createElement("div");
+     d.innerHTML=`<p><b>${i+1}.</b> ${item[0]}</p>`;
+     item[1].forEach((opt,j)=>{
+       const b=document.createElement("button");b.className="sec";b.textContent=opt;b.style.margin="4px";
+       if(answered[i]!==undefined){b.disabled=true;if(j===item[2]){b.style.background="#2E7D4F";b.style.color="#fff";}else if(j===answered[i]){b.style.background="#8E2F2F";b.style.color="#fff";}}
+       b.onclick=()=>{answered[i]=j;renderQuiz();};
+       d.appendChild(b);
+     });
+     q.appendChild(d);
+   });
+   const dq=Object.keys(answered).length,hit=QUIZ.filter((it,i)=>answered[i]===it[2]).length;
+   el.querySelector("#sQuizScore").textContent=dq?("Você acertou "+hit+" de "+dq+" respondidas (total de "+QUIZ.length+")."):"Responda tocando numa opção.";
+ }
+ renderQuiz();
 });
 
 /* NAVEGAÇÃO */
