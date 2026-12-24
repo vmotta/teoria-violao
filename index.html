@@ -1542,6 +1542,110 @@ module("exerciciosbraco","E · Exercícios do braço",el=>{
  novo();
 });
 
+
+/* MÉTODO DIDÁTICO INTERATIVO (baseado em ciência da aprendizagem) */
+module("metododidatico","D · Método de estudo",el=>{
+ el.innerHTML=`<h2>Método de estudo: as formas mais didáticas, com interatividade</h2>
+ <p class="lead">Pesquisei o que a ciência da aprendizagem e a pedagogia do violão recomendam. O consenso: <b>aprender fazendo, em doses curtas e frequentes, tentando lembrar antes de olhar, misturando assuntos e aplicando numa música de verdade</b> — aqui, Jorge Aragão. Este módulo transforma isso em treino clicável.</p>
+ <div class="kid"><b>Explicando fácil, como para 12 anos:</b> decorar lendo é como olhar a foto da piscina. Aprender de verdade é entrar na água um pouquinho todo dia, tentar nadar sem boia (lembrar sem olhar) e brincar de vários jeitos — não só repetir o mesmo movimento cem vezes.</div>
+ <div class="grid">
+ <div class="box"><b>1 · Prática espaçada</b><br>Pouco todo dia vence muito uma vez por semana. Esquecer um pouco e reaprender fortalece a memória. → Use a <b>trilha de 20 minutos</b> abaixo, todo dia.</div>
+ <div class="box"><b>2 · Lembrar antes de olhar (recuperação ativa)</b><br>Tentar responder de cabeça, e só depois conferir, fixa mais que reler. → Use os <b>flashcards</b>: pense, fale em voz alta, só então revele.</div>
+ <div class="box"><b>3 · Misturar assuntos (intercalação)</b><br>Alternar escalas, acordes e regiões parece mais difícil, mas fixa melhor que repetir um só. → Use o <b>quiz misto</b>.</div>
+ <div class="box"><b>4 · Teoria dentro da música</b><br>Conceito solto esquece; conceito dentro de uma música que você ama, fica. → Toda sessão termina aplicando em <b>Jorge Aragão</b>.</div>
+ <div class="box"><b>5 · Um padrão por vez, raízes primeiro</b><br>Aprenda um desenho do braço por vez, sabendo onde estão as tônicas, antes de acelerar. → Módulo <b>E · Exercícios do braço</b>.</div>
+ <div class="box"><b>6 · Explicar para aprender (ensinar de volta)</b><br>Se você consegue explicar simples, aprendeu. → No fim da sessão, explique o conceito do dia como para uma criança de 12 anos, em voz alta.</div>
+ </div>
+ <h3>🛤️ Trilha guiada de 20 minutos (clique e siga)</h3>
+ <p class="small">Sessão completa no formato que a pedagogia recomenda: aquecer, lembrar, aprender um conceito, praticar no braço, aplicar na música e revisar. Avance passo a passo; o progresso fica salvo neste aparelho.</p>
+ <div id="trilhaBox"></div>
+ <h3>🃏 Flashcards de recuperação ativa</h3>
+ <p class="small">Leia a pergunta, responda em voz alta <b>antes</b> de revelar. Depois marque se acertou — o app agenda a revisão espaçada (amanhã, em 3 dias, em 1 semana) dos que você errou.</p>
+ <div id="flashBox"></div>
+ <h3>🎲 Quiz misto (intercalação)</h3>
+ <p class="small">Perguntas misturadas de escalas, acordes, campo harmônico, ciclo e braço — como a ciência recomenda: misturar para fixar.</p>
+ <div id="mixBox"></div>`;
+ const $=id=>el.querySelector(id);
+ /* TRILHA */
+ const PASSOS=[
+  ["Aquecimento (2 min)","Exercício 1-2-3-4 em cada corda, lento, e batida de samba abafada marcando 1 e 2. Corpo acordado, ouvido ligado."],
+  ["Lembrar sem olhar (3 min)","Sem abrir nada: diga em voz alta as notas da 6ª corda até a casa 12 e os 7 acordes do campo de Sol maior. Errou? Ótimo — é aí que a memória cresce. Confira depois no módulo 6."],
+  ["Um conceito novo (5 min)","Escolha UM conceito (ex.: diminuto de passagem). Leia a explicação simples, veja no braço, ouça. Um só — profundidade vence quantidade."],
+  ["Prática no braço (5 min)","Módulo E: uma região, um padrão, metrônomo lento sem errar. Diga o nome de cada nota enquanto toca."],
+  ["Aplicar no Jorge Aragão (4 min)","Pegue uma música (ex.: Eu e Você Sempre) e aplique só o conceito de hoje nela, com a batida. Teoria vira música."],
+  ["Explicar de volta (1 min)","Explique o conceito do dia em voz alta, como para uma criança de 12 anos, com um exemplo da música. Se travou, esse é o ponto de amanhã."]
+ ];
+ let passo=+(localStorage.getItem("trilha_passo")||0);
+ function drawTrilha(){
+   if(passo>=PASSOS.length){
+     $("#trilhaBox").innerHTML=`<div class="box"><b>🏆 Sessão completa!</b><br>Você aqueceu, lembrou, aprendeu, praticou, aplicou no Jorge Aragão e explicou de volta. Amanhã, repita — a repetição espaçada é o que fixa.<br><button class="sec" id="trilhaReset">Recomeçar a trilha</button></div>`;
+     $("#trilhaReset").onclick=()=>{passo=0;localStorage.setItem("trilha_passo",0);drawTrilha()};
+     return;
+   }
+   const[t,d]=PASSOS[passo];
+   $("#trilhaBox").innerHTML=`<div class="box"><b>Passo ${passo+1} de ${PASSOS.length} · ${t}</b><br>${d}<br><br>
+   <button class="act" id="trilhaOk">✔ Fiz, próximo passo</button>
+   <button class="sec" id="trilhaBack" ${passo===0?"disabled":""}>← Voltar</button>
+   <div class="bar" style="height:14px;background:#26262f;border-radius:8px;margin-top:.6rem"><div style="height:14px;width:${Math.round(passo/PASSOS.length*100)}%;background:#06d6a0;border-radius:8px"></div></div></div>`;
+   $("#trilhaOk").onclick=()=>{passo++;localStorage.setItem("trilha_passo",passo);drawTrilha()};
+   const back=$("#trilhaBack");if(back)back.onclick=()=>{passo=Math.max(0,passo-1);localStorage.setItem("trilha_passo",passo);drawTrilha()};
+ }
+ drawTrilha();
+ /* FLASHCARDS com revisão espaçada */
+ const CARDS=[
+  ["Quais são as 7 notas da escala de Sol maior?","Sol Lá Si Dó Ré Mi Fá# (T–T–ST–T–T–T–ST)."],
+  ["Qual é o campo harmônico de Dó maior (tríades)?","C · Dm · Em · F · G · Am · B° (maior, menor, menor, maior, maior, menor, diminuto)."],
+  ["O que é um acorde diminuto e para que serve?","♭3+♭5 (tétrade ♭3 ♭5 ♭♭7): tensão máxima, serve de ponte entre dois acordes (diminuto de passagem)."],
+  ["Como se monta um acorde m7?","1 ♭3 5 ♭7 — ex.: Am7 = Lá Dó Mi Sol. Clima de repouso melancólico, é o II e o VI do campo maior."],
+  ["Andar uma quinta acima de Ré chega onde? E ganha o quê?","Lá. No ciclo das quintas, cada passo horário soma um sustenido na armadura."],
+  ["Onde fica a oitava de uma nota da 6ª corda?","Na 4ª corda, duas casas à frente (regra 2 cordas + 2 casas; cruzando a corda Si, são 3 casas)."],
+  ["O que é a relativa menor de Sol maior?","Mi menor: mesmas notas, tônica no VI grau."],
+  ["Para que serve o trítono do acorde dominante (V7)?","É a tensão que pede resolução: a terça sobe para a tônica e a sétima desce para a terça do I. Ex.: D7 → Gmaj7."],
+  ["Quais notas formam a pentatônica de Mi menor?","Mi Sol Lá Si Ré — 5 notas, sem semitons, a caixinha clássica."],
+  ["O que significa II–V–I em Sol maior?","Am7 → D7 → Gmaj7: a progressão mais usada do samba e do jazz, andando de quarta em quarta até a tônica."]
+ ];
+ let cardIdx=0,cardShown=false;
+ const sched=JSON.parse(localStorage.getItem("flash_sched")||"{}");
+ function drawCard(){
+   const[q,a]=CARDS[cardIdx];
+   const due=Object.entries(sched).filter(([k,v])=>v<=Date.now()).length;
+   $("#flashBox").innerHTML=`<div class="box"><b>Carta ${cardIdx+1} de ${CARDS.length}</b>${due?` · <span style="color:#ffd166">${due} revisão(ões) vencida(s)</span>`:""}<br><br><span class="big" style="font-size:1.2rem">${q}</span><br><br>
+   ${cardShown?`<b>Resposta:</b> ${a}<br><br><button class="act" id="fcOk">✔ Acertei (revisar em 1 semana)</button> <button class="sec" id="fcErr">✘ Errei (revisar amanhã)</button>`
+   :`<button class="act" id="fcShow">Pensei e falei — revelar resposta</button>`}
+   <button class="sec" id="fcNext">Próxima carta →</button></div>`;
+   const show=$("#fcShow");if(show)show.onclick=()=>{cardShown=true;drawCard()};
+   const ok=$("#fcOk");if(ok)ok.onclick=()=>{sched[cardIdx]=Date.now()+7*864e5;localStorage.setItem("flash_sched",JSON.stringify(sched));cardIdx=(cardIdx+1)%CARDS.length;cardShown=false;drawCard()};
+   const er=$("#fcErr");if(er)er.onclick=()=>{sched[cardIdx]=Date.now()+864e5;localStorage.setItem("flash_sched",JSON.stringify(sched));cardIdx=(cardIdx+1)%CARDS.length;cardShown=false;drawCard()};
+   $("#fcNext").onclick=()=>{cardIdx=(cardIdx+1)%CARDS.length;cardShown=false;drawCard()};
+ }
+ drawCard();
+ /* QUIZ MISTO */
+ const MIX=[
+  ["Em Ré maior, qual é o acorde do V grau?",["A7","Bm7","F#m7","G7M"],0,"Ré maior: D Em F#m G A Bm C#°. O V é A7, dominante."],
+  ["A nota na 5ª corda, casa 7, é:",["Mi","Ré","Fá","Sol"],0,"5ª corda solta é Lá; casa 7 = Mi."],
+  ["Um acorde com 1 ♭3 5 ♭7 é:",["m7","7M","m7b5","7"],0,"Terça menor + sétima menor = m7."],
+  ["A relativa menor de Fá maior é:",["Ré menor","Lá menor","Sol menor","Mi menor"],0,"VI grau de Fá = Ré menor."],
+  ["Na pentatônica menor, os graus são:",["1 ♭3 4 5 ♭7","1 2 3 5 6","1 ♭3 4 ♭5 ♭7","1 2 ♭3 5 6"],0,"Menor pentatônica: 1 ♭3 4 5 ♭7."],
+  ["Uma quarta acima de Sol é:",["Dó","Ré","Lá","Mi"],0,"Sol → Dó é quarta justa (5 semitons); no ciclo, anti-horário."],
+  ["O diminuto de passagem entre C e Dm costuma ser:",["C#°","B°","E°","F#°"],0,"C → C#° → Dm: o baixo sobe por semitom."],
+  ["Quantas notas tem o campo harmônico maior?",["7 acordes","5 acordes","12 acordes","6 acordes"],0,"Um acorde por grau da escala: 7."]
+ ];
+ let mixIdx=Math.floor(Math.random()*MIX.length),mixScore=+(localStorage.getItem("mix_score")||0);
+ function drawMix(feedback){
+   const[q,opts,certa,exp]=MIX[mixIdx];
+   $("#mixBox").innerHTML=`<div class="box"><b>${q}</b><br><br>${opts.map((o,i)=>`<button class="sec" data-mix="${i}" style="margin:.2rem">${o}</button>`).join("")}
+   ${feedback?`<br><br>${feedback}`:""}<br><span class="small">Acertos acumulados: ${mixScore}</span></div>`;
+   el.querySelectorAll("[data-mix]").forEach(b=>b.onclick=()=>{
+     const i=+b.dataset.mix;
+     if(i===certa){mixScore++;localStorage.setItem("mix_score",mixScore);
+       drawMix(`✅ Isso! ${exp} <button class="act" id="mixNext">Outra pergunta misturada →</button>`);}
+     else drawMix(`❌ Não é essa. ${exp} <button class="act" id="mixNext">Outra pergunta misturada →</button>`);
+     const n=$("#mixNext");if(n)n.onclick=()=>{mixIdx=Math.floor(Math.random()*MIX.length);drawMix()};
+   });
+ }
+ drawMix();
+});
+
 /* NAVEGAÇÃO */
 const nav=document.getElementById("nav"),main=document.getElementById("main");
 MODULES.forEach((m,i)=>{
