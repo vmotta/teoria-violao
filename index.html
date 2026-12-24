@@ -1108,6 +1108,7 @@ const GUIA_VISUAL={
  arpejos:["Arpejo é o acorde desfilando","Em vez de todas as notas juntas, elas passam uma a uma, como um desfile.","🎺","Monte o acorde","Toque nota por nota","Mire nas notas do acorde ao frasear"],
  sambadidatico:["Samba didático: tudo junto, devagar","Batida, acordes, teoria e Jorge Aragão no mesmo lugar, explicado como para 12 anos.","🎤","Faça um exercício por vez","Leia a explicação simples","Aplique na música"],
  exerciciosbraco:["O braço se decora por bairros","Uma região por semana, com padrões que se repetem. Cinco minutos por dia vencem uma hora no domingo.","🗺️","Escolha uma região","Ache as notas clicando","Repita o padrão na ordem"],
+ tresnotas:["Três notas por corda: a escada diagonal","Cada corda recebe exatamente 3 degraus da escala maior. O desenho anda na diagonal e o dedo aprende um ritmo só: 1-2-4 ou 1-3-4.","🪜","Escolha a tônica e o padrão","Veja o desenho com os dedos","Toque devagar, uma corda por vez"],
  pentablues:["Pentatônica é o atalho que funciona","Cinco notas escolhidas a dedo: quase nenhuma briga com o acorde. A escala de blues soma uma nota temperada, a blue note, que dá o choro.","🎷","Escolha a tônica e o tipo","Veja a caixinha no braço","Toque fraseando, com pausas"],
  metododidatico:["Aprender é entrar na piscina","Olhar a foto não ensina a nadar: um pouco todo dia, tentando lembrar antes de olhar.","🏊","Siga a trilha de 20 minutos","Responda os flashcards em voz alta","Explique de volta no fim"]
 };
@@ -1823,6 +1824,126 @@ module("pentablues","P · Pentatônica e Blues",el=>{
    // frase pergunta-e-resposta na pentatônica menor/blues
    const frase=[12,10,7,10, 12,15,12,10,7,5,3,0];
    frase.forEach((x,i)=>playMidi(52+((root+x)%12)+(root+x>=12?12:0),i*.3+(i>=4?.45:0),.5));
+ };
+ draw();
+});
+
+
+/* ESCALA MAIOR — 3 NOTAS POR CORDA */
+module("tresnotas","3N · Escala maior 3 notas/corda",el=>{
+ el.innerHTML=`<h2>Escala maior com desenho de 3 notas por corda</h2>
+ <p class="lead">No sistema <b>3 notas por corda</b> (3NPS), cada corda recebe exatamente <b>3 notas</b> da escala maior. São <b>7 desenhos</b> — um começando em cada grau — que se encaixam e cobrem o braço inteiro na diagonal. A vantagem: a digitação se repete e a palhetada/dedilhado ganha um ritmo regular, ótimo para tocar rápido e limpo depois.</p>
+ <div class="kid"><b>Explicando fácil, como para 12 anos:</b> imagine subir uma escada onde cada andar tem exatamente 3 degraus. Você não precisa pensar onde pisar: 3 degraus, próximo andar, 3 degraus, próximo andar — até o topo.</div>
+ <div class="controls">
+  <label>Tônica <select id="tnRoot"></select></label>
+  <label>Desenho (começa no grau) <select id="tnPat">
+   <option value="0">Padrão 1 · começa na tônica (1)</option>
+   <option value="1">Padrão 2 · começa no grau 2</option>
+   <option value="2">Padrão 3 · começa no grau 3</option>
+   <option value="3">Padrão 4 · começa no grau 4</option>
+   <option value="4">Padrão 5 · começa no grau 5</option>
+   <option value="5">Padrão 6 · começa no grau 6</option>
+   <option value="6">Padrão 7 · começa no grau 7</option>
+  </select></label>
+  <button class="act" id="tnPlay">▶ Ouvir subindo e descendo</button>
+  <button class="sec" id="tnSeq">▶ Ouvir em grupos de 3</button>
+ </div>
+ <p id="tnInfo" class="lead"></p>
+ <div class="board" id="tnBoard"></div>
+ <p class="small">No desenho: <span style="color:#ef476f">●</span> tônica · <span style="color:#06d6a0">●</span> outras notas da escala · o número dentro da bolinha é o <b>dedo</b> (1 indicador, 2 médio, 3 anelar, 4 mindinho). Clique numa casa para ouvir.</p>
+ <div class="grid">
+ <div class="box"><b>A regra dos dedos</b><br>Distância de 1 casa entre notas vizinhas na corda → dedos vizinhos (1-2, 2-3, 3-4). Distância de 2 casas → pule um dedo (1-3 ou 2-4). É só isso: o desenho inteiro sai dessa regra.</div>
+ <div class="box"><b>Por que 7 desenhos?</b><br>A escala maior tem 7 notas. Cada desenho começa num grau diferente na 6ª corda e sobe na diagonal. Juntos, cobrem o braço sem buraco — como o CAGED, mas com digitação regular.</div>
+ <div class="box"><b>3NPS × CAGED</b><br>CAGED fica numa região (vertical) e mostra o acorde dentro da escala. 3NPS atravessa regiões (diagonal) e regulariza a técnica. Um não substitui o outro: CAGED para harmonia, 3NPS para fraseado e velocidade.</div>
+ <div class="box"><b>Sequências para não soar exercício</b><br>Toque em grupos de 3 (1-2-3, 2-3-4, 3-4-5...) e de 4; depois salte graus (1-3-5-7). É assim que a escala vira frase — e frase vira música, inclusive enfeitando o Jorge Aragão entre um acorde e outro.</div>
+ </div>
+ <h3>Passo a passo para estudar</h3>
+ <ol>
+ <li><b>Semana 1:</b> padrão 1 em Sol maior e Dó maior, metrônomo lento, subindo e descendo sem errar o dedo.</li>
+ <li><b>Semana 2:</b> padrões 2 e 3, conectando com o 1 (termine um e continue no outro).</li>
+ <li><b>Semana 3:</b> padrões 4 a 7, um por dia, sempre dizendo o grau de cada nota.</li>
+ <li><b>Semana 4:</b> sequências em grupos de 3 e 4 sobre uma progressão ii–V–I, gravando e ouvindo de volta.</li>
+ </ol>`;
+ const $=id=>el.querySelector(id);
+ const rootSel=$("#tnRoot");
+ rootSel.innerHTML=NOTES.map((n,i)=>`<option value="${i}">${n}</option>`).join("");
+ rootSel.value=7; // Sol
+ const STEPS=[0,2,4,5,7,9,11];
+ const OPEN={6:4,5:9,4:2,3:7,2:11,1:4};
+ const BASE={6:40,5:45,4:50,3:55,2:59,1:64};
+ function patternNotes(root,pat){
+   // gera as notas do desenho: começa no grau 'pat' na 6ª corda, 3 notas por corda subindo
+   const startPc=(root+STEPS[pat])%12;
+   let fret=((startPc-OPEN[6])%12+12)%12;
+   if(fret===0)fret=12; // evita corda solta para o desenho ficar móvel
+   const notes=[];let grau=pat,oitava=0;
+   // midi da primeira nota
+   let midi=BASE[6]+fret;
+   for(let st=6;st>=1;st--){
+     for(let k=0;k<3;k++){
+       const g=grau%7,extra=Math.floor(grau/7);
+       const pc=(root+STEPS[g])%12;
+       // casa nesta corda que produz o midi atual
+       const fr=midi-BASE[st];
+       notes.push({st,f:fr,pc,grau:g+1,midi});
+       // próxima nota da escala
+       const nextGrau=grau+1;
+       const diff=(STEPS[nextGrau%7]+12*Math.floor(nextGrau/7))-(STEPS[g]+12*extra);
+       midi+=diff;grau=nextGrau;
+     }
+   }
+   return notes;
+ }
+ function fingers(notes){
+   // regra: distância 1 casa -> dedo vizinho; 2 casas -> pula um dedo; começa com 1 (ou 2 se o desenho pede)
+   const out=[];let lastSt=null,lastF=null,lastFinger=1;
+   notes.forEach((n,i)=>{
+     if(n.st!==lastSt){ // nova corda: decide dedo inicial pela distância até a próxima nota
+       const next=notes[i+1];
+       lastFinger=(next&&next.f-n.f===2)?1:1;
+       if(i>0&&notes[i-1].f>n.f)lastFinger=2;
+     }else{
+       const dist=n.f-lastF;
+       lastFinger=Math.min(4,lastFinger+(dist===1?1:2));
+     }
+     out.push(lastFinger);lastSt=n.st;lastF=n.f;
+   });
+   return out;
+ }
+ function draw(){
+   const root=+rootSel.value,pat=+$("#tnPat").value;
+   const notes=patternNotes(root,pat);
+   const ded=fingers(notes);
+   $("#tnInfo").innerHTML=`<b>${pcName(root)} maior</b> · padrão ${pat+1} (começa no grau ${pat+1}, nota ${pcName(root+STEPS[pat])}, 6ª corda casa ${notes[0].f}) · escala: ${STEPS.map(x=>pcName(root+x)).join(" · ")}`;
+   const frs=notes.map(n=>n.f),lo=Math.min(...frs),hi=Math.max(...frs);
+   const map={};notes.forEach((n,i)=>map[n.st+"-"+n.f]={n,dedo:ded[i]});
+   let h=`<div class="fretboard" style="grid-template-columns:3.2rem repeat(${hi-lo+1},1fr);min-width:${(hi-lo+2)*64}px">`;
+   h+=`<div class="cell head">corda\\casa</div>`;
+   for(let fr=lo;fr<=hi;fr++)h+=`<div class="cell head">${fr}</div>`;
+   for(let st=6;st>=1;st--){
+     h+=`<div class="cell head">${st}ª ${pcName(OPEN[st])}</div>`;
+     for(let fr=lo;fr<=hi;fr++){
+       const c=map[st+"-"+fr];
+       let cls="cell",label="";
+       if(c){cls+=" "+(c.n.grau===1?"root":"note");label=`${c.dedo}<br><span class="small">${pcName(c.n.pc)}</span>`}
+       h+=`<div class="${cls}" data-st="${st}" data-f="${fr}">${label}</div>`;
+     }
+   }
+   h+="</div>";
+   $("#tnBoard").innerHTML=h;
+   el.querySelectorAll("#tnBoard .cell[data-st]").forEach(c=>c.onclick=()=>playMidi(BASE[+c.dataset.st]+ +c.dataset.f,0,.7));
+ }
+ rootSel.onchange=draw;$("#tnPat").onchange=draw;
+ $("#tnPlay").onclick=()=>{
+   const notes=patternNotes(+rootSel.value,+$("#tnPat").value);
+   const seq=notes.concat(notes.slice(0,-1).reverse());
+   seq.forEach((n,i)=>playMidi(n.midi,i*.3,.5));
+ };
+ $("#tnSeq").onclick=()=>{
+   const notes=patternNotes(+rootSel.value,+$("#tnPat").value);
+   const seq=[];
+   for(let i=0;i+2<notes.length;i++)seq.push(notes[i],notes[i+1],notes[i+2]);
+   seq.forEach((n,i)=>playMidi(n.midi,i*.26,.45));
  };
  draw();
 });
