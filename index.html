@@ -610,28 +610,60 @@ module("campo","5 · Campo harmônico",el=>{
  draw();
 });
 
-/* 6 CICLO */
+/* 6 CICLO INTERATIVO: campo harmônico de cada nota */
 module("ciclo","6 · Ciclo de quintas",el=>{
- el.innerHTML=`<h2>6 · Ciclo de quintas e quartas</h2>
- <p class="lead">Andando de <b>quinta em quinta</b> você visita as 12 notas e ganha um sustenido por vez. Ao contrário, de <b>quarta em quarta</b>, ganha um bemol. É o mapa das tonalidades.</p>
+ el.innerHTML=`<h2>6 · Ciclo de quintas interativo</h2>
+ <p class="lead">Clique numa nota do ciclo: você vê a <b>escala</b>, a <b>armadura</b> (sustenidos/bemóis), a <b>relativa menor</b> e o <b>campo harmônico completo</b> daquela tonalidade — maior e menor — com botão para ouvir cada acorde.</p>
+ <div class="kid"><b>Explicando fácil, como para 12 anos:</b> o ciclo é uma roda-gigante das 12 notas. Andar uma casa no sentido horário é subir uma quinta (7 meio-tons) e ganhar um sustenido. Cada nota da roda é uma "cidade" com sua família de 7 acordes — clique na cidade para conhecer a família inteira.</div>
+ <div style="text-align:center;margin:.6rem 0">
+  <button class="sec" id="cycPrev">← Quarta (anti-horário)</button>
+  <button class="act" id="cycPlayKey">▶ Ouvir a tonalidade</button>
+  <button class="sec" id="cycNext">Quinta (horário) →</button>
+ </div>
  <div id="cyc" style="text-align:center"></div>
- <p id="cycInfo" class="lead" style="text-align:center">Clique numa nota do ciclo.</p>
+ <p id="cycInfo" class="lead" style="text-align:center"></p>
+ <div id="cycCampo"></div>
  <div class="grid">
  <div class="box"><b>Sentido horário (quintas)</b><br>C → G → D → A → E → B → F#… cada passo soma um # na armadura.</div>
  <div class="box"><b>Sentido anti-horário (quartas)</b><br>C → F → Bb → Eb → Ab… cada passo soma um bemol. No violão, quartas são o caminho natural entre cordas.</div>
- <div class="box"><b>Relativa menor</b><br>Toda maior tem uma menor com as mesmas notas: é o VI grau (C maior ↔ A menor).</div>
- <div class="box"><b>Uso prático</b><br>Progressões andam muito pelo ciclo: II–V–I é andar de quarta em quarta até a tônica.</div>
+ <div class="box"><b>Relativa menor</b><br>Toda maior tem uma menor com as mesmas notas: é o VI grau (C maior ↔ A menor). No campo harmônico abaixo, compare as duas tabelas: são os mesmos acordes em outra ordem.</div>
+ <div class="box"><b>Uso prático</b><br>Progressões andam muito pelo ciclo: II–V–I é andar de quarta em quarta até a tônica. Use os botões acima para passear pelo ciclo e ouvir cada tonalidade.</div>
  </div>`;
  const order=[0,7,2,9,4,11,6,1,8,3,10,5];
- let svg='<svg viewBox="0 0 420 420" style="max-width:440px;width:100%">';
- order.forEach((pc,i)=>{const a=i/12*Math.PI*2-Math.PI/2,x=210+165*Math.cos(a),y=210+165*Math.sin(a);
-  svg+=`<g data-pc="${pc}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="34" fill="${pc===rootPc?"#ef476f":"#1e1e28"}" stroke="#ffd166" stroke-width="2"/><text x="${x}" y="${y+7}" text-anchor="middle" fill="#f5f5f0" font-size="21" font-weight="700">${pcName(pc)}</text></g>`});
- svg+='<text x="210" y="205" text-anchor="middle" fill="#ffd166" font-size="20" font-weight="700">quintas →</text><text x="210" y="235" text-anchor="middle" fill="#b8b8c8" font-size="17">← quartas</text></svg>';
- el.querySelector("#cyc").innerHTML=svg;
- el.querySelectorAll("[data-pc]").forEach(g=>g.onclick=()=>{rootPc=+g.dataset.pc;
-  const rel=(rootPc+9)%12;
-  el.querySelector("#cycInfo").innerHTML=`<b>${pcName(rootPc)} maior</b> · relativa menor: <b>${pcName(rel)} menor</b> · dominante (V): ${pcName(rootPc+7)}7 · subdominante (IV): ${pcName(rootPc+5)}7M`;
-  playChord(chordMidis(rootPc,CHORDS["7M"].iv))});
+ const ARM={0:"nenhum acidente",7:"1 sustenido (F#)",2:"2 sustenidos (F# C#)",9:"3 sustenidos (F# C# G#)",4:"4 sustenidos (F# C# G# D#)",11:"5 sustenidos (F# C# G# D# A#)",6:"6 sustenidos / 6 bemóis (F# C# G# D# A# E# ou Bb Eb Ab Db Gb Cb)",1:"5 bemóis (Bb Eb Ab Db Gb)",8:"4 bemóis (Bb Eb Ab Db)",3:"3 bemóis (Bb Eb Ab)",10:"2 bemóis (Bb Eb)",5:"1 bemol (Bb)"};
+ const MAJ=[["I","7M",[0,4,7,11],"Tônica"],["II","m7",[0,3,7,10],"Subdominante"],["III","m7",[0,3,7,10],"Tônica"],["IV","7M",[0,4,7,11],"Subdominante"],["V","7",[0,4,7,10],"Dominante"],["VI","m7",[0,3,7,10],"Tônica"],["VII","m7b5",[0,3,6,10],"Dominante"]];
+ const MINN=[["I","m7",[0,3,7,10],"Tônica"],["II","m7b5",[0,3,6,10],"Subdominante"],["III","7M",[0,4,7,11],"Tônica"],["IV","m7",[0,3,7,10],"Subdominante"],["V","m7",[0,3,7,10],"Dominante (natural)"],["VI","7M",[0,4,7,11],"Subdominante"],["VII","7",[0,4,7,10],"Dominante (natural)"]];
+ const STEPS_MAJ=[0,2,4,5,7,9,11],STEPS_MIN=[0,2,3,5,7,8,10];
+ function campoTable(titulo,tonica,steps,defs){
+   let h=`<h3>${titulo}</h3><table><tr><th>Grau</th><th>Acorde</th><th>Notas do acorde</th><th>Função</th><th>Ouvir</th></tr>`;
+   defs.forEach((d,i)=>{const r=(tonica+steps[i])%12;
+     h+=`<tr><td><b>${d[0]}</b></td><td class="big" style="font-size:1.1rem">${pcName(r)}${d[1]}</td><td>${d[2].map(x=>pcName(r+x)).join(" – ")}</td><td>${d[3]}</td><td><button class="sec" data-cycplay="${r}|${d[2].join(",")}">▶</button></td></tr>`});
+   return h+"</table>";
+ }
+ function draw(){
+   let svg='<svg viewBox="0 0 420 420" style="max-width:440px;width:100%">';
+   order.forEach((pc,i)=>{const a=i/12*Math.PI*2-Math.PI/2,x=210+165*Math.cos(a),y=210+165*Math.sin(a);
+     const sel=pc===rootPc,rel=pc===(rootPc+9)%12,dom=pc===(rootPc+7)%12,sub=pc===(rootPc+5)%12;
+     const fill=sel?"#ef476f":rel?"#06d6a0":dom?"#ffd166":sub?"#4cc9f0":"#1e1e28";
+     const txt=(sel||rel||dom||sub)?"#111":"#f5f5f0";
+     svg+=`<g data-pc="${pc}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${sel?40:34}" fill="${fill}" stroke="#ffd166" stroke-width="${sel?4:2}"/><text x="${x}" y="${y+7}" text-anchor="middle" fill="${txt}" font-size="21" font-weight="700">${pcName(pc)}</text></g>`});
+   svg+=`<text x="210" y="198" text-anchor="middle" fill="#ffd166" font-size="24" font-weight="800">${pcName(rootPc)} maior</text><text x="210" y="226" text-anchor="middle" fill="#b8b8c8" font-size="17">relativa: ${pcName(rootPc+9)} menor</text><text x="210" y="250" text-anchor="middle" fill="#b8b8c8" font-size="15">quintas → · ← quartas</text></svg>`;
+   el.querySelector("#cyc").innerHTML=svg;
+   el.querySelectorAll("[data-pc]").forEach(g=>g.onclick=()=>{rootPc=+g.dataset.pc;draw();playChord(chordMidis(rootPc,CHORDS["7M"].iv))});
+   const escala=STEPS_MAJ.map(x=>pcName(rootPc+x)).join(" · ");
+   el.querySelector("#cycInfo").innerHTML=`<b>${pcName(rootPc)} maior</b> · escala: ${escala}<br>Armadura: ${ARM[rootPc]} · relativa menor: <b>${pcName(rootPc+9)} menor</b><br><span class="small">No ciclo: <span style="color:#ef476f">●</span> tônica · <span style="color:#06d6a0">●</span> relativa menor (VI) · <span style="color:#ffd166">●</span> dominante (V, quinta acima) · <span style="color:#4cc9f0">●</span> subdominante (IV, quarta acima)</span>`;
+   const rel=(rootPc+9)%12;
+   el.querySelector("#cycCampo").innerHTML=
+     campoTable(`Campo harmônico de ${pcName(rootPc)} maior`,rootPc,STEPS_MAJ,MAJ)+
+     `<p class="small">Progressões para testar: <b>II–V–I</b> = ${pcName(rootPc+2)}m7 → ${pcName(rootPc+7)}7 → ${pcName(rootPc)}7M · <b>I–VI–II–V</b> (samba) = ${pcName(rootPc)}7M → ${pcName(rootPc+9)}7 → ${pcName(rootPc+2)}m7 → ${pcName(rootPc+7)}7 · <b>I–IV–V</b> = ${pcName(rootPc)}7M → ${pcName(rootPc+5)}7M → ${pcName(rootPc+7)}7</p>`+
+     campoTable(`Campo harmônico de ${pcName(rel)} menor natural (relativa)`,rel,STEPS_MIN,MINN)+
+     `<p class="small">No menor, o V costuma virar dominante maior (${pcName(rel+7)}7, com a terça maior) para puxar de volta ao I — é a menor harmônica em ação. Progressão clássica: <b>II–V–I menor</b> = ${pcName(rel+2)}m7b5 → ${pcName(rel+7)}7 → ${pcName(rel)}m7.</p>`;
+   el.querySelectorAll("[data-cycplay]").forEach(b=>b.onclick=()=>{const[r,iv]=b.dataset.cycplay.split("|");playChord(chordMidis(+r,iv.split(",").map(Number)))});
+ }
+ el.querySelector("#cycNext").onclick=()=>{rootPc=(rootPc+7)%12;draw();playChord(chordMidis(rootPc,CHORDS["7M"].iv))};
+ el.querySelector("#cycPrev").onclick=()=>{rootPc=(rootPc+5)%12;draw();playChord(chordMidis(rootPc,CHORDS["7M"].iv))};
+ el.querySelector("#cycPlayKey").onclick=()=>{const seq=[0,2,4,5,7,9,11,12];seq.forEach((x,i)=>playMidi(60+((rootPc+x)%12)+(rootPc+x>=12?12:0),i*.32,.5))};
+ draw();
 });
 
 /* 7 INTERVALOS */
