@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teoria do Violão Completa — Vinícius</title>
+<style>
+:root{--bg:#0B0B0D;--card:#16161c;--card2:#1e1e28;--txt:#f5f5f0;--mut:#b8b8c8;--acc:#ffd166;--acc2:#06d6a0;--acc3:#4cc9f0;--acc4:#ef476f;--bord:#333344}
+*{box-sizing:border-box}
+html{font-size:20px}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+header{padding:1rem;text-align:center;border-bottom:3px solid var(--acc)}
+header h1{margin:.2rem 0;font-size:1.7rem;color:var(--acc)}
+header p{margin:.2rem 0;color:var(--mut)}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;padding:.8rem;position:sticky;top:0;background:var(--bg);z-index:10;border-bottom:1px solid var(--bord)}
+nav button{background:var(--card2);color:var(--txt);border:2px solid var(--bord);border-radius:.6rem;padding:.45rem .8rem;font-size:1rem;cursor:pointer}
+nav button.on{background:var(--acc);color:#111;border-color:var(--acc);font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:1rem}
+section{display:none;background:var(--card);border:1px solid var(--bord);border-radius:1rem;padding:1.2rem;margin-bottom:1rem}
+section.on{display:block}
+h2{color:var(--acc);margin-top:0;font-size:1.45rem}
+h3{color:var(--acc3)}
+.lead{font-size:1.1rem}
+.mut{color:var(--mut)}
+.controls{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin:.8rem 0}
+label{color:var(--mut)}
+select,input{background:var(--card2);color:var(--txt);border:2px solid var(--bord);border-radius:.5rem;padding:.4rem .6rem;font-size:1rem}
+button.act{background:var(--acc2);color:#06281d;border:none;border-radius:.6rem;padding:.5rem 1rem;font-size:1rem;font-weight:700;cursor:pointer}
+button.sec{background:var(--card2);color:var(--txt);border:2px solid var(--acc3);border-radius:.6rem;padding:.5rem 1rem;font-size:1rem;cursor:pointer}
+.board{overflow-x:auto;padding:.6rem 0}
+.fretboard{display:grid;min-width:760px;gap:2px}
+.cell{height:2.1rem;display:flex;align-items:center;justify-content:center;border-radius:.35rem;background:#22222e;color:#777;font-size:.82rem;cursor:pointer;border:1px solid #2c2c3a;user-select:none}
+.cell:hover{outline:2px solid var(--acc3)}
+.cell.head{background:transparent;border:none;color:var(--mut);cursor:default;font-size:.85rem}
+.cell.root{background:var(--acc4);color:#fff;font-weight:800}
+.cell.note{background:var(--acc3);color:#06222e;font-weight:700}
+.cell.third{background:var(--acc2);color:#06281d;font-weight:700}
+.cell.fifth{background:var(--acc);color:#332400;font-weight:700}
+.cell.seventh{background:#c77dff;color:#240046;font-weight:700}
+.cell.dim{opacity:.28}
+.legend{display:flex;flex-wrap:wrap;gap:1rem;color:var(--mut);font-size:.95rem}
+.dot{display:inline-block;width:1rem;height:1rem;border-radius:50%;vertical-align:-.15rem;margin-right:.3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem}
+.box{background:var(--card2);border:1px solid var(--bord);border-radius:.8rem;padding:.9rem}
+.box b{color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:.98rem}
+th,td{border:1px solid var(--bord);padding:.45rem .6rem;text-align:left}
+th{background:var(--card2);color:var(--acc)}
+.big{font-size:1.35rem;font-weight:800;color:var(--acc)}
+.kbd{background:#333;border-radius:.3rem;padding:.05rem .45rem;font-family:monospace}
+.progress{height:1.2rem;background:#22222e;border-radius:.6rem;overflow:hidden}
+.progress div{height:100%;background:var(--acc2);width:0%}
+footer{text-align:center;color:var(--mut);padding:1.5rem;font-size:.95rem}
+.shapes{display:flex;flex-wrap:wrap;gap:1rem}
+.shape{background:var(--card2);border:1px solid var(--bord);border-radius:.8rem;padding:.7rem;text-align:center}
+.shapeT{font-weight:700;color:var(--acc);margin-bottom:.4rem;font-size:.95rem}
+.diag{display:grid;gap:2px;min-width:230px}
+.dcell{height:1.9rem;display:flex;align-items:center;justify-content:center;background:#22222e;border:1px solid #2c2c3a;border-radius:.3rem;font-weight:800}
+.dcell.head{background:transparent;border:none;color:var(--mut);font-size:.85rem;font-weight:400}
+.dcell.root{background:var(--acc4);color:#fff}
+.dcell.third{background:var(--acc2);color:#06281d}
+.dcell.seventh{background:#c77dff;color:#240046}
+.dcell.note{background:var(--acc3);color:#06222e}
+.shapeF{font-family:monospace;color:var(--mut);margin:.4rem 0}
+.build{display:flex;flex-wrap:wrap;gap:.5rem;align-items:stretch}
+.bstep{background:var(--card2);border:1px solid var(--bord);border-radius:.8rem;padding:.7rem;text-align:center;min-width:7.5rem}
+.bdeg{color:var(--acc3);font-weight:700}
+.bnote{font-size:1.6rem;font-weight:800;color:var(--acc)}
+.barrow{display:flex;align-items:center;font-size:1.4rem;color:var(--mut)}
+.progCh{padding:.15rem .5rem;border-radius:.4rem;background:var(--card2)}
+.progCh.onCh{background:var(--acc);color:#111;font-weight:800}
+.song:hover{outline:2px solid var(--acc)}
+input[type=range]{accent-color:var(--acc2)}
+.grade{display:flex;gap:.35rem;margin:.6rem 0;flex-wrap:wrap}
+.gcell{width:2.6rem;height:2.6rem;display:flex;align-items:center;justify-content:center;background:#22222e;border:1px solid var(--bord);border-radius:.5rem;font-weight:800;color:var(--mut)}
+.gcell.gb{background:var(--acc4);color:#fff}
+.gcell.gx{background:var(--acc2);color:#06281d}
+.gcell.onCh{outline:3px solid var(--acc)}
+.dcell.fifth{background:var(--acc);color:#332400}
+.dcell.scaleNote{background:#123a4d;color:#bfe9ff;font-size:.82rem;cursor:pointer;border:1px dashed var(--acc3)}
+.dcell[data-midi]{cursor:pointer}
+optgroup{color:var(--acc)}
+.didactic{margin-top:1.2rem}.didactic hr{border:1px solid var(--bord);margin:1.2rem 0}.didactic ol li,.didactic ul li{margin:.35rem 0}
+@media(max-width:640px){html{font-size:19px}header h1{font-size:1.4rem}section{padding:.9rem}}
+</style>
+</head>
+<body>
+<header>
+<h1>🎸 Teoria do Violão Completa</h1>
+<p>Trilha didática: problema → passo a passo → aplicação → exercícios → quiz. Visual primeiro, termo técnico depois. Clique em qualquer nota para ouvir.</p>
+<p class="mut">Atalhos: <span class="kbd">1</span>–<span class="kbd">0</span> módulos · <span class="kbd">←</span><span class="kbd">→</span> trocar tonalidade · <span class="kbd">Espaço</span> tocar · <span class="kbd">A</span> acordes · <span class="kbd">M</span> músicas · <span class="kbd">E</span> escalas e modos · <span class="kbd">R</span> arpejos</p>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>Arquivo único, sem internet. Progresso salvo neste aparelho. Feito para o Vinícius — bons estudos! 🎶</footer>
+<script>
+"use strict";
+const NOTES=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const NOTES_PT={C:"Dó","C#":"Dó#",D:"Ré","D#":"Ré#",E:"Mi",F:"Fá","F#":"Fá#",G:"Sol","G#":"Sol#",A:"Lá","A#":"Lá#",B:"Si"};
+const STRINGS=[{n:"e (1ª)",midi:64},{n:"B (2ª)",midi:59},{n:"G (3ª)",midi:55},{n:"D (4ª)",midi:50},{n:"A (5ª)",midi:45},{n:"E (6ª)",midi:40}];
+let rootPc=0, audioCtx=null;
+function pcName(pc){return NOTES[((pc%12)+12)%12]}
+function ensureAudio(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();return audioCtx}
+function playMidi(midi,when=0,dur=1.1){const ctx=ensureAudio(),t=ctx.currentTime+when,f=440*Math.pow(2,(midi-69)/12);
+ const o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();
+ o.type="triangle";o.frequency.value=f;o2.type="sine";o2.frequency.value=f*2;
+ const g2=ctx.createGain();g2.gain.value=.25;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+ o.connect(g);o2.connect(g2);g2.connect(g);g.connect(ctx.destination);o.start(t);o2.start(t);o.stop(t+dur);o2.stop(t+dur)}
+function playSeq(midis,step=.32){midis.forEach((m,i)=>playMidi(m,i*step,1.2))}
+function playChord(midis){midis.forEach((m,i)=>playMidi(m,i*.07,1.8))}
+/* highlight: Map pc -> class ; frets count */
+function fretboard(highlight,frets=15,showAll=true){
+ let h='<div class="board"><div class="fretboard" style="grid-template-columns:3.2rem repeat('+(frets+1)+',1fr)">';
+ h+='<div class="cell head"></div>';for(let f=0;f<=frets;f++)h+='<div class="cell head">'+f+'</div>';
+ for(const s of STRINGS){h+='<div class="cell head">'+s.n+'</div>';
+  for(let f=0;f<=frets;f++){const midi=s.midi+f,pc=midi%12,cls=highlight.get(pc);
+   const label=(cls||showAll)?pcName(pc):"·";
+   h+='<div class="cell '+(cls||(showAll?"":"dim"))+'" data-midi="'+midi+'" title="'+pcName(pc)+'">'+label+'</div>'}}
+ return h+"</div></div>"}
+function bindBoard(el){el.querySelectorAll(".cell[data-midi]").forEach(c=>c.addEventListener("click",()=>playMidi(+c.dataset.midi)))}
+function rootSelect(id){let h='<label>Tonalidade <select id="'+id+'">';NOTES.forEach((n,i)=>{h+='<option value="'+i+'"'+(i===rootPc?" selected":"")+'>'+n+" ("+NOTES_PT[n]+")</option>"});return h+"</select></label>"}
+function legend(){return '<div class="legend"><span><span class="dot" style="background:var(--acc4)"></span>Tônica</span><span><span class="dot" style="background:var(--acc2)"></span>Terça</span><span><span class="dot" style="background:var(--acc)"></span>Quinta</span><span><span class="dot" style="background:#c77dff"></span>Sétima</span><span><span class="dot" style="background:var(--acc3)"></span>Outras notas</span></div>'}
+const SCALES={
+ /* --- Modos gregos (da escala maior) --- */
+ maior:{g:"Modos gregos",name:"Jônio (modo I) — maior",steps:[0,2,4,5,7,9,11],formula:"1 2 3 4 5 6 7",desc:"O som alegre e resolvido. É a mãe de quase tudo.",origem:"I grau da escala maior",caract:"7M (a sétima maior dá o brilho)",repouso:"7M / 6",clima:"Alegre, estável, 'casa'",chords:["7M","6","7M(9)","add9"],vamp:[[0,"7M"],[5,"7M"]]},
+ dorico:{g:"Modos gregos",name:"Dórico (modo II)",steps:[0,2,3,5,7,9,10],formula:"1 2 b3 4 5 6 b7",desc:"Menor com sexta maior: menor, mas esperançoso. O som do II grau e de muito samba/bossa.",origem:"II grau da escala maior (ex.: Ré dórico = notas de Dó maior)",caract:"6 (sexta maior sobre acorde menor)",repouso:"m7 / m6 / m9",clima:"Menor luminoso, funk, bossa, samba",chords:["m7","m6","m9","m11"],vamp:[[0,"m7"],[7,"7"]]},
+ frigio:{g:"Modos gregos",name:"Frígio (modo III)",steps:[0,1,3,5,7,8,10],formula:"1 b2 b3 4 5 b6 b7",desc:"Menor com segunda menor: som espanhol/flamenco.",origem:"III grau da escala maior",caract:"b2 (segunda menor)",repouso:"m7 / sus4(b9)",clima:"Espanhol, tenso, escuro",chords:["m7","sus4"],vamp:[[0,"m7"],[1,"7M"]]},
+ lidio:{g:"Modos gregos",name:"Lídio (modo IV)",steps:[0,2,4,6,7,9,11],formula:"1 2 3 #4 5 6 7",desc:"Maior com quarta aumentada: flutuante, de sonho. Combina com 7M e 7M(#11).",origem:"IV grau da escala maior",caract:"#4 (quarta aumentada)",repouso:"7M / 7M(9)",clima:"Flutuante, cinematográfico, bossa",chords:["7M","7M(9)","6"],vamp:[[0,"7M"],[2,"7"]]},
+ mixolidio:{g:"Modos gregos",name:"Mixolídio (modo V)",steps:[0,2,4,5,7,9,10],formula:"1 2 3 4 5 6 b7",desc:"Maior com sétima menor: a escala do acorde dominante 7, do blues maior e do baião.",origem:"V grau da escala maior",caract:"b7 sobre acorde maior",repouso:"7 / 7(9) / 13",clima:"Dominante, blues, forró, rock",chords:["7","7(9)","13","7sus4"],vamp:[[0,"7"],[10,"7M"]]},
+ menorNat:{g:"Modos gregos",name:"Eólio (modo VI) — menor natural",steps:[0,2,3,5,7,8,10],formula:"1 2 b3 4 5 b6 b7",desc:"O som melancólico. É o modo VI da escala maior relativa.",origem:"VI grau da escala maior (relativa menor)",caract:"b6 (sexta menor)",repouso:"m7",clima:"Melancólico, balada menor",chords:["m7","m9"],vamp:[[0,"m7"],[8,"7M"]]},
+ locrio:{g:"Modos gregos",name:"Lócrio (modo VII)",steps:[0,1,3,5,6,8,10],formula:"1 b2 b3 4 b5 b6 b7",desc:"O modo instável, para acorde m7b5 (meio-diminuto), II do tom menor.",origem:"VII grau da escala maior",caract:"b5 (quinta diminuta)",repouso:"m7b5",clima:"Instável, pede resolução",chords:["m7b5"],vamp:[[0,"m7b5"],[7,"7"]]},
+ /* --- Menores e seus modos --- */
+ menorHarm:{g:"Menores e modos",name:"Menor harmônica",steps:[0,2,3,5,7,8,11],formula:"1 2 b3 4 5 b6 7M",desc:"Menor com sétima maior: cria o V7 no tom menor. Som espanhol/oriental.",chords:["m7M","dim7"],vamp:[[0,"m7M"],[7,"7(b9)"]]},
+ menorMel:{g:"Menores e modos",name:"Menor melódica",steps:[0,2,3,5,7,9,11],formula:"1 2 b3 4 5 6 7M",desc:"Menor com sexta e sétima maiores. Base do jazz e de acordes como m7M e 7#11.",chords:["m7M","m6","m9"],vamp:[[0,"m7M"],[7,"7"]]},
+ doricoB2:{g:"Menores e modos",name:"Dórico b2 (frígio #6) — modo II da melódica",steps:[0,1,3,5,7,9,10],formula:"1 b2 b3 4 5 6 b7",desc:"Para m7 em contexto menor melódico; b2 dá o tempero.",chords:["m7","m9"],vamp:[[0,"m7"],[7,"7"]]},
+ lidioAum:{g:"Menores e modos",name:"Lídio aumentado — modo III da melódica",steps:[0,2,4,6,8,9,11],formula:"1 2 3 #4 #5 6 7M",desc:"Sobre 7M(#5): brilho e suspensão.",chords:["7M","aug"],vamp:[[0,"7M"],[2,"7"]]},
+ lidioB7:{g:"Menores e modos",name:"Lídio b7 (lídio-dominante) — modo IV da melódica",steps:[0,2,4,6,7,9,10],formula:"1 2 3 #4 5 6 b7",desc:"A escala do 7(#11): dominante que não quer resolver, muito bossa/jazz.",chords:["7(#11)","7(9)","13"],vamp:[[0,"7(#11)"],[2,"m7"]]},
+ mixoB6:{g:"Menores e modos",name:"Mixolídio b6 — modo V da melódica",steps:[0,2,4,5,7,8,10],formula:"1 2 3 4 5 b6 b7",desc:"Dominante com b6/b13: V do tom menor melódico.",chords:["7","7(b9)"],vamp:[[0,"7"],[5,"m7"]]},
+ locrioS2:{g:"Menores e modos",name:"Lócrio #2 (meio-diminuto) — modo VI da melódica",steps:[0,2,3,5,6,8,10],formula:"1 2 b3 4 b5 b6 b7",desc:"A melhor escala para m7b5: a 9 natural (2) soa bem, ao contrário do b2 do lócrio comum.",chords:["m7b5"],vamp:[[0,"m7b5"],[7,"7(b9)"]]},
+ alterado:{g:"Menores e modos",name:"Alterado (superlócrio) — modo VII da melódica",steps:[0,1,3,4,6,8,10],formula:"1 b2 b3 b4 b5 b6 b7",desc:"Todas as alterações do dominante: b9, #9, b5/#11, b13. Para 7alt resolvendo no I menor ou maior.",chords:["7(b9)","7(#9)","7"],vamp:[[0,"7(b9)"],[5,"m7"]]},
+ frigioDom:{g:"Menores e modos",name:"Frígio dominante (espanhola) — modo V da harmônica",steps:[0,1,4,5,7,8,10],formula:"1 b2 3 4 5 b6 b7",desc:"A escala do V7 no tom menor e do flamenco: terça maior com b2 e b6.",chords:["7","7(b9)","7sus4"],vamp:[[0,"7(b9)"],[5,"m7"]]},
+ lidioS2:{g:"Menores e modos",name:"Lídio #2 — modo VI da harmônica",steps:[0,3,4,6,7,9,11],formula:"1 #2 3 #4 5 6 7M",desc:"Sobre 7M com #9/#11: cor exótica, pouco comum.",chords:["7M"],vamp:[[0,"7M"],[7,"7"]]},
+ locrioS6:{g:"Menores e modos",name:"Lócrio #6 — modo II da harmônica",steps:[0,1,3,5,6,9,10],formula:"1 b2 b3 4 b5 6 b7",desc:"Para m7b5 no tom menor harmônico.",chords:["m7b5"],vamp:[[0,"m7b5"],[7,"7"]]},
+ jonioS5:{g:"Menores e modos",name:"Jônio #5 — modo III da harmônica",steps:[0,2,4,5,8,9,11],formula:"1 2 3 4 #5 6 7M",desc:"Sobre 7M(#5), III do tom menor.",chords:["7M","aug"],vamp:[[0,"7M"],[7,"7"]]},
+ doricoS4:{g:"Menores e modos",name:"Dórico #4 (romena) — modo IV da harmônica",steps:[0,2,3,6,7,9,10],formula:"1 2 b3 #4 5 6 b7",desc:"Menor com #4: som cigano/romeno sobre m7.",chords:["m7","m6"],vamp:[[0,"m7"],[7,"7"]]},
+ superlocrioBb7:{g:"Menores e modos",name:"Superlócrio bb7 — modo VII da harmônica",steps:[0,1,3,4,6,8,9],formula:"1 b2 b3 b4 b5 b6 bb7",desc:"Para dim7: todas as notas do diminuto estão aqui.",chords:["dim7"],vamp:[[0,"dim7"],[5,"m7"]]},
+ maiorHarm:{g:"Menores e modos",name:"Maior harmônica",steps:[0,2,4,5,7,8,11],formula:"1 2 3 4 5 b6 7M",desc:"Maior com b6: cor clássica/oriental sobre 7M.",chords:["7M"],vamp:[[0,"7M"],[5,"m7"]]},
+ /* --- Pentatônicas, blues, hexatônicas --- */
+ pentaMaior:{g:"Pentatônicas e blues",name:"Pentatônica maior",steps:[0,2,4,7,9],formula:"1 2 3 5 6",desc:"Cinco notas sem semitom: quase impossível soar errado. Country, pop, samba melódico.",chords:["7M","6","add9"],vamp:[[0,"7M"],[9,"m7"]]},
+ pentaMenor:{g:"Pentatônicas e blues",name:"Pentatônica menor",steps:[0,3,5,7,10],formula:"1 b3 4 5 b7",desc:"A escala do rock e do blues. Cinco desenhos cobrem o braço.",chords:["m7","7"],vamp:[[0,"m7"],[7,"7"]]},
+ blues:{g:"Pentatônicas e blues",name:"Blues menor",steps:[0,3,5,6,7,10],formula:"1 b3 4 b5 5 b7",desc:"Pentatônica menor + blue note (b5).",chords:["7","m7"],vamp:[[0,"7"],[5,"7"]]},
+ bluesMaior:{g:"Pentatônicas e blues",name:"Blues maior",steps:[0,2,3,4,7,9],formula:"1 2 b3 3 5 6",desc:"Pentatônica maior com b3 de passagem: o som do blues alegre/country.",chords:["7","7(9)","13"],vamp:[[0,"7"],[5,"7"]]},
+ hexaMaior:{g:"Pentatônicas e blues",name:"Hexatônica maior (sem a 4ª)",steps:[0,2,4,7,9,11],formula:"1 2 3 5 6 7M",desc:"Maior sem a quarta: evita o choque com a terça do 7M.",chords:["7M","6"],vamp:[[0,"7M"],[9,"m7"]]},
+ inSen:{g:"Pentatônicas e blues",name:"In (japonesa)",steps:[0,1,5,7,8],formula:"1 b2 4 5 b6",desc:"Pentatônica japonesa: som oriental sobre m7/sus.",chords:["m7","sus4"],vamp:[[0,"m7"],[8,"7M"]]},
+ hirajoshi:{g:"Pentatônicas e blues",name:"Hirajōshi (japonesa)",steps:[0,2,3,7,8],formula:"1 2 b3 5 b6",desc:"Outra cor japonesa, menor e espaçosa.",chords:["m7"],vamp:[[0,"m7"],[8,"7M"]]},
+ /* --- Simétricas e exóticas --- */
+ tonsInteiros:{g:"Simétricas e exóticas",name:"Tons inteiros",steps:[0,2,4,6,8,10],formula:"1 2 3 #4 #5 b7",desc:"Só tons inteiros: flutua sem resolver. Para 7(#5)/7(#11), clima Debussy.",chords:["7(#11)","aug","7"],vamp:[[0,"7(#11)"],[6,"7"]]},
+ dimTS:{g:"Simétricas e exóticas",name:"Diminuta tom–semitom",steps:[0,2,3,5,6,8,9,11],formula:"1 2 b3 4 b5 b6 6 7M",desc:"Simétrica, repete a cada 3 casas. Para dim7 (todas as notas do acorde estão aqui).",chords:["dim7"],vamp:[[0,"dim7"],[5,"m7"]]},
+ dimST:{g:"Simétricas e exóticas",name:"Diminuta semitom–tom",steps:[0,1,3,4,6,7,9,10],formula:"1 b2 b3 3 #4 5 6 b7",desc:"A escala do dominante com b9: 7(b9), 7(#9), 7(#11), 13. Rei do jazz/samba harmonizado.",chords:["7(b9)","7(#9)","7"],vamp:[[0,"7(b9)"],[5,"7M"]]},
+ aumentada:{g:"Simétricas e exóticas",name:"Aumentada",steps:[0,3,4,7,8,11],formula:"1 b3 3 5 #5 7M",desc:"Simétrica de 6 notas para acordes aumentados e 7M(#5).",chords:["aug","7M"],vamp:[[0,"aug"],[5,"7M"]]},
+ cromatica:{g:"Simétricas e exóticas",name:"Cromática",steps:[0,1,2,3,4,5,6,7,8,9,10,11],formula:"todos os 12 semitons",desc:"Todas as notas: use como passagem entre notas do acorde, nunca como repouso.",chords:["7","m7","7M"],vamp:[[0,"7"],[5,"7M"]]},
+ bebopMaior:{g:"Simétricas e exóticas",name:"Bebop maior",steps:[0,2,4,5,7,8,9,11],formula:"1 2 3 4 5 b6 6 7M",desc:"Maior com b6 de passagem: notas do 7M caem nos tempos fortes em semicolcheias.",chords:["7M","6"],vamp:[[0,"7M"],[2,"m7"]]},
+ bebopDom:{g:"Simétricas e exóticas",name:"Bebop dominante",steps:[0,2,4,5,7,9,10,11],formula:"1 2 3 4 5 6 b7 7M",desc:"Mixolídio com 7M de passagem: o fraseado clássico sobre o V7.",chords:["7","7(9)","13"],vamp:[[0,"7"],[5,"7M"]]},
+ bebopMenor:{g:"Simétricas e exóticas",name:"Bebop menor (dórico bebop)",steps:[0,2,3,5,7,9,10,11],formula:"1 2 b3 4 5 6 b7 7M",desc:"Dórico com 7M de passagem, para m7 em fraseado rápido.",chords:["m7","m9"],vamp:[[0,"m7"],[7,"7"]]},
+ espanhola8:{g:"Simétricas e exóticas",name:"Espanhola de 8 notas",steps:[0,1,3,4,5,6,8,10],formula:"1 b2 b3 3 4 b5 b6 b7",desc:"Frígio + frígio dominante juntos: flamenco sobre 7(b9)/m7.",chords:["7(b9)","m7"],vamp:[[0,"7(b9)"],[5,"m7"]]},
+ hungaraMenor:{g:"Simétricas e exóticas",name:"Húngara menor",steps:[0,2,3,6,7,8,11],formula:"1 2 b3 #4 5 b6 7M",desc:"Menor harmônica com #4: som cigano.",chords:["m7M","dim7"],vamp:[[0,"m7M"],[7,"7"]]},
+ napolitanaMaior:{g:"Simétricas e exóticas",name:"Napolitana maior",steps:[0,1,3,5,7,9,11],formula:"1 b2 b3 4 5 6 7M",desc:"Menor melódica com b2: cor clássica sobre m7M.",chords:["m7M"],vamp:[[0,"m7M"],[7,"7"]]},
+ napolitanaMenor:{g:"Simétricas e exóticas",name:"Napolitana menor",steps:[0,1,3,5,7,8,11],formula:"1 b2 b3 4 5 b6 7M",desc:"Menor harmônica com b2.",chords:["m7M","dim7"],vamp:[[0,"m7M"],[7,"7(b9)"]]},
+ persa:{g:"Simétricas e exóticas",name:"Persa",steps:[0,1,4,5,6,8,11],formula:"1 b2 3 4 b5 b6 7M",desc:"Cor do Oriente Médio sobre acorde maior/dominante.",chords:["7","7M"],vamp:[[0,"7"],[5,"m7"]]},
+ enigmatica:{g:"Simétricas e exóticas",name:"Enigmática",steps:[0,1,4,6,8,10,11],formula:"1 b2 3 #4 #5 b7 7M",desc:"A escala 'enigma' de Verdi: curiosidade teórica, som instável.",chords:["7","aug"],vamp:[[0,"7"],[6,"7"]]}
+};
+/* acorde -> escalas que funcionam (chord-scale) */
+const CHORD_SCALE=[
+ ["7M / 6 / 7M(9)","Jônio, Lídio, pentatônica maior, hexatônica maior, bebop maior"],
+ ["m7 / m9 / m11","Dórico, eólio (menor natural), pentatônica menor, bebop menor"],
+ ["m7M / m6","Menor melódica, menor harmônica, napolitana maior"],
+ ["7 / 7(9) / 13","Mixolídio, blues maior/menor, bebop dominante, lídio b7 (com #11)"],
+ ["7(#11)","Lídio b7, tons inteiros, diminuta semitom–tom"],
+ ["7(b9) / 7(#9) / 7alt","Alterado, diminuta semitom–tom, frígio dominante, espanhola 8 notas"],
+ ["m7b5","Lócrio #2 (melhor), lócrio, lócrio #6"],
+ ["dim7","Diminuta tom–semitom, superlócrio bb7, menor harmônica (do VII)"],
+ ["aug / 7M(#5)","Tons inteiros, aumentada, lídio aumentado, jônio #5"],
+ ["sus4 / 7sus4","Mixolídio, dórico, frígio, pentatônica menor"]
+];
+const CHORDS={
+ "":{name:"Maior (tríade)",iv:[0,4,7],desc:"1 – 3 – 5. Som alegre e estável."},
+ m:{name:"Menor (tríade)",iv:[0,3,7],desc:"1 – b3 – 5. A terça menor muda o humor."},
+ dim:{name:"Diminuto (tríade)",iv:[0,3,6],desc:"1 – b3 – b5. Tensão que pede resolução."},
+ aug:{name:"Aumentado",iv:[0,4,8],desc:"1 – 3 – #5. Som suspenso, de passagem."},
+ sus4:{name:"Sus4",iv:[0,5,7],desc:"1 – 4 – 5. A quarta substitui a terça: suspensão."},
+ sus2:{name:"Sus2",iv:[0,2,7],desc:"1 – 2 – 5. Aberto e arejado."},
+ "7M":{name:"Maior com sétima maior",iv:[0,4,7,11],desc:"1 – 3 – 5 – 7M. O acorde da bossa e do samba sofisticado."},
+ m7:{name:"Menor com sétima",iv:[0,3,7,10],desc:"1 – b3 – 5 – b7. O II grau do campo maior."},
+ "7":{name:"Dominante",iv:[0,4,7,10],desc:"1 – 3 – 5 – b7. O V grau: tensão que resolve na tônica."},
+ m7b5:{name:"Meio-diminuto",iv:[0,3,6,10],desc:"1 – b3 – b5 – b7. O II grau do tom menor."},
+ dim7:{name:"Diminuto com sétima",iv:[0,3,6,9],desc:"1 – b3 – b5 – bb7. Simétrico: se repete a cada 3 casas. Rei das passagens no samba."},
+ m7M:{name:"Menor com sétima maior",iv:[0,3,7,11],desc:"1 – b3 – 5 – 7M. Som de filme de suspense elegante."},
+ add9:{name:"Add9",iv:[0,4,7,14],desc:"Tríade maior + nona, sem sétima."},
+ "6":{name:"Sexta",iv:[0,4,7,9],desc:"1 – 3 – 5 – 6. Final clássico de samba e choro."},
+ m6:{name:"Menor com sexta",iv:[0,3,7,9],desc:"1 – b3 – 5 – 6."}
+};
+function chordHighlight(root,iv){const m=new Map();iv.forEach((s,i)=>{const pc=(root+s)%12;m.set(pc,i===0?"root":s%12===3||s%12===4?"third":s%12===6||s%12===7||s%12===8?"fifth":s%12===9||s%12===10||s%12===11?"seventh":"note")});return m}
+function scaleHighlight(root,steps){const m=new Map();steps.forEach(s=>m.set((root+s)%12,s===0?"root":"note"));return m}
+function chordMidis(root,iv,base=48){return iv.map(s=>base+((root+s)%12)+ (s>=12?12:0))}
+const MODULES=[];
+function module(id,title,render){MODULES.push({id,title,render})}
+
+/* 1 BRAÇO */
+module("braco","1 · Braço",el=>{
+ el.innerHTML=`<h2>1 · O braço inteiro, sem mistério</h2>
+ <p class="lead">Imagine o braço como um mapa: cada casa sobe <b>meio-tom</b>. As notas naturais (sem #) são as teclas brancas do piano.</p>
+ <div class="controls">${rootSelect("r1")}
+ <label><input type="checkbox" id="nat" checked> Só notas naturais em destaque</label>
+ <label>Casas <select id="frets"><option>12</option><option selected>15</option><option>24</option></select></label></div>
+ <div id="b1"></div>${legend()}
+ <div class="grid">
+ <div class="box"><b>Afinação padrão</b><br>6ª Mi · 5ª Lá · 4ª Ré · 3ª Sol · 2ª Si · 1ª Mi<br><span class="mut">Mnemônico: <b>Mi Lá Ré Sol Si Mi</b></span></div>
+ <div class="box"><b>Casa 12 = corda solta</b><br>Na casa 12 a nota se repete uma oitava acima. Aprendeu até a 12, aprendeu o braço todo.</div>
+ <div class="box"><b>Marcadores</b><br>Casas 3, 5, 7, 9 e 12 (duplo). Use-os como placas de rua para se localizar.</div>
+ <div class="box"><b>Termo técnico</b><br>Notas com # são os <b>acidentes</b> (sustenidos). Entre Mi–Fá e Si–Dó não há acidente: é meio-tom direto.</div>
+ </div>`;
+ const draw=()=>{const nat=el.querySelector("#nat").checked,fr=+el.querySelector("#frets").value;
+  const hl=new Map();hl.set(rootPc,"root");
+  if(nat)[0,2,4,5,7,9,11].forEach(pc=>{if(pc!==rootPc)hl.set(pc,"note")});
+  const b=el.querySelector("#b1");b.innerHTML=fretboard(hl,fr,!nat);bindBoard(b)};
+ el.querySelector("#r1").onchange=e=>{rootPc=+e.target.value;draw()};
+ el.querySelector("#nat").onchange=draw;el.querySelector("#frets").onchange=draw;draw();
+});
+
+/* 2 ESCALAS E MODOS COMPLETO */
+module("escalas","2 · Escalas e modos",el=>{
+ const groups=[...new Set(Object.values(SCALES).map(s=>s.g))];
+ let opts=groups.map(g=>`<optgroup label="${g}">`+
+  Object.entries(SCALES).filter(([,v])=>v.g===g).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join("")+"</optgroup>").join("");
+ const chordOpts=["7M","6","m7","m9","7","7(9)","13","7(#11)","7(b9)","7(#9)","m7b5","dim7","m7M","aug","7sus4"]
+  .map(q=>`<option value="${q}">${q}</option>`).join("");
+ el.innerHTML=`<h2>2 · Todas as escalas, modos gregos e como tocar sobre os acordes</h2>
+ <p class="lead">Escala é uma <b>receita de distâncias</b> a partir da tônica. O segredo de tocar bem sobre um acorde: as <b>notas do acorde</b> (tônica, terça, quinta, sétima) são os pontos de repouso; as outras notas da escala são <b>passagem e cor</b>. Abaixo você vê os dois desenhos sobrepostos.</p>
+ <div class="controls">${rootSelect("r2")}<label>Escala / modo <select id="sc">${opts}</select></label>
+ <label>Acorde por baixo <select id="scCh">${chordOpts}</select></label>
+ <label>Posição <select id="pos"><option value="all">Braço inteiro</option><option value="0">Aberta (0–5)</option><option value="4">Meio (4–9)</option><option value="8">Aguda (8–13)</option><option value="11">Aguda 2 (11–16)</option></select></label></div>
+ <p id="scInfo" class="lead"></p>
+ <h3>Ouvir e treinar a escala</h3>
+ <div class="controls">
+ <button class="act" id="playSc">▶ Sobe e desce</button>
+ <button class="sec" id="playTercas">▶ Em terças</button>
+ <button class="sec" id="playQuartas">▶ Em quartas</button>
+ <button class="sec" id="play1234">▶ Sequência 1-2-3-4</button>
+ <button class="sec" id="playArp">▶ Arpejo + escala</button>
+ <button class="sec" id="playFromChord">▶ Escala a partir de cada nota do acorde</button>
+ </div>
+ <h3>Desenho da escala no braço (notas do acorde em destaque)</h3>
+ <div id="b2"></div>${legend()}
+ <p class="mut">Vermelho tônica · verde terça · amarelo quinta · roxo sétima · azul demais notas da escala. Clique em qualquer nota para ouvir.</p>
+ <h3>Desenho do acorde + escala ao redor (sobreposição)</h3>
+ <p class="mut">Bolinha numerada = desenho tocável do acorde (número = dedo). Ponto azul pequeno = nota da escala ao redor, para frasear sem sair da região. Três regiões do braço:</p>
+ <div id="overlay" class="shapes"></div>
+ <h3>Modos gregos em um olhar</h3>
+ <div id="modosTable"></div>
+ <h3>Tabela acorde → escalas que funcionam (chord-scale)</h3>
+ <div id="chordScaleTable"></div>
+ <h3>Aplicação em progressões (loop com a escala de cada acorde)</h3>
+ <div class="controls"><label>Andamento <input type="range" id="scBpm" min="50" max="140" value="80"> <b id="scBpmV">80 bpm</b></label>
+ <button class="sec" id="scStop">■ Parar loop</button></div>
+ <div class="controls">
+ <button class="sec" data-aplic="maior">II–V–I maior</button>
+ <button class="sec" data-aplic="menor">II–V–I menor</button>
+ <button class="sec" data-aplic="samba">Samba I–VI–II–V</button>
+ <button class="sec" data-aplic="blues">Blues I7–IV7–V7</button>
+ <button class="sec" data-aplic="vamp">Vamp do modo escolhido</button>
+ </div>
+ <p id="aplicInfo" class="lead"></p><div id="bAplic"></div>
+ <div class="box"><b>Como praticar (passo a passo):</b> 1) toque só o desenho do acorde; 2) toque a escala na mesma região, parando nas notas do acorde; 3) arpejo subindo + escala descendo; 4) frases curtas terminando na terça ou na sétima; 5) ligue o loop da progressão e troque de escala junto com o acorde, sem parar.</div>`;
+ /* tabelas fixas */
+ const MODOS=[["Jônio","I","7M","7M","Alegre, casa"],["Dórico","II","6","m7","Menor luminoso"],["Frígio","III","b2","m7","Espanhol"],["Lídio","IV","#4","7M","Flutuante"],["Mixolídio","V","b7","7","Dominante/blues"],["Eólio","VI","b6","m7","Melancólico"],["Lócrio","VII","b5","m7b5","Instável"]];
+ el.querySelector("#modosTable").innerHTML="<table><tr><th>Modo</th><th>Grau</th><th>Nota característica</th><th>Acorde de repouso</th><th>Clima</th></tr>"+
+  MODOS.map(m=>`<tr><td><b>${m[0]}</b></td><td>${m[1]}</td><td>${m[2]}</td><td>${m[3]}</td><td>${m[4]}</td></tr>`).join("")+"</table>"+
+  '<p class="mut">Todos nascem da mesma escala maior: Ré dórico, Mi frígio, Fá lídio etc. são as notas de Dó maior começando em graus diferentes. Escolha o modo no seletor acima para ver desenho, vamp e acordes.</p>';
+ el.querySelector("#chordScaleTable").innerHTML="<table><tr><th>Acorde</th><th>Escalas / modos que funcionam</th></tr>"+
+  CHORD_SCALE.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")+"</table>";
+ const boardRange=(hl,lo,hi)=>{
+  let h='<div class="board"><div class="fretboard" style="grid-template-columns:3.2rem repeat('+(hi-lo+1)+',1fr)">';
+  h+='<div class="cell head"></div>';for(let f=lo;f<=hi;f++)h+='<div class="cell head">'+f+'</div>';
+  for(const s of STRINGS){h+='<div class="cell head">'+s.n+'</div>';
+   for(let f=lo;f<=hi;f++){const midi=s.midi+f,pc=midi%12,cls=hl.get(pc);
+    h+='<div class="cell '+(cls||"dim")+'" data-midi="'+midi+'">'+(cls?pcName(pc):"·")+'</div>'}}
+  return h+"</div></div>"};
+ const overlayDiagram=(root,iv,steps,frets,title)=>{
+  const played=frets.filter(f=>f>0);
+  const lo=Math.max(0,(played.length?Math.min(...played):0)-1);
+  const hi=Math.max(lo+4,played.length?Math.max(...played):4);
+  const scalePcs=new Set(steps.map(s=>(root+s)%12));
+  let h='<div class="shape"><div class="shapeT">'+title+'</div><div class="diag" style="grid-template-columns:2.6rem repeat(6,1fr)">';
+  h+='<div class="dcell head"></div>'+["6ª","5ª","4ª","3ª","2ª","1ª"].map(s=>'<div class="dcell head">'+s+'</div>').join("");
+  h+='<div class="dcell head">corda</div>'+frets.map(f=>'<div class="dcell head">'+(f<0?"×":f===0?"○":"")+'</div>').join("");
+  for(let fret=lo;fret<=hi;fret++){
+   h+='<div class="dcell head">'+(fret===0?"":fret)+'</div>';
+   for(let s=0;s<6;s++){const pc=(STR6[s]+fret)%12;
+    if(frets[s]===fret&&fret>=0){
+     const rel=(pc-root+12)%12;
+     const cls=rel===0?"root":rel===3||rel===4?"third":rel===6||rel===7||rel===8?"fifth":rel===9||rel===10||rel===11?"seventh":"note";
+     h+='<div class="dcell '+cls+'" data-midi="'+(STR6[s]+fret)+'" title="'+pcName(pc)+' — nota do acorde">'+(fret===0?"○":fingerFor(frets,s))+'</div>';
+    }else if(scalePcs.has(pc)){
+     h+='<div class="dcell scaleNote" data-midi="'+(STR6[s]+fret)+'" title="'+pcName(pc)+' — nota da escala">'+pcName(pc)+'</div>';
+    }else h+='<div class="dcell"></div>'}}
+  h+='</div><div class="shapeF">acorde: '+frets.map(f=>f<0?"×":f).join(" ")+'</div>';
+  h+='<button class="sec playShape" data-frets="'+frets.join(",")+'">▶ Ouvir acorde</button></div>';
+  return h};
+ const cur=()=>({sc:SCALES[el.querySelector("#sc").value],q:el.querySelector("#scCh").value});
+ const draw=()=>{
+  const {sc,q}=cur();const iv=CHORDS[q].iv;
+  /* info */
+  let info=`<b>${pcName(rootPc)} ${sc.name}</b> · fórmula ${sc.formula}<br>Notas: ${sc.steps.map(s=>pcName(rootPc+s)).join(" – ")}<br><span class="mut">${sc.desc}</span>`;
+  if(sc.origem)info+=`<br><b>Origem:</b> ${sc.origem} · <b>Nota característica:</b> ${sc.caract} · <b>Repouso:</b> ${pcName(rootPc)}${sc.repouso} · <b>Clima:</b> ${sc.clima}`;
+  if(sc.chords)info+=`<br><b>Funciona sobre:</b> ${sc.chords.map(c=>pcName(rootPc)+c).join(", ")}`;
+  el.querySelector("#scInfo").innerHTML=info;
+  /* braço: escala + destaque das notas do acorde */
+  const hl=scaleHighlight(rootPc,sc.steps);
+  chordHighlight(rootPc,iv).forEach((cls,pc)=>hl.set(pc,cls));
+  const pos=el.querySelector("#pos").value;
+  const b=el.querySelector("#b2");
+  b.innerHTML=pos==="all"?fretboard(hl,15,false):boardRange(hl,+pos,+pos+5);
+  bindBoard(b);
+  /* sobreposição em 3 regiões */
+  const regs=voicingRegions(rootPc,iv,undefined);
+  const picks=[];
+  regs.forEach(r=>{if(r.shapes.length)picks.push({name:r.name,frets:r.shapes[0]})});
+  el.querySelector("#overlay").innerHTML=picks.slice(0,3)
+   .map(p=>overlayDiagram(rootPc,iv,sc.steps,p.frets,pcName(rootPc)+q+" · "+p.name.split(" (")[0])).join("")
+   ||'<p class="mut">Sem desenho confortável para esse acorde — troque o tipo de acorde.</p>';
+  bindShapes(el);
+  el.querySelectorAll("#overlay .dcell[data-midi]").forEach(c=>c.addEventListener("click",()=>playMidi(+c.dataset.midi)));
+ };
+ el.querySelector("#r2").onchange=e=>{rootPc=+e.target.value;draw()};
+ el.querySelector("#sc").onchange=()=>{
+  const sc=SCALES[el.querySelector("#sc").value];
+  if(sc.chords&&sc.chords.length&&CHORDS[sc.chords[0]])el.querySelector("#scCh").value=sc.chords[0];
+  draw()};
+ el.querySelector("#scCh").onchange=draw;
+ el.querySelector("#pos").onchange=draw;
+ /* exercícios */
+ const scaleMidis=()=>{const {sc}=cur();const base=48+rootPc;
+  return [...sc.steps.map(s=>base+s),base+12]};
+ el.querySelector("#playSc").onclick=()=>{const m=scaleMidis();playSeq([...m,...[...m].reverse().slice(1)],.3)};
+ el.querySelector("#playTercas").onclick=()=>{const m=scaleMidis();const seq=[];
+  for(let i=0;i<m.length-2;i++)seq.push(m[i],m[i+2]);playSeq(seq,.26)};
+ el.querySelector("#playQuartas").onclick=()=>{const m=scaleMidis();const seq=[];
+  for(let i=0;i<m.length-3;i++)seq.push(m[i],m[i+3]);playSeq(seq,.26)};
+ el.querySelector("#play1234").onclick=()=>{const m=scaleMidis();const seq=[];
+  for(let i=0;i<m.length-3;i++)seq.push(m[i],m[i+1],m[i+2],m[i+3]);playSeq(seq,.22)};
+ el.querySelector("#playArp").onclick=()=>{const {q}=cur();const m=scaleMidis();
+  playSeq([...chordMidis(rootPc,CHORDS[q].iv),...[...m].reverse()],.3)};
+ el.querySelector("#playFromChord").onclick=()=>{const {sc,q}=cur();const seq=[];
+  CHORDS[q].iv.slice(0,4).forEach(s=>{const start=48+rootPc+s;
+   sc.steps.forEach(st=>{const d=((st-s)%12+12)%12;seq.push(start+d)});seq.push(start+12)});
+  playSeq(seq,.2)};
+ /* aplicações em progressões */
+ const APLIC={
+  maior:{nome:"II–V–I maior",passos:[[2,"m7","dorico"],[7,"7","mixolidio"],[0,"7M","maior"]]},
+  menor:{nome:"II–V–I menor",passos:[[2,"m7b5","locrioS2"],[7,"7(b9)","frigioDom"],[0,"m7","dorico"]]},
+  samba:{nome:"Samba I–VI–II–V",passos:[[0,"7M","lidio"],[9,"7","mixolidio"],[2,"m7","dorico"],[7,"7","mixolidio"]]},
+  blues:{nome:"Blues I7–IV7–V7",passos:[[0,"7","blues"],[5,"7","blues"],[0,"7","blues"],[7,"7","mixolidio"]]}
+ };
+ let timer=null;
+ const stop=()=>{if(timer){clearTimeout(timer);timer=null}};
+ el.querySelector("#scStop").onclick=stop;
+ el.querySelector("#scBpm").oninput=e=>el.querySelector("#scBpmV").textContent=e.target.value+" bpm";
+ el.querySelectorAll("[data-aplic]").forEach(btn=>btn.onclick=()=>{
+  stop();
+  let passos,nome;
+  if(btn.dataset.aplic==="vamp"){
+   const {sc}=cur();nome="Vamp de "+sc.name;
+   passos=(sc.vamp||[[0,"7M"],[7,"7"]]).map(([off,q])=>[off,q,el.querySelector("#sc").value]);
+  }else{nome=APLIC[btn.dataset.aplic].nome;passos=APLIC[btn.dataset.aplic].passos}
+  let i=0;
+  const tick=()=>{
+   const [off,q,scKey]=passos[i%passos.length];
+   const r=(rootPc+off)%12,sc=SCALES[scKey];
+   el.querySelector("#aplicInfo").innerHTML=`<b>${nome}</b> em ${pcName(rootPc)}: `+
+    passos.map(([o,qq,sk],j)=>`<span class="progCh ${j===i%passos.length?"onCh":""}">${pcName(rootPc+o)}${qq} → ${SCALES[sk].name.split(" (")[0]}</span>`).join(" → ");
+   const hl=scaleHighlight(r,sc.steps);
+   chordHighlight(r,CHORDS[q].iv).forEach((cls,pc)=>hl.set(pc,cls));
+   const bb=el.querySelector("#bAplic");bb.innerHTML=fretboard(hl,15,false);bindBoard(bb);
+   playChord(chordMidis(r,CHORDS[q].iv,45));
+   const bpm=+el.querySelector("#scBpm").value;
+   i++;timer=setTimeout(tick,60000/bpm*2);
+  };tick();
+ });
+ draw();
+});
+
+/* 3 CAGED + 3NPS */
+module("caged","3 · CAGED",el=>{
+ const shapes={C:"A forma do acorde de Dó aberto desliza pelo braço: a tônica fica na 5ª corda.",A:"Forma do Lá aberto: tônica na 5ª corda, pestana faz o papel da pestana do acorde.",G:"Forma do Sol aberto: tônica na 6ª e na 1ª corda. A mais larga das cinco.",E:"Forma do Mi aberto: tônica na 6ª corda. É a pestana que você já conhece do Fá.",D:"Forma do Ré aberto: tônica na 4ª corda, região aguda do braço."};
+ el.innerHTML=`<h2>3 · Sistema CAGED + 3NPS</h2>
+ <p class="lead">Cinco desenhos de acorde aberto — <b>C, A, G, E, D</b> — que, com pestana, cobrem o braço inteiro em qualquer tonalidade. Cada desenho é também uma região da escala maior.</p>
+ <div class="controls">${rootSelect("r3")}
+ <label>Forma <select id="shape">${Object.keys(shapes).map(k=>`<option>${k}</option>`).join("")}</select></label>
+ <button class="act" id="playCaged">▶ Ouvir acorde</button></div>
+ <div id="b3"></div>${legend()}<p id="shapeInfo" class="lead"></p>
+ <h3>3NPS — 3 notas por corda</h3>
+ <p>Em vez de desenhos de acorde, toque <b>3 notas em cada corda</b> subindo a escala maior: o desenho fica simétrico, rápido e ótimo para palhetada alternada. São 7 desenhos, um começando em cada grau da escala. No módulo 2, escolha a escala maior e visualize os grupos de 3 por corda a partir de cada tônica/grau.</p>
+ <div class="box"><b>Como estudar:</b> escolha uma tonalidade, toque as 5 formas em sequência subindo o braço (C→A→G→E→D→C…), nomeando a tônica em voz alta. Depois ligue as formas com a escala maior da mesma região.</div>`;
+ const draw=()=>{const sh=el.querySelector("#shape").value;
+  const b=el.querySelector("#b3");b.innerHTML=fretboard(chordHighlight(rootPc,CHORDS[""].iv),15,false);bindBoard(b);
+  el.querySelector("#shapeInfo").innerHTML=`<b>Forma ${sh}</b> em ${pcName(rootPc)} maior — ${shapes[sh]}<br><span class="mut">Notas do acorde em destaque: tônica, terça e quinta em todo o braço. A região da forma é onde esses pontos se agrupam ao redor da tônica escolhida.</span>`};
+ el.querySelector("#r3").onchange=e=>{rootPc=+e.target.value;draw()};
+ el.querySelector("#shape").onchange=draw;
+ el.querySelector("#playCaged").onclick=()=>playChord(chordMidis(rootPc,CHORDS[""].iv));
+ draw();
+});
+
+/* ===== ACORDES: dados completos, desenhos e diagramas ===== */
+Object.assign(CHORDS,{
+ "7sus4":{name:"Dominante suspenso",iv:[0,5,7,10],desc:"1 – 4 – 5 – b7. Dominante sem terça: resolve bonito no 7 ou na tônica."},
+ "9":{name:"Maior com nona (7M9)",iv:[0,4,7,11,14],desc:"1 – 3 – 5 – 7M – 9. Bossa nova pura."},
+ m9:{name:"Menor com nona",iv:[0,3,7,10,14],desc:"1 – b3 – 5 – b7 – 9. O II grau sofisticado."},
+ "7(9)":{name:"Dominante com nona",iv:[0,4,7,10,14],desc:"1 – 3 – 5 – b7 – 9. Dominante colorido, muito samba."},
+ "7(b9)":{name:"Dominante com nona menor",iv:[0,4,7,10,13],desc:"1 – 3 – 5 – b7 – b9. Tensão forte, resolve no tom menor."},
+ "7(#9)":{name:"Dominante com nona aumentada",iv:[0,4,7,10,15],desc:"1 – 3 – 5 – b7 – #9. O acorde 'Hendrix', também aparece no samba-jazz."},
+ "7(#11)":{name:"Dominante com quarta aumentada",iv:[0,4,7,10,18],desc:"1 – 3 – 5 – b7 – #11. Som flutuante lídio-dominante."},
+ "13":{name:"Dominante com décima terceira",iv:[0,4,7,10,14,21],desc:"1 – 3 – 5 – b7 – 9 – 13. O acorde cheio do samba e do jazz."},
+ "7M(9)":{name:"7M com nona",iv:[0,4,7,11,14],desc:"1 – 3 – 5 – 7M – 9."},
+ m11:{name:"Menor com décima primeira",iv:[0,3,7,10,14,17],desc:"1 – b3 – 5 – b7 – 9 – 11. Menor aberto e moderno."}
+});
+const DEG_LABEL={0:"1 (fundamental)",1:"b9",2:"9 (2)",3:"b3",4:"3",5:"11 (4)",6:"b5/#11",7:"5",8:"#5/b13",9:"6/13",10:"b7",11:"7M",13:"b9",14:"9",15:"#9",17:"11",18:"#11",21:"13"};
+/* cordas da 6ª para a 1ª (grave→agudo) */
+const STR6=[40,45,50,55,59,64];
+const STR6N=["6ª Mi","5ª Lá","4ª Ré","3ª Sol","2ª Si","1ª Mi"];
+/* gera desenhos tocáveis: busca combinações só com notas do acorde numa janela de casas */
+function findVoicings(root,iv,winLo,winHi,bassPc){
+ const pcs=new Set(iv.map(s=>(root+s)%12));
+ const opts=STR6.map(m=>{const o=[-1];for(let f=winLo;f<=winHi;f++){if(pcs.has((m+f)%12))o.push(f)}return o});
+ const out=[];
+ const rec=(i,cur)=>{if(out.length>400)return;
+  if(i===6){
+   const played=cur.filter(f=>f>=0);
+   if(played.length<4)return;
+   const notes=cur.map((f,s)=>f<0?null:(STR6[s]+f)%12);
+   const bass=notes.find(n=>n!==null);
+   if(bassPc!==undefined&&bass!==bassPc)return;
+   if(!notes.includes(root%12))return;
+   const third=iv.find(s=>s%12===3||s%12===4);
+   if(third!==undefined&&!notes.includes((root+third)%12))return;
+   const fretted=played.filter(f=>f>0);
+   if(fretted.length&&Math.max(...fretted)-Math.min(...fretted)>3)return;
+   /* sem buraco no meio (corda muda entre tocadas) só se for a 6ª */
+   let score=played.length*10-(cur.filter(f=>f<0).length*3);
+   if(bass===root%12)score+=8;
+   if(cur[0]>=0)score+=3; if(cur[5]>=0)score+=2;
+   score-=fretted.length?Math.max(...fretted):0;
+   out.push({frets:[...cur],score});return}
+  for(const f of opts[i]){cur.push(f);rec(i+1,cur);cur.pop()}};
+ rec(0,[]);
+ out.sort((a,b)=>b.score-a.score);
+ const seen=new Set(),res=[];
+ for(const v of out){const k=v.frets.join(",");if(seen.has(k))continue;seen.add(k);res.push(v.frets);if(res.length>=3)break}
+ return res;
+}
+function voicingRegions(root,iv,bassPc){
+ const regs=[
+  {name:"Aberto / 1ª posição",lo:0,hi:4},
+  {name:"Pestana forma E (tônica 6ª corda)",lo:Math.max(1,((root-4)%12+12)%12-1),hi:Math.max(1,((root-4)%12+12)%12-1)+4},
+  {name:"Pestana forma A (tônica 5ª corda)",lo:Math.max(1,((root-9)%12+12)%12-1),hi:Math.max(1,((root-9)%12+12)%12-1)+4},
+  {name:"Região aguda (CAGED D/G)",lo:7,hi:12}
+ ];
+ return regs.map(r=>({...r,shapes:findVoicings(root,iv,r.lo,r.hi,bassPc)})).filter(r=>r.shapes.length);
+}
+function fingerFor(frets,s){
+ const f=frets[s];if(f<=0)return f===0?"0":"×";
+ const min=Math.min(...frets.filter(x=>x>0));
+ return String(Math.min(4,f-min+1));
+}
+function shapeDiagram(root,iv,frets,title){
+ const played=frets.filter(f=>f>0);
+ const lo=played.length?Math.min(...played):0, hi=played.length?Math.max(...played):0;
+ const start=lo<=1?0:lo, rows=Math.max(4,hi-start+1);
+ let h='<div class="shape"><div class="shapeT">'+title+'</div><div class="diag" style="grid-template-columns:2.6rem repeat(6,1fr)">';
+ h+='<div class="dcell head"></div>'+["6ª","5ª","4ª","3ª","2ª","1ª"].map(s=>'<div class="dcell head">'+s+'</div>').join("");
+ h+='<div class="dcell head">corda</div>'+frets.map(f=>'<div class="dcell head">'+(f<0?"×":f===0?"○":"")+'</div>').join("");
+ for(let r=0;r<rows;r++){const fret=start+r;
+  h+='<div class="dcell head">'+(fret===0?"":fret)+'</div>';
+  for(let s=0;s<6;s++){const on=frets[s]===fret&&fret>0;
+   const pc=on?(STR6[s]+fret)%12:null;
+   const cls=on?(pc===root%12?"root":(pc-root+12)%12===3||(pc-root+12)%12===4?"third":(pc-root+12)%12===10||(pc-root+12)%12===11?"seventh":"note"):"";
+   h+='<div class="dcell '+cls+'">'+(on?fingerFor(frets,s):"")+'</div>'}}
+ h+='</div><div class="shapeF">'+frets.map(f=>f<0?"×":f).join(" ")+'</div>';
+ h+='<button class="sec playShape" data-frets="'+frets.join(",")+'">▶ Ouvir desenho</button></div>';
+ return h;
+}
+function bindShapes(el){el.querySelectorAll(".playShape").forEach(b=>b.onclick=()=>{
+ const frets=b.dataset.frets.split(",").map(Number);
+ playChord(frets.map((f,s)=>f<0?null:STR6[s]+f).filter(x=>x!==null))})}
+function parseChordName(name){
+ const m=name.match(/^([A-G])(#|b)?(.*)$/);if(!m)return null;
+ let root=NOTES.indexOf(m[1]);if(m[2]==="#")root++;if(m[2]==="b")root--;
+ root=((root%12)+12)%12;
+ let q=m[3]||"";
+ const alias={"maj7":"7M","M7":"7M","Δ":"7M","min":"m","-":"m","ø":"m7b5","°":"dim7","o":"dim7"};
+ if(alias[q])q=alias[q];
+ if(!CHORDS[q])q=q.startsWith("m")?"m":"";
+ return {root,q,iv:CHORDS[q].iv};
+}
+
+/* 4 ACORDES — formação completa */
+module("acordes","4 · Acordes",el=>{
+ let opts=Object.entries(CHORDS).map(([k,v])=>`<option value="${k}">${k||"(maior)"} — ${v.name}</option>`).join("");
+ el.innerHTML=`<h2>4 · Acordes: formação completa e variações</h2>
+ <p class="lead">Acorde é nota empilhada de terça em terça: <b>fundamental → terça → quinta → sétima → extensões (9, 11, 13)</b>. A terça diz maior ou menor; a sétima e as extensões dão o tempero.</p>
+ <div class="controls">${rootSelect("r4")}<label>Tipo <select id="ch">${opts}</select></label>
+ <label>Baixo / inversão <select id="inv"><option value="-1">Fundamental no baixo</option><option value="0">Qualquer baixo</option><option value="1">1ª inversão (terça)</option><option value="2">2ª inversão (quinta)</option><option value="3">3ª inversão (sétima)</option></select></label>
+ <button class="act" id="playCh">▶ Ouvir acorde</button></div>
+ <p id="chInfo" class="lead"></p>
+ <h3>Formação passo a passo</h3><div id="build"></div>
+ <h3>Desenhos tocáveis no braço</h3>
+ <p class="mut">Diagrama: colunas são as cordas (6ª→1ª), linhas são as casas, número dentro da bolinha é o dedo sugerido (1 indicador, 2 médio, 3 anelar, 4 mínimo). × não toca, ○ corda solta.</p>
+ <div id="shapes" class="shapes"></div>
+ <h3>Mapa do acorde no braço inteiro</h3>
+ <div id="b4"></div>${legend()}
+ <div class="grid">
+ <div class="box"><b>Extensões</b><br>9, 11 e 13 são a 2, 4 e 6 uma oitava acima. Alterações: b5/#5 mudam a quinta, b9/#9 e #11 colorem o dominante.</div>
+ <div class="box"><b>Inversões e baixo melódico</b><br>Baixo na terça, quinta ou sétima faz o acorde andar. No samba/MPB o baixo desce ou sobe por graus conjuntos ligando os acordes — escolha a inversão acima e veja os desenhos mudarem.</div>
+ <div class="box"><b>Voicings de samba</b><br>Prefira desenhos sem a 6ª corda ou com baixo na 5ª/4ª corda, extensões no topo (9, 13) e diminuto de passagem entre acordes vizinhos.</div>
+ </div>`;
+ const draw=()=>{
+  const key=el.querySelector("#ch").value,ch=CHORDS[key];
+  const inv=+el.querySelector("#inv").value;
+  const bassPc=inv===-1?rootPc%12:inv===0?undefined:(rootPc+ch.iv[Math.min(inv,ch.iv.length-1)])%12;
+  el.querySelector("#chInfo").innerHTML=`<span class="big">${pcName(rootPc)}${key}</span> · ${ch.name}<br><span class="mut">${ch.desc}</span>`;
+  /* formação passo a passo */
+  let bh='<div class="build">';
+  ch.iv.forEach((s,i)=>{
+   bh+=`<div class="bstep"><div class="bdeg">${DEG_LABEL[s]||s}</div><div class="bnote">${pcName(rootPc+s)}</div><div class="mut">${s} semitons</div><button class="sec" data-step="${i}">▶ até aqui</button></div>`;
+   if(i<ch.iv.length-1)bh+='<div class="barrow">+</div>'});
+  bh+='</div><p class="mut">Fórmula: '+ch.iv.map(s=>DEG_LABEL[s]||s).join(" – ")+' · Notas: '+ch.iv.map(s=>pcName(rootPc+s)).join(" – ")+'</p>';
+  el.querySelector("#build").innerHTML=bh;
+  el.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{
+   const n=+b.dataset.step+1;playChord(chordMidis(rootPc,ch.iv.slice(0,n)))});
+  /* desenhos */
+  const regs=voicingRegions(rootPc,ch.iv,bassPc);
+  let sh="";
+  regs.forEach(r=>{r.shapes.slice(0,2).forEach((f,i)=>{
+   sh+=shapeDiagram(rootPc,ch.iv,f,r.name+(i?" (variação)":""))})});
+  el.querySelector("#shapes").innerHTML=sh||'<p class="mut">Sem desenho confortável com esse baixo — tente “qualquer baixo”.</p>';
+  bindShapes(el);
+  const b=el.querySelector("#b4");b.innerHTML=fretboard(chordHighlight(rootPc,ch.iv),15,false);bindBoard(b);
+ };
+ el.querySelector("#r4").onchange=e=>{rootPc=+e.target.value;draw()};
+ el.querySelector("#ch").onchange=draw;
+ el.querySelector("#inv").onchange=draw;
+ el.querySelector("#playCh").onclick=()=>playChord(chordMidis(rootPc,CHORDS[el.querySelector("#ch").value].iv));
+ draw();
+});
+
+/* 5 CAMPO HARMÔNICO */
+module("campo","5 · Campo harmônico",el=>{
+ el.innerHTML=`<h2>5 · Campo harmônico: a família de acordes do tom</h2>
+ <p class="lead">Pegue a escala, empilhe terças em cada nota: nascem <b>7 acordes</b> que combinam entre si. É daí que vêm quase todas as progressões.</p>
+ <div class="controls">${rootSelect("r5")}
+ <label>Modo <select id="mode"><option value="maior">Maior</option><option value="menor">Menor (harmônico)</option></select></label></div>
+ <div id="campoOut"></div>
+ <h3>Funções: repouso, caminho e tensão</h3>
+ <div class="grid">
+ <div class="box"><b>Tônica (I, VI, III)</b><br>Repouso, casa. Onde a música descansa.</div>
+ <div class="box"><b>Subdominante (IV, II)</b><br>Caminho, afastamento suave. Prepara a tensão.</div>
+ <div class="box"><b>Dominante (V, VII)</b><br>Tensão máxima. Pede para voltar à tônica.</div>
+ </div>
+ <h3>Cadências para treinar o ouvido</h3>
+ <div class="controls">
+ <button class="sec" data-cad="1,4,5,1">I – IV – V – I</button>
+ <button class="sec" data-cad="2,5,1">II – V – I</button>
+ <button class="sec" data-cad="1,6,2,5">I – VI – II – V</button>
+ <button class="sec" data-cad="6,4,1,5">VI – IV – I – V</button>
+ </div><p class="mut">Clique e ouça a história: sair de casa, criar tensão e voltar.</p>`;
+ const MAJ=[["I","7M",[0,4,7,11],"Tônica"],["II","m7",[0,3,7,10],"Subdominante"],["III","m7",[0,3,7,10],"Tônica"],["IV","7M",[0,4,7,11],"Subdominante"],["V","7",[0,4,7,10],"Dominante"],["VI","m7",[0,3,7,10],"Tônica"],["VII","m7b5",[0,3,6,10],"Dominante"]];
+ const MIN=[["I","m7M",[0,3,7,11],"Tônica"],["II","m7b5",[0,3,6,10],"Subdominante"],["III","7M(#5)",[0,4,8,11],"Tônica"],["IV","m7",[0,3,7,10],"Subdominante"],["V","7",[0,4,7,10],"Dominante"],["VI","7M",[0,4,7,11],"Subdominante"],["VII","dim7",[0,3,6,9],"Dominante"]];
+ const draw=()=>{const menor=el.querySelector("#mode").value==="menor";
+  const steps=menor?SCALES.menorHarm.steps:SCALES.maior.steps,defs=menor?MIN:MAJ;
+  let h="<table><tr><th>Grau</th><th>Acorde</th><th>Notas</th><th>Função</th><th></th></tr>";
+  defs.forEach((d,i)=>{const r=(rootPc+steps[i])%12;
+   h+=`<tr><td><b>${d[0]}</b></td><td class="big" style="font-size:1.1rem">${pcName(r)}${d[1]}</td><td>${d[2].map(s=>pcName(r+s)).join(" – ")}</td><td>${d[3]}</td><td><button class="sec" data-play="${r}|${d[2].join(",")}">▶</button></td></tr>`});
+  el.querySelector("#campoOut").innerHTML=h+"</table>";
+  el.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>{const[r,iv]=b.dataset.play.split("|");playChord(chordMidis(+r,iv.split(",").map(Number)))})};
+ el.querySelector("#r5").onchange=e=>{rootPc=+e.target.value;draw()};
+ el.querySelector("#mode").onchange=draw;
+ el.querySelectorAll("[data-cad]").forEach(b=>b.onclick=()=>{
+  const degs=b.dataset.cad.split(",").map(Number);
+  degs.forEach((d,i)=>{const r=(rootPc+SCALES.maior.steps[d-1])%12;
+   chordMidis(r,MAJ[d-1][2]).forEach(m=>playMidi(m,i*.85,1.4))})});
+ draw();
+});
+
+/* 6 CICLO */
+module("ciclo","6 · Ciclo de quintas",el=>{
+ el.innerHTML=`<h2>6 · Ciclo de quintas e quartas</h2>
+ <p class="lead">Andando de <b>quinta em quinta</b> você visita as 12 notas e ganha um sustenido por vez. Ao contrário, de <b>quarta em quarta</b>, ganha um bemol. É o mapa das tonalidades.</p>
+ <div id="cyc" style="text-align:center"></div>
+ <p id="cycInfo" class="lead" style="text-align:center">Clique numa nota do ciclo.</p>
+ <div class="grid">
+ <div class="box"><b>Sentido horário (quintas)</b><br>C → G → D → A → E → B → F#… cada passo soma um # na armadura.</div>
+ <div class="box"><b>Sentido anti-horário (quartas)</b><br>C → F → Bb → Eb → Ab… cada passo soma um bemol. No violão, quartas são o caminho natural entre cordas.</div>
+ <div class="box"><b>Relativa menor</b><br>Toda maior tem uma menor com as mesmas notas: é o VI grau (C maior ↔ A menor).</div>
+ <div class="box"><b>Uso prático</b><br>Progressões andam muito pelo ciclo: II–V–I é andar de quarta em quarta até a tônica.</div>
+ </div>`;
+ const order=[0,7,2,9,4,11,6,1,8,3,10,5];
+ let svg='<svg viewBox="0 0 420 420" style="max-width:440px;width:100%">';
+ order.forEach((pc,i)=>{const a=i/12*Math.PI*2-Math.PI/2,x=210+165*Math.cos(a),y=210+165*Math.sin(a);
+  svg+=`<g data-pc="${pc}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="34" fill="${pc===rootPc?"#ef476f":"#1e1e28"}" stroke="#ffd166" stroke-width="2"/><text x="${x}" y="${y+7}" text-anchor="middle" fill="#f5f5f0" font-size="21" font-weight="700">${pcName(pc)}</text></g>`});
+ svg+='<text x="210" y="205" text-anchor="middle" fill="#ffd166" font-size="20" font-weight="700">quintas →</text><text x="210" y="235" text-anchor="middle" fill="#b8b8c8" font-size="17">← quartas</text></svg>';
+ el.querySelector("#cyc").innerHTML=svg;
+ el.querySelectorAll("[data-pc]").forEach(g=>g.onclick=()=>{rootPc=+g.dataset.pc;
+  const rel=(rootPc+9)%12;
+  el.querySelector("#cycInfo").innerHTML=`<b>${pcName(rootPc)} maior</b> · relativa menor: <b>${pcName(rel)} menor</b> · dominante (V): ${pcName(rootPc+7)}7 · subdominante (IV): ${pcName(rootPc+5)}7M`;
+  playChord(chordMidis(rootPc,CHORDS["7M"].iv))});
+});
+
+/* 7 INTERVALOS */
+module("intervalos","7 · Intervalos",el=>{
+ const IV=[[0,"Uníssono","1"],["1","Segunda menor","b2"],["2","Segunda maior","2"],["3","Terça menor","b3"],["4","Terça maior","3"],["5","Quarta justa","4"],["6","Trítono","#4/b5"],["7","Quinta justa","5"],["8","Sexta menor","b6"],["9","Sexta maior","6"],["10","Sétima menor","b7"],["11","Sétima maior","7"],["12","Oitava","8"]];
+ el.innerHTML=`<h2>7 · Intervalos: a distância entre duas notas</h2>
+ <p class="lead">Intervalo é <b>distância</b>, medida em semitons (casas). É o tijolo de escalas e acordes: acorde é intervalo empilhado.</p>
+ <div class="controls">${rootSelect("r7")}</div><div id="ivOut"></div>
+ <h3>Construindo o acorde a partir da escala</h3>
+ <p>Na escala maior, pegue as notas <b>1, 3, 5 e 7</b> de cada grau (pulando uma nota sim, uma não): nascem os acordes do campo harmônico do módulo 5. Terça maior + quinta justa = acorde maior; terça menor = acorde menor; quinta diminuta = meio-diminuto.</p>
+ <div class="box"><b>Exemplo em ${"C"}:</b> C–E–G–B = C7M · D–F–A–C = Dm7 · G–B–D–F = G7. Clique nos intervalos acima para ouvir cada distância a partir da tônica.</div>`;
+ const draw=()=>{let h="<table><tr><th>Semitons</th><th>Intervalo</th><th>Grau</th><th>Nota</th><th></th></tr>";
+  IV.forEach(([s,name,deg])=>{h+=`<tr><td>${s}</td><td>${name}</td><td>${deg}</td><td><b>${pcName(rootPc+ +s)}</b></td><td><button class="sec" data-iv="${s}">▶ ouvir</button></td></tr>`});
+  el.querySelector("#ivOut").innerHTML=h+"</table>";
+  el.querySelectorAll("[data-iv]").forEach(b=>b.onclick=()=>playSeq([48+rootPc,48+rootPc+ +b.dataset.iv],.45))};
+ el.querySelector("#r7").onchange=e=>{rootPc=+e.target.value;draw()};draw();
+});
+
+/* 8 OUVIDO */
+module("ouvido","8 · Treinador de ouvido",el=>{
+ let answer=null,score=+(localStorage.getItem("tv_score")||0),total=+(localStorage.getItem("tv_total")||0);
+ const IVN={2:"2ª maior",3:"3ª menor",4:"3ª maior",5:"4ª justa",7:"5ª justa",9:"6ª maior",11:"7ª maior",12:"Oitava"};
+ el.innerHTML=`<h2>8 · Treinador de ouvido</h2>
+ <p class="lead">Ouça as duas notas e diga a distância. Errar faz parte: o ouvido aprende por repetição curta, todo dia um pouco.</p>
+ <div class="controls"><button class="act" id="newIv">▶ Novo intervalo</button>
+ <button class="sec" id="repIv">↻ Repetir</button>
+ <span class="big" id="score"></span></div>
+ <div class="controls" id="ivBtns">${Object.entries(IVN).map(([s,n])=>`<button class="sec" data-g="${s}">${n}</button>`).join("")}</div>
+ <p id="ivMsg" class="lead"></p>
+ <h3>Acordes: maior, menor ou dominante?</h3>
+ <div class="controls"><button class="act" id="newCh">▶ Novo acorde</button>
+ <button class="sec" data-cg="">Maior</button><button class="sec" data-cg="m">Menor</button><button class="sec" data-cg="7">Dominante 7</button><button class="sec" data-cg="7M">7M</button></div>
+ <p id="chMsg" class="lead"></p>`;
+ let cur=null,curCh=null;
+ const showScore=()=>el.querySelector("#score").textContent=total?`Acertos: ${score}/${total}`:"";
+ const newIv=()=>{const keys=Object.keys(IVN).map(Number);answer=keys[Math.floor(Math.random()*keys.length)];
+  cur=48+Math.floor(Math.random()*12);playSeq([cur,cur+answer],.55);el.querySelector("#ivMsg").textContent="Qual é o intervalo?"};
+ el.querySelector("#newIv").onclick=newIv;
+ el.querySelector("#repIv").onclick=()=>{if(cur!==null)playSeq([cur,cur+answer],.55)};
+ el.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{if(answer===null)return;total++;
+  if(+b.dataset.g===answer){score++;el.querySelector("#ivMsg").innerHTML="✅ Isso! Era <b>"+IVN[answer]+"</b>."}
+  else el.querySelector("#ivMsg").innerHTML="❌ Era <b>"+IVN[answer]+"</b>. Ouça de novo e compare.";
+  localStorage.setItem("tv_score",score);localStorage.setItem("tv_total",total);showScore();answer=null});
+ el.querySelector("#newCh").onclick=()=>{const types=["","m","7","7M"];curCh=types[Math.floor(Math.random()*types.length)];
+  playChord(chordMidis(Math.floor(Math.random()*12),CHORDS[curCh].iv));el.querySelector("#chMsg").textContent="Que acorde é esse?"};
+ el.querySelectorAll("[data-cg]").forEach(b=>b.onclick=()=>{if(curCh===null)return;
+  el.querySelector("#chMsg").innerHTML=b.dataset.cg===curCh?"✅ Acertou!":"❌ Era <b>"+CHORDS[curCh].name+"</b>.";curCh=null});
+ showScore();
+});
+
+/* 9 SAMBA COMPLETO */
+module("samba","9 · Samba",el=>{
+ const LEVADAS=[
+  {n:"Samba tradicional",bpm:96,desc:"A levada clássica de roda: baixo marcado nos tempos, acorde sincopado nos contratempos. Mão direita relaxada, pulso solto.",
+   grid:["B",".","x",".","B",".","x","x"],mao:"Polegar no baixo (tempos 1 e 2), dedos rasgueando curto nos contratempos; abafe levemente entre os ataques."},
+  {n:"Partido-alto",bpm:104,desc:"Mais sincopado e 'quebrado': acentos deslocados que conversam com o pandeiro e o repique.",
+   grid:["B","x",".","x",".","x","B","x"],mao:"Ataques curtos e secos, muita abafada com a palma; o silêncio faz parte do ritmo."},
+  {n:"Pagode (anos 90)",bpm:92,desc:"Levada mais cheia e comercial, acorde presente quase o tempo todo, baixo marcando a harmonia.",
+   grid:["B","x","x","x","B","x","x","x"],mao:"Rasgueado contínuo para baixo/cima com acento no contratempo; baixo alternado 6ª–5ª corda."},
+  {n:"Samba-canção",bpm:66,desc:"Lento e romântico, antecessor da bossa: arpejos e acordes longos, espaço para a melodia respirar.",
+   grid:["B",".",".","x","B",".","x","."],mao:"Polegar no baixo e dedos arpejando devagar; deixe o acorde soar."},
+  {n:"Bossa nova",bpm:78,desc:"Filha do samba-canção com harmonia jazzística: baixo em semínimas (1 e 3) e acorde sincopado em padrão fixo de 2 compassos.",
+   grid:["B",".","x",".","B","x",".","x"],mao:"Polegar alterna fundamental–quinta; indicador/médio/anelar atacam juntos nos contratempos, sem rasguear."}
+ ];
+ const PROGS={
+  "II–V–I maior":[[2,"m7"],[7,"7"],[0,"7M"]],
+  "II–V–I menor":[[2,"m7b5"],[7,"7(b9)"],[0,"m7"]],
+  "I–VI–II–V":[[0,"7M"],[9,"m7"],[2,"m7"],[7,"7"]],
+  "Com diminuto de passagem":[[0,"7M"],[1,"dim7"],[2,"m7"],[7,"7"],[0,"6"]],
+  "Dominantes secundários em cadeia":[[0,"7M"],[4,"7"],[9,"m7"],[2,"7"],[7,"7"],[0,"6"]],
+  "Baixo descendente (I–I/7–VI–II–V)":[[0,"7M"],[0,"7"],[9,"m7"],[2,"m7"],[7,"7"],[0,"6"]]
+ };
+ el.innerHTML=`<h2>9 · Samba no violão: tudo</h2>
+ <p class="lead">No samba o acorde raramente fica parado: ele <b>anda</b> — levada sincopada, baixo melódico, inversões e diminutos ligando um acorde ao outro.</p>
+ <div class="controls">${rootSelect("r9")}<label>Andamento <input type="range" id="sbpm" min="50" max="140" value="96"> <b id="sbpmV">96 bpm</b></label>
+ <button class="sec" id="sStop">■ Parar loops</button></div>
+
+ <h3>Levadas e ritmos</h3>
+ <p class="mut">Grade de um compasso em 8 colcheias: <b>B</b> = baixo com polegar, <b>x</b> = acorde, <b>.</b> = silêncio/abafada. Acentos nos contratempos são a alma do samba.</p>
+ <div id="levadas"></div>
+
+ <h3>Baixaria: o baixo que canta</h3>
+ <div class="grid">
+ <div class="box"><b>Baixo alternado</b><br>Fundamental–quinta (6ª e 5ª corda) marcando os tempos. É a base antes de enfeitar.</div>
+ <div class="box"><b>Inversões</b><br>Baixo na terça ou na sétima faz a linha andar por graus: I – I/3 – IV sobe 1–3–4.</div>
+ <div class="box"><b>Cromatismo de passagem</b><br>Nota meio-tom antes do alvo: ...Dó# → Ré. Cria expectativa e movimento.</div>
+ <div class="box"><b>Diminuto de ligação</b><br>Entre acordes vizinhos, o dim7 faz o baixo subir de semitom em semitom: C7M – C#dim7 – Dm7.</div>
+ <div class="box"><b>Baixo descendente</b><br>I – I7 – VI – II – V: o baixo desce e puxa a harmonia, clássico em Jorge Aragão e Fundo de Quintal.</div>
+ <div class="box"><b>Regra de ouro</b><br>Primeiro só o baixo, no metrônomo. Depois o acorde. Baixaria boa é simples e no tempo.</div>
+ </div>
+ <div class="controls">
+ <button class="sec" data-baixo="alt">▶ Baixo alternado I–V</button>
+ <button class="sec" data-baixo="inv">▶ Inversões I–I/3–IV</button>
+ <button class="sec" data-baixo="crom">▶ Cromatismo + diminuto</button>
+ <button class="sec" data-baixo="desc">▶ Baixo descendente</button>
+ </div><p id="baixoInfo" class="lead"></p>
+
+ <h3>Harmonia do samba</h3>
+ <p>Acordes de trabalho: <b>7M e 6</b> (repouso), <b>m7</b> (caminho), <b>7 com extensões</b> 7(9)/7(13)/7(b9) (tensão), <b>m7b5</b> (II do tom menor) e <b>dim7</b> (passagem). Modulação comum: subir meio-tom ou um tom no refrão final, preparada pelo V7 do novo tom.</p>
+ <div class="controls">${Object.keys(PROGS).map(k=>`<button class="sec" data-prog="${k}">${k}</button>`).join("")}</div>
+ <p id="progInfo" class="lead"></p>
+ <div class="grid">
+ <div class="box"><b>Jorge Aragão</b><br>Harmonia rica com II–V–I, diminutos e baixo melódico; acordes 7M/m7/7 bem desenhados no braço.</div>
+ <div class="box"><b>Fundo de Quintal</b><br>Pagode de raiz: levada cheia, cavaquinho e violão conversando, progressões I–VI–II–V.</div>
+ <div class="box"><b>Beth Carvalho</b><br>Samba de roda: harmonia direta, refrões fortes, dominantes secundários para colorir.</div>
+ <div class="box"><b>Cartola</b><br>Melodia e harmonia sofisticadas com meios simples: diminutos e inversões a serviço da canção.</div>
+ <div class="box"><b>Paulinho da Viola</b><br>Elegância: 7M, m7 e cadências suaves, violão limpo e preciso.</div>
+ </div>
+
+ <h3>Voicings de samba mais usados</h3>
+ <p class="mut">Desenhos na tonalidade escolhida, com baixo na 6ª e na 5ª corda, com e sem pestana. Clique para ouvir.</p>
+ <div id="sambaShapes" class="shapes"></div>
+
+ <h3>Repertório de estudo progressivo</h3>
+ <div class="grid">
+ <div class="box"><b>Nível 1 — 3 acordes</b><br>Asa Branca (G–C–D7) · Trem das Onze simplificado (G–D7) · Mas Que Nada simplificado (Dm7–G7)</div>
+ <div class="box"><b>Nível 2 — II–V–I</b><br>Eu Sei Que Vou Te Amar (C7M–Em7–Dm7–G7) · Carinhoso simplificado (C7M–A7–Dm7–G7)</div>
+ <div class="box"><b>Nível 3 — diminutos e inversões</b><br>Eu e Você Sempre (estudo I–VI–II–V em Dó: C7M–A7–Dm7–G7–C6, depois com C#dim7 de passagem) · Aquarela do Brasil trecho (G6–E7–Am7–D7)</div>
+ <div class="box"><b>Nível 4 — harmonia cheia</b><br>O Que É, O Que É? estudo (G7M–B7–Em7–A7–D7–G6) · Não Deixe o Samba Morrer estudo (C7M–E7–Am7–D7–G7–C6)</div>
+ </div>
+ <p class="mut">Progressões de estudo simplificadas, sem letras. Detalhes e loop de cada uma no módulo Músicas (tecla M).</p>
+
+ <h3>Rotina de treino de samba (20 min)</h3>
+ <div class="grid">
+ <div class="box"><b>5 min — levada</b><br>Um acorde só, metrônomo lento, grade da levada do dia até ficar automática.</div>
+ <div class="box"><b>5 min — troca de acordes</b><br>II–V–I em uma tonalidade nova pelo ciclo de quartas, sem parar a mão direita.</div>
+ <div class="box"><b>5 min — baixaria</b><br>Só os baixos da progressão, depois baixo + acorde, depois um diminuto de passagem.</div>
+ <div class="box"><b>5 min — repertório</b><br>Uma música do seu nível em loop, gravando o celular para ouvir o tempo.</div>
+ </div>
+
+ <h3>História breve e referências</h3>
+ <p>O violão entrou no samba como instrumento de harmonia e baixaria nas rodas do Rio do início do século XX, ao lado do cavaquinho e da percussão. Mestres como Donga, Pixinguinha e, depois, Baden Powell, João Gilberto (que destilou o samba na bossa) e os violonistas do Fundo de Quintal moldaram o jeito de tocar: baixo melódico, acordes com extensões e levada sincopada.</p>
+ <p class="mut">Para estudar: ouça gravações de Cartola, Paulinho da Viola, Beth Carvalho, Fundo de Quintal e Jorge Aragão prestando atenção só no violão; métodos de harmonia funcional e de violão de samba/bossa; e o módulo de acordes (tecla A) para os desenhos de cada voicing.</p>`;
+ let timer=null;
+ const stop=()=>{if(timer){clearTimeout(timer);timer=null}};
+ el.querySelector("#sStop").onclick=stop;
+ el.querySelector("#sbpm").oninput=e=>el.querySelector("#sbpmV").textContent=e.target.value+" bpm";
+ /* levadas */
+ el.querySelector("#levadas").innerHTML=LEVADAS.map((l,i)=>`
+  <div class="box" style="margin-bottom:.8rem"><b>${l.n}</b> <span class="mut">~${l.bpm} bpm</span><br>${l.desc}
+  <div class="grade">${l.grid.map((g,j)=>`<span class="gcell ${g==="B"?"gb":g==="x"?"gx":""}" data-lev="${i}" data-pos="${j}">${g}</span>`).join("")}</div>
+  <span class="mut">Mão direita: ${l.mao}</span><br>
+  <button class="act" data-playlev="${i}">▶ Ouvir levada em loop</button></div>`).join("");
+ el.querySelectorAll("[data-playlev]").forEach(b=>b.onclick=()=>{
+  stop();const l=LEVADAS[+b.dataset.playlev];let step=0;
+  el.querySelector("#sbpm").value=l.bpm;el.querySelector("#sbpmV").textContent=l.bpm+" bpm";
+  const tick=()=>{
+   const bpm=+el.querySelector("#sbpm").value,pos=step%8;
+   el.querySelectorAll(`[data-lev="${b.dataset.playlev}"]`).forEach((c,j)=>c.classList.toggle("onCh",j===pos));
+   const g=l.grid[pos];
+   if(g==="B")playMidi(40+rootPc,0,.5);
+   if(g==="x")playChord(chordMidis(rootPc,CHORDS["7M"].iv,52));
+   if(pos%2===0)playMidi(84,0,.05);
+   step++;timer=setTimeout(tick,60000/bpm/2);
+  };tick();
+ });
+ /* baixaria */
+ const BAIXOS={
+  alt:{info:"Baixo alternado: fundamental e quinta marcando os tempos sobre I–V.",seq:[[0,"7M"],[7,"7"],[0,"7M"],[7,"7"]]},
+  inv:{info:"Inversões: o baixo sobe 1–3–4 ligando I ao IV.",seq:[[0,"7M"],[0,"7M"],[5,"7M"],[7,"7"]]},
+  crom:{info:"Cromatismo + diminuto: C7M – C#dim7 – Dm7 – G7 – C6, o baixo sobe de semitom em semitom.",seq:[[0,"7M"],[1,"dim7"],[2,"m7"],[7,"7"],[0,"6"]]},
+  desc:{info:"Baixo descendente: I – I7 – VI – II – V – I, a linha do baixo puxa a harmonia.",seq:[[0,"7M"],[0,"7"],[9,"m7"],[2,"m7"],[7,"7"],[0,"6"]]}
+ };
+ el.querySelectorAll("[data-baixo]").forEach(b=>b.onclick=()=>{
+  const bx=BAIXOS[b.dataset.baixo];
+  el.querySelector("#baixoInfo").textContent=bx.info;
+  bx.seq.forEach(([off,t],i)=>{
+   playMidi(40+((rootPc+off)%12),i*.8,.7);
+   chordMidis((rootPc+off)%12,CHORDS[t].iv,52).forEach(m=>playMidi(m,i*.8+.18,1.1))});
+ });
+ /* progressões */
+ el.querySelectorAll("[data-prog]").forEach(b=>b.onclick=()=>{
+  const prog=PROGS[b.dataset.prog];
+  el.querySelector("#progInfo").innerHTML=prog.map(([off,t])=>`<b>${pcName(rootPc+off)}${t}</b>`).join(" → ");
+  prog.forEach(([off,t],i)=>chordMidis((rootPc+off)%12,CHORDS[t].iv).forEach(m=>playMidi(m,i*.95,1.5)))});
+ /* voicings */
+ const drawShapes=()=>{
+  let h="";
+  [["7M","Repouso 7M"],["6","Final 6"],["m7","Caminho m7"],["7","Tensão 7"],["7(9)","Dominante 7(9)"],["dim7","Passagem dim7"],["m7b5","II menor m7b5"]].forEach(([q,label])=>{
+   const regs=voicingRegions(rootPc,CHORDS[q].iv,rootPc%12);
+   regs.slice(0,2).forEach(r=>{if(r.shapes.length)h+=shapeDiagram(rootPc,CHORDS[q].iv,r.shapes[0],pcName(rootPc)+q+" · "+label+" · "+r.name.split(" (")[0])});
+  });
+  el.querySelector("#sambaShapes").innerHTML=h;bindShapes(el);
+ };
+ el.querySelector("#r9").onchange=e=>{rootPc=+e.target.value;drawShapes()};
+ drawShapes();
+});
+
+/* M · MÚSICAS FÁCEIS (sem letras: só acordes e progressões) */
+const SONGS=[
+ {lvl:"2–3 acordes",t:"Asa Branca",a:"Luiz Gonzaga",key:"Sol maior",ch:["G","C","D7"],prog:["G","C","G","D7","G"],ritmo:"Baião: baixo–acorde marcado, palhetada simples",dica:"Troque G→C sem parar a mão direita."},
+ {lvl:"2–3 acordes",t:"La Bamba (progressão)",a:"Tradicional",key:"Dó maior",ch:["C","F","G"],prog:["C","F","G","F"],ritmo:"Rasgueado pop 4/4",dica:"Loop de 3 acordes para treinar troca rápida."},
+ {lvl:"2–3 acordes",t:"Love Me Do (progressão)",a:"The Beatles",key:"Sol maior",ch:["G","C","D"],prog:["G","C","G","C","G","D","C","G"],ritmo:"Batida pop simples",dica:"Quase tudo G e C."},
+ {lvl:"2–3 acordes",t:"Knockin' on Heaven's Door (progressão)",a:"Bob Dylan",key:"Sol maior",ch:["G","D","Am","C"],prog:["G","D","Am","G","D","C"],ritmo:"Dedilhado ou batida lenta",dica:"Dois compassos por acorde no começo."},
+ {lvl:"2–3 acordes",t:"Pais e Filhos (progressão)",a:"Legião Urbana",key:"Sol maior",ch:["G","D","Em","C"],prog:["G","D","Em","C"],ritmo:"Batida pop-rock",dica:"O famoso loop de 4 acordes abertos."},
+ {lvl:"2–3 acordes",t:"Tempo Perdido (progressão)",a:"Legião Urbana",key:"Dó maior",ch:["C","G","Am","F"],prog:["C","G","Am","F"],ritmo:"Batida pop",dica:"F pode ser F7M (xx3210) sem pestana no início."},
+ {lvl:"4 acordes",t:"Garota de Ipanema (início simplificado)",a:"Tom Jobim",key:"Fá maior",ch:["F7M","G7","Gm7","C7"],prog:["F7M","G7","Gm7","C7","F7M"],ritmo:"Bossa: baixo no 1, acorde sincopado",dica:"Versão simplificada do II–V; depois estude a harmonia completa."},
+ {lvl:"4 acordes",t:"Chega de Saudade (trecho simplificado)",a:"Tom Jobim",key:"Ré menor",ch:["Dm7","G7","C7M","A7"],prog:["Dm7","G7","C7M","A7","Dm7"],ritmo:"Bossa nova leve",dica:"Sinta o A7 pedindo para voltar ao Dm7."},
+ {lvl:"4 acordes",t:"Eu Sei Que Vou Te Amar (progressão)",a:"Tom Jobim",key:"Dó maior",ch:["C7M","Em7","Dm7","G7"],prog:["C7M","Em7","Dm7","G7","C7M"],ritmo:"Dedilhado de bossa",dica:"Acordes abertos e suaves, ótimos para começar MPB."},
+ {lvl:"4 acordes",t:"Wave (progressão simplificada)",a:"Tom Jobim",key:"Ré maior",ch:["D7M","B7","Em7","A7"],prog:["D7M","B7","Em7","A7","D7M"],ritmo:"Bossa: polegar no baixo, dedos no acorde",dica:"B7 é o dominante secundário que colore."},
+ {lvl:"4 acordes",t:"Sozinho (progressão)",a:"Peninha / Caetano",key:"Lá maior",ch:["A","E","F#m","D"],prog:["A","E","F#m","D"],ritmo:"Batida pop lenta",dica:"F#m com pestana; treine a forma E menor."},
+ {lvl:"4 acordes",t:"Velha Infância (progressão)",a:"Tribalistas",key:"Sol maior",ch:["G","D","Em","C"],prog:["G","D","Em","C"],ritmo:"Batida leve",dica:"Mesmo loop de Pais e Filhos, outro clima."},
+ {lvl:"Com pestana",t:"Hotel California (progressão)",a:"Eagles",key:"Si menor",ch:["Bm","F#7","A","E","G","D","Em"],prog:["Bm","F#7","A","E","G","D","Em","F#7"],ritmo:"Arpejo ou batida 4/4",dica:"Desce pelo ciclo: ótimo treino de pestana."},
+ {lvl:"Com pestana",t:"Creep (progressão)",a:"Radiohead",key:"Sol maior",ch:["G","B","C","Cm"],prog:["G","B","C","Cm"],ritmo:"Batida lenta",dica:"B maior e Cm com pestana forma A."},
+ {lvl:"Com pestana",t:"Wish You Were Here (progressão)",a:"Pink Floyd",key:"Sol maior",ch:["Em","G","A","C","D","Am"],prog:["Em","G","Em","G","Em","A","Em","A","G","D","Am"],ritmo:"Dedilhado folk",dica:"Quase tudo aberto; A e Am preparam a pestana."},
+ {lvl:"Com pestana",t:"Anunciação (progressão)",a:"Alceu Valença",key:"Lá maior",ch:["A","E","D","Bm"],prog:["A","E","D","A","Bm","E","A"],ritmo:"Forró/baião marcado",dica:"Bm forma A com pestana."},
+ {lvl:"Samba/MPB com diminutos",t:"Eu e Você Sempre (estudo de progressão)",a:"Jorge Aragão",key:"Dó maior (estudo)",ch:["C7M","A7","Dm7","G7","C6"],prog:["C7M","A7","Dm7","G7","C6"],ritmo:"Samba: baixo nos tempos fortes, acorde no contratempo",dica:"Estude como I–VI–II–V–I; depois acrescente o diminuto de passagem entre C7M e Dm7."},
+ {lvl:"Samba/MPB com diminutos",t:"Malandro (progressão de estudo)",a:"Jorge Aragão",key:"Sol maior (estudo)",ch:["G7M","E7","Am7","D7","G6"],prog:["G7M","E7","Am7","D7","G6"],ritmo:"Samba com baixaria simples",dica:"Mesma família I–VI–II–V em outro tom."},
+ {lvl:"Samba/MPB com diminutos",t:"Trem das Onze (progressão simplificada)",a:"Adoniran Barbosa",key:"Sol maior",ch:["G","D7","G","E7","Am7","D7"],prog:["G","D7","G","E7","Am7","D7","G"],ritmo:"Samba paulista, batida marcada",dica:"E7 é dominante secundário do Am7."},
+ {lvl:"Samba/MPB com diminutos",t:"Carinhoso (progressão simplificada)",a:"Pixinguinha",key:"Dó maior",ch:["C7M","A7","Dm7","G7","E7","Am7"],prog:["C7M","A7","Dm7","G7","C7M","E7","Am7","D7","G7","C6"],ritmo:"Choro/samba lento, baixo melódico",dica:"Entre C7M e Dm7 experimente C#dim7 de passagem."},
+ {lvl:"Samba/MPB com diminutos",t:"Aquarela do Brasil (trecho simplificado)",a:"Ary Barroso",key:"Sol maior",ch:["G6","E7","Am7","D7","Bm7","E7"],prog:["G6","E7","Am7","D7","G6"],ritmo:"Samba-exaltação, levada cheia",dica:"Final em G6, clássico do samba."},
+ {lvl:"Samba/MPB com diminutos",t:"Mas Que Nada (progressão simplificada)",a:"Jorge Ben Jor",key:"Ré menor",ch:["Dm7","G7","Dm7","A7"],prog:["Dm7","G7","Dm7","A7","Dm7"],ritmo:"Samba-rock: rasgueado sincopado",dica:"Dois acordes dominam; o ritmo é a estrela."},
+ {lvl:"Samba/MPB com diminutos",t:"Não Deixe o Samba Morrer (progressão de estudo)",a:"Edson Conceição / Aloísio",key:"Dó maior (estudo)",ch:["C7M","E7","Am7","D7","G7","C6"],prog:["C7M","E7","Am7","D7","G7","C6"],ritmo:"Samba de roda",dica:"E7→Am7 é o movimento que dá o balanço."},
+ {lvl:"Samba/MPB com diminutos",t:"O Que É, O Que É? (progressão de estudo)",a:"Gonzaguinha",key:"Sol maior (estudo)",ch:["G7M","B7","Em7","A7","D7","G6"],prog:["G7M","B7","Em7","A7","D7","G6"],ritmo:"Samba/MPB com baixaria",dica:"B7→Em7 e A7→D7: dominantes secundários em cadeia."}
+];
+module("musicas","M · Músicas",el=>{
+ const levels=[...new Set(SONGS.map(s=>s.lvl))];
+ el.innerHTML=`<h2>Músicas fáceis para tocar</h2>
+ <p class="lead">Só acordes e progressões para treinar — sem letras. Clique numa música para ver os desenhos, acompanhar a progressão e ouvir em loop com metrônomo.</p>
+ <div class="controls"><label>Nível <select id="lvl"><option value="">Todos</option>${levels.map(l=>`<option>${l}</option>`).join("")}</select></label>
+ <label>Andamento <input type="range" id="bpm" min="50" max="140" value="80"> <b id="bpmV">80 bpm</b></label>
+ <button class="sec" id="stopLoop">■ Parar</button></div>
+ <div id="songList" class="grid"></div>
+ <div id="songDetail"></div>`;
+ let timer=null,beat=0;
+ const stop=()=>{if(timer){clearInterval(timer);timer=null}};
+ el.querySelector("#stopLoop").onclick=stop;
+ el.querySelector("#bpm").oninput=e=>el.querySelector("#bpmV").textContent=e.target.value+" bpm";
+ const renderList=()=>{
+  const lvl=el.querySelector("#lvl").value;
+  el.querySelector("#songList").innerHTML=SONGS.map((s,i)=>({s,i}))
+   .filter(({s})=>!lvl||s.lvl===lvl)
+   .map(({s,i})=>`<div class="box song" data-song="${i}" style="cursor:pointer"><b>${s.t}</b><br><span class="mut">${s.a} · ${s.key}</span><br>${s.ch.join(" · ")}<br><span class="mut">${s.lvl}</span></div>`).join("");
+  el.querySelectorAll("[data-song]").forEach(c=>c.onclick=()=>detail(+c.dataset.song));
+ };
+ const detail=i=>{
+  stop();const s=SONGS[i];
+  let shapes="";
+  s.ch.forEach(name=>{const p=parseChordName(name);if(!p)return;
+   const regs=voicingRegions(p.root,p.iv,p.root%12);
+   const first=regs.length&&regs[0].shapes.length?regs[0].shapes[0]:null;
+   if(first)shapes+=shapeDiagram(p.root,p.iv,first,name)});
+  el.querySelector("#songDetail").innerHTML=`
+   <h3>${s.t} — ${s.a}</h3>
+   <p class="lead">Tom sugerido: <b>${s.key}</b> · Nível: ${s.lvl}</p>
+   <p><b>Progressão:</b> ${s.prog.map((c,j)=>`<span class="progCh" data-j="${j}">${c}</span>`).join(" → ")}</p>
+   <p><b>Ritmo:</b> ${s.ritmo}<br><b>Dica:</b> ${s.dica}</p>
+   <div class="controls"><button class="act" id="playLoop">▶ Tocar progressão em loop</button>
+   <button class="sec" id="stopLoop2">■ Parar</button></div>
+   <h3>Desenhos dos acordes</h3><div class="shapes">${shapes}</div>`;
+  bindShapes(el);
+  el.querySelector("#stopLoop2").onclick=stop;
+  el.querySelector("#playLoop").onclick=()=>{
+   stop();beat=0;
+   const tick=()=>{
+    const bpm=+el.querySelector("#bpm").value;
+    const idx=Math.floor(beat/2)%s.prog.length;
+    el.querySelectorAll(".progCh").forEach((c,j)=>c.classList.toggle("onCh",j===idx));
+    if(beat%2===0){const p=parseChordName(s.prog[idx]);
+     if(p)playChord(chordMidis(p.root,p.iv,45))}
+    playMidi(beat%2===0?88:76,0,.08);
+    beat++;
+    timer=setTimeout(tick,60000/bpm);
+   };
+   tick();
+  };
+  el.querySelector("#songDetail").scrollIntoView({behavior:"smooth"});
+ };
+ el.querySelector("#lvl").onchange=renderList;
+ renderList();
+});
+
+/* 10 PROGRESSO */
+module("progresso","0 · Progresso",el=>{
+ const done=JSON.parse(localStorage.getItem("tv_done")||"[]");
+ el.innerHTML=`<h2>10 · Seu progresso</h2>
+ <p class="lead">Marque o que já estudou. Pouco por dia, todo dia, vence maratona de domingo.</p>
+ <div class="progress"><div id="bar"></div></div><p id="pct" class="big"></p>
+ <div id="checks"></div>
+ <h3>Rotina sugerida (20 min)</h3>
+ <div class="grid">
+ <div class="box"><b>5 min</b><br>Braço: notas naturais e tônicas da tonalidade do dia.</div>
+ <div class="box"><b>5 min</b><br>Escala do dia em um desenho, cantando as notas.</div>
+ <div class="box"><b>5 min</b><br>Progressão II–V–I em uma tonalidade nova pelo ciclo.</div>
+ <div class="box"><b>5 min</b><br>Treinador de ouvido: 10 intervalos.</div>
+ </div>
+ <button class="sec" id="reset">Zerar progresso</button>`;
+ const items=MODULES.filter(m=>m.id!=="progresso").map(m=>m.title);
+ const draw=()=>{const d=JSON.parse(localStorage.getItem("tv_done")||"[]");
+  el.querySelector("#checks").innerHTML=items.map((t,i)=>`<p><label><input type="checkbox" data-i="${i}" ${d.includes(i)?"checked":""}> ${t}</label></p>`).join("");
+  const pct=Math.round(d.length/items.length*100);
+  el.querySelector("#bar").style.width=pct+"%";
+  el.querySelector("#pct").textContent=pct+"% dos módulos marcados";
+  el.querySelectorAll("[data-i]").forEach(c=>c.onchange=()=>{let dd=JSON.parse(localStorage.getItem("tv_done")||"[]");
+   dd=c.checked?[...new Set([...dd,+c.dataset.i])]:dd.filter(x=>x!==+c.dataset.i);
+   localStorage.setItem("tv_done",JSON.stringify(dd));draw()})};
+ el.querySelector("#reset").onclick=()=>{localStorage.removeItem("tv_done");draw()};
+ draw();
+});
+
+
+/* ===== CAMADA DIDÁTICA: problema → passo a passo → aplicação → exercícios → erros → checklist ===== */
+const EXT_IV={"7(9)":[0,4,7,10,14],"7(b9)":[0,4,7,10,13],"7(#9)":[0,4,7,10,15],"7(#11)":[0,4,7,10,18],"9":[0,4,7,10,14],"m9":[0,3,7,10,14],"13":[0,4,7,10,9],"7M(9)":[0,4,7,11,14],"m11":[0,3,7,10,14,17],"7sus4":[0,5,7,10]};
+function parseChord(sym){const m=sym.match(/^([A-G])(#|b)?(.*)$/);if(!m)return null;let pc=NOTES.indexOf(m[1]);if(m[2]==="#")pc++;if(m[2]==="b")pc--;const q=m[3]||"";const iv=EXT_IV[q]||(CHORDS[q]?CHORDS[q].iv:null);if(!iv)return null;return{root:((pc%12)+12)%12,iv,sym}}
+let didTimers=[];
+function stopDid(){didTimers.forEach(clearInterval);didTimers=[]}
+function playProgLoop(syms,bpm,el){
+ stopDid();const chords=syms.map(parseChord).filter(Boolean);if(!chords.length)return;
+ const beat=60000/(bpm||80);let i=0;
+ const tick=()=>{const c=chords[i%chords.length];playChord(chordMidis(c.root,c.iv,45));
+  if(el)el.querySelectorAll(".progCh").forEach((s,j)=>s.classList.toggle("onCh",j===i%chords.length));i++};
+ tick();didTimers.push(setInterval(tick,beat*2));
+}
+const DID={
+braco:{serve:"Você trava procurando nota no braço e decora desenho sem saber o que está tocando. Este módulo resolve: achar qualquer nota em qualquer lugar, rápido.",
+steps:["As cordas soltas são E A D G B e (Mi Lá Ré Sol Si Mi), da 6ª para a 1ª.","Cada casa sobe 1 semitom: E → F → F# → G...","Notas naturais (sem #) têm desenho fixo; ache primeiro E, A, D, G, B, F em cada corda.","Oitava: 2 cordas acima + 2 casas (exceto ao cruzar a corda B: +3 casas).","Casa 12 repete a corda solta, uma oitava acima."],
+app:{txt:"Aplicação — samba/pop: ache a tônica antes de cada acorde da progressão e toque só o baixo no tempo 1.",prog:["C7M","A7","Dm7","G7"],bpm:80},
+ex:[["Fácil — Caça às notas","60 BPM","Alguém (ou o app) fala uma nota; ache em 3 cordas diferentes sem olhar tabela.","Acertar 10 notas seguidas em menos de 5s cada."],["Médio — Oitavas","70 BPM","Toque C na 6ª corda, ache a oitava na 4ª, depois na 2ª. Repita com F, G, D.","Completar as 4 notas sem errar a casa."],["Difícil — Tônicas em movimento","90 BPM","Sobre o loop C7M–A7–Dm7–G7, toque só a tônica de cada acorde, mudando de região a cada volta.","4 voltas sem perder o tempo."]],
+erros:["Contar casas a partir da pestana e não da nota solta.","Esquecer que entre E–F e B–C não há #.","Decorar só a 6ª corda e travar nas outras."],
+check:["Acho qualquer nota natural nas 6 cordas","Sei usar a oitava para pular de região","Acho a tônica de um acorde em 2 lugares"],
+quiz:[["Qual nota fica na 5ª corda, casa 3?",["C","D","E","F"],0,"5ª corda solta é A; +3 semitons = C."],["Entre quais notas naturais NÃO há sustenido?",["C–D","E–F e B–C","F–G","A–B"],1,"E–F e B–C são semitons naturais."],["Casa 12 da 6ª corda é...",["E uma oitava acima","F","A","B"],0,"A casa 12 repete a corda solta."]],
+next:"Intervalos: agora que você acha notas, meça a distância entre elas."},
+intervalos:{serve:"Intervalo é a matéria-prima de acorde e escala. Quem enxerga intervalos monta qualquer acorde sem decorar desenho.",
+steps:["Conte semitons da nota grave para a aguda.","3 semitons = terça menor (humor menor); 4 = terça maior (humor maior).","7 semitons = quinta justa, a nota que sustenta o acorde.","10 = sétima menor (dominante/m7); 11 = sétima maior (7M).","No braço, o mesmo desenho de intervalo vale em qualquer lugar (cuidado ao cruzar a corda B)."],
+app:{txt:"Aplicação — monte um acorde novo: pegue a tônica, some terça e quinta e ouça a diferença maior × menor.",prog:["C","Cm","F","Fm"],bpm:70},
+ex:[["Fácil — Cantar antes de tocar","60 BPM","Toque a tônica, cante a terça maior, depois confira no braço. Repita com terça menor.","Acertar a altura cantada 8 de 10 vezes."],["Médio — Desenhos de quinta","80 BPM","Ache quintas justas a partir de C, G, D, A em regiões diferentes.","Sem contar casa por casa."],["Difícil — Sétimas","90 BPM","Sobre Dm7–G7–C7M, toque tônica e sétima de cada acorde.","Ouvir a sétima descendo por semitom na resolução."]],
+erros:["Confundir nome do intervalo com número de casas.","Achar que terça menor é 'terça com erro' — ela define o acorde menor.","Ignorar a corda B ao transportar desenhos."],
+check:["Reconheço 3ª menor/maior, 5ª e 7ª pelo som e pelo desenho","Monto tríade a partir de qualquer tônica"],
+quiz:[["C até Eb são quantos semitons?",["2","3","4","5"],1,"C→C#→D→Eb = 3, terça menor."],["Qual intervalo define acorde maior?",["Terça menor","Terça maior","Quinta diminuta","Sétima menor"],1,"4 semitons."],["G até F é...",["Sétima maior","Sétima menor","Sexta","Oitava"],1,"10 semitons: por isso G7 é dominante."]],
+next:"Acordes: junte intervalos e forme todos os acordes."},
+acordes:{serve:"Parar de decorar 200 desenhos: com a fórmula (1-3-5-7) você monta qualquer acorde em qualquer tom e região.",
+steps:["Comece pela tríade: tônica + terça (maior ou menor) + quinta.","Acrescente a sétima: 11 semitons = 7M, 10 = 7 ou m7.","Extensões 9, 11, 13 colorem sem mudar a função.","Alterações b5/#5/b9/#9 são tensão: use no dominante que vai resolver.","Escolha o desenho pela região e pelo baixo que a música pede."],
+app:{txt:"Aplicação — samba/MPB: I–VI–II–V com tétrades. Ouça como cada acorde empurra para o próximo.",prog:["C7M","A7","Dm7","G7","C6"],bpm:84},
+ex:[["Fácil — Montar sem desenho","60 BPM","Escolha um tom, monte 7M, m7, 7 e m7b5 só pela fórmula, em uma região.","Explicar cada nota em voz alta."],["Médio — Três regiões","75 BPM","Mesmo acorde (ex.: Dm7) em aberto, pestana forma E e forma A.","Trocar sem parar a mão direita."],["Difícil — Inversões com baixo melódico","90 BPM","C7M – C7M/E – F7M – G7, baixo subindo por grau conjunto.","Baixo audível e limpo em cada troca."]],
+erros:["Pestana com dedo reto demais: use a lateral do dedo e o polegar atrás do braço.","Tocar todas as cordas sempre: no samba, menos notas soa mais limpo.","Confundir 7 (dominante) com 7M."],
+check:["Monto qualquer tétrade pela fórmula","Tenho 3 desenhos para os acordes que mais uso","Uso inversão para o baixo cantar"],
+quiz:[["Fórmula do m7b5?",["1 b3 b5 b7","1 3 5 b7","1 b3 5 7M","1 3 #5 b7"],0,"Meio-diminuto: II do tom menor."],["Qual nota muda C7M para C7?",["A quinta","A sétima: B vira Bb","A terça","A tônica"],1,"7M=11 semitons, 7=10."],["Dim7 se repete a cada quantas casas?",["2","3","4","5"],1,"Simetria de terça menor."]],
+next:"Campo harmônico: quais acordes pertencem a cada tom."},
+campo:{serve:"Saber quais acordes combinam num tom para acompanhar de ouvido, transpor e compor sem chute.",
+steps:["Monte a escala maior do tom.","Empilhe terças sobre cada grau: nascem I7M, IIm7, IIIm7, IV7M, V7, VIm7, VIIm7b5.","Funções: tônica (I, VI) repousa; subdominante (IV, II) afasta; dominante (V, VII) pede volta.","No menor harmônico, o V vira dominante maior: é ele que puxa para o Im.","Transpor = manter os graus, trocar o tom."],
+app:{txt:"Aplicação — pop/samba: I–VI–II–V em Dó e depois pense os mesmos graus em Sol.",prog:["C7M","Am7","Dm7","G7"],bpm:84},
+ex:[["Fácil — Falar os graus","60 BPM","Em C maior, fale e toque I, II, V, I sem olhar a tabela.","Sem hesitar nos nomes dos acordes."],["Médio — Transpor","75 BPM","Leve I–VI–II–V para G, F e D usando o ciclo.","Manter a levada sem parar."],["Difícil — De ouvido","90 BPM","Ouça o loop e diga o grau de cada acorde antes de olhar.","Acertar 4 de 4 em dois tons."]],
+erros:["Achar que acorde fora do campo é proibido: dominante secundário é recurso, não erro.","Confundir relativa menor com tom menor paralelo.","Decorar acorde sem grau: transpor vira sofrimento."],
+check:["Monto o campo maior e menor de qualquer tom","Reconheço função tônica/subdominante/dominante"],
+quiz:[["II grau de C maior é...",["Dm7","D7","Em7","G7"],0,"D-F-A-C."],["V grau do menor harmônico é...",["m7","Dominante 7","7M","m7b5"],1,"A sétima maior da escala cria a terça maior do V."],["I–VI–II–V em G é...",["G7M Em7 Am7 D7","G7M C7M D7 G7","Gm7 Cm7 D7 Gm7","G7M Bm7 Em7 A7"],0,"Mesmos graus, outro tom."]],
+next:"Ciclo de quintas: o mapa para transpor e achar dominantes."},
+ciclo:{serve:"O ciclo organiza os tons e mostra, de relance, quem é V de quem — essencial para transpor e harmonizar.",
+steps:["Sentido horário: sobe uma quinta (C→G→D→A...), ganha um #.","Anti-horário: sobe uma quarta (C→F→Bb...), ganha um b.","Vizinhos do ciclo são tons próximos: poucos acidentes de diferença.","O acorde à esquerda (quarta acima) é o IV; à direita, o V.","Relativa menor fica no mesmo ponto do ciclo."],
+app:{txt:"Aplicação — cadeia de dominantes do samba: cada acorde é V do próximo.",prog:["E7","A7","D7","G7","C7M"],bpm:84},
+ex:[["Fácil — Recitar o ciclo","60 BPM","Fale C G D A E B F# e volte por quartas, tocando a tônica de cada um.","Sem consultar o desenho."],["Médio — V de quem?","75 BPM","Para Am7, Dm7, G7M, diga e toque o dominante de cada um.","Resposta em menos de 3s."],["Difícil — II–V–I pelo ciclo","90 BPM","Toque II–V–I descendo pelo ciclo: Dm7 G7 C7M, Cm7 F7 Bb7M...","4 tons seguidos sem parar."]],
+erros:["Girar o ciclo ao contrário ao procurar o V.","Esquecer a relativa menor ao transpor música menor."],
+check:["Sei a ordem das quintas e quartas","Acho o V de qualquer acorde de cabeça"],
+quiz:[["V de Dm7 é...",["G7","A7","C7","E7"],1,"A é quinta de D."],["Depois de G no ciclo das quintas vem...",["C","D","F","A"],1,"G→D."],["Relativa menor de F maior?",["Dm","Gm","Am","Cm"],0,"Mesma armadura: 1 bemol."]],
+next:"Escalas e modos: melodiar sobre cada acorde."},
+escalas:{serve:"Escolher a escala certa para cada acorde e frasear sem nota 'errada' — e saber quando a nota fora é tempero.",
+steps:["Cada acorde pede uma escala: m7→dórico, 7→mixolídio, 7M→jônio/lídio, m7b5→lócrio #2.","A nota característica do modo é o tempero: destaque-a.","Fraseie mirando notas do acorde nos tempos fortes; escala é caminho entre elas.","Pentatônica é atalho seguro; modos dão cor e direção.","No II–V–I, a escala muda com o acorde: dórico → mixolídio → jônio."],
+app:{txt:"Aplicação — II–V–I maior: ouça o loop e fraseie 2 compassos por acorde com a escala indicada no módulo.",prog:["Dm7","G7","C7M","C7M"],bpm:80},
+ex:[["Fácil — Uma posição, um acorde","60 BPM","Dórico de Ré sobre Dm7 em loop: só notas da escala, ritmo livre.","Não sair da posição por 2 minutos."],["Médio — Notas-alvo","75 BPM","Sobre G7, termine cada frase na terça (B) ou na sétima (F).","Frases resolvendo no tempo 1."],["Difícil — Troca de escala no II–V–I","90 BPM","Dórico→mixolídio→jônio sem parar, uma posição só.","Troca limpa a cada acorde."]],
+erros:["Subir e descer a escala como exercício na hora de frasear.","Usar pentatônica menor sobre acorde maior sem perceber o choque da b3.","Ignorar a nota característica do modo."],
+check:["Sei a escala de cada tipo de acorde","Fraseio mirando notas do acorde"],
+quiz:[["Sobre m7, a escala mais usada no samba/bossa é...",["Dórico","Frígio","Lídio","Tons inteiros"],0,"Sexta maior dá luz ao menor."],["Nota característica do lídio?",["b2","#4","b6","b7"],1,"Quarta aumentada."],["Sobre 7(b9), funciona...",["Diminuta semitom–tom","Pentatônica maior","Jônio","Hirajōshi"],0,"Contém b9, #9, #11 e 13."]],
+next:"CAGED/3NPS: ligar o braço inteiro sem buracos."},
+caged:{serve:"Ligar as regiões do braço: o mesmo acorde/escala em 5 formas que se encaixam como peças.",
+steps:["As 5 formas abertas C-A-G-E-D viram desenhos móveis com pestana.","Cada forma tem sua tônica em corda conhecida: ache-a primeiro.","Formas vizinhas se sobrepõem: o fim de uma é o começo da outra.","3NPS: 3 notas por corda para velocidade e frases longas.","Pratique ligando duas formas vizinhas antes de tentar as cinco."],
+app:{txt:"Aplicação — mesmo acorde, três regiões: ouça e depois toque C7M aberto, forma A e forma E.",prog:["C7M","F7M","G7","C7M"],bpm:76},
+ex:[["Fácil — Tônicas das formas","60 BPM","Para G maior, ache a tônica nas 5 formas sem tocar o acorde inteiro.","Nomear a corda da tônica em cada forma."],["Médio — Ligar vizinhas","75 BPM","Escala maior ligando forma E → forma D, ida e volta.","Sem buraco entre as formas."],["Difícil — 3NPS em semicolcheia","90 BPM","Escala maior 3NPS em 2 oitavas, palhetada alternada.","Regularidade antes de velocidade."]],
+erros:["Decorar forma sem saber onde está a tônica.","Pular direto para velocidade no 3NPS."],
+check:["Acho o mesmo acorde em 3 regiões","Ligo duas formas vizinhas de escala"],
+quiz:[["As formas CAGED são...",["C A G E D","5 escalas menores","5 ritmos","5 afinações"],0,"Formas abertas móveis."],["3NPS significa...",["3 notas por corda","3 acordes por tom","3 pestanas","3 oitavas"],0,"Three notes per string."],["Para transportar a forma, você move...",["A pestana e mantém o desenho","Só a tônica","As cordas soltas"],0,"O desenho é móvel."]],
+next:"Arpejos: as notas do acorde como melodia."},
+arpejos:{serve:"Arpejo é o acorde tocado nota a nota: é como você fraseia mirando o acorde, faz baixaria e desenha melodia que 'encaixa'.",
+steps:["Acorde blocado = notas juntas; arpejo = as mesmas notas em sequência; escala = caminho com notas de passagem.","Monte pela fórmula: 1-3-5-7 do acorde escolhido.","Ache o desenho na região e toque subindo/descendo com metrônomo.","Padrões: 1-3-5-7, 3-5-7-9, começando na terça/quinta/sétima (inversões melódicas).","Sobre a progressão, troque o arpejo junto com o acorde: notas-alvo nos tempos fortes."],
+app:{txt:"Aplicação — samba I–VI–II–V: arpeje cada acorde no loop, 4 notas por acorde.",prog:["C7M","A7","Dm7","G7"],bpm:80},
+ex:[["Fácil — Arpejo em uma posição","60 BPM","Dm7 subindo e descendo, 1 nota por tempo, cantando os graus 1-b3-5-b7.","Sem olhar os dedos na descida."],["Médio — Inversões melódicas","75 BPM","Mesmo arpejo começando na terça, depois na quinta, depois na sétima.","Manter o pulso nas três entradas."],["Difícil — Arpejo sobre II–V–I","90 BPM","Um arpejo por acorde, ligando a última nota à mais próxima do próximo arpejo.","Ligação por grau conjunto sempre que possível."]],
+erros:["Tocar arpejo rápido e sujo: limpe cada nota antes de acelerar.","Sweep sem abafar as cordas vizinhas.","Arpejar sem saber o grau de cada nota."],
+check:["Arpejo 7M, m7, 7, m7b5 e dim7 em 2 regiões","Troco o arpejo junto com a progressão","Uso arpejo como nota-alvo e escala como caminho"],
+quiz:[["Arpejo de Dm7 é...",["D F A C","D E F G","D F# A C","D F A B"],0,"1 b3 5 b7."],["Diferença arpejo × escala?",["Arpejo usa só notas do acorde","Arpejo é mais rápido","Escala não tem tônica"],0,"Escala inclui notas de passagem."],["Dim7 se repete a cada...",["3 casas","2 casas","5 casas"],0,"Simetria de terça menor."]],
+next:"Samba: ritmo, baixaria e harmonia juntos."},
+samba:{serve:"Juntar levada, baixaria e harmonia: o violão vira percussão e baixo ao mesmo tempo.",
+steps:["Polegar marca o baixo nos tempos fortes; dedos/palheta no contratempo.","Levada tradicional: baixo–acorde–baixo–acorde com síncope.","Baixaria liga acordes por grau conjunto e cromatismo.","Diminuto de passagem colore a ligação I→IIm e V→I.","Dominantes secundários (VI7, III7) empurram a harmonia."],
+app:{txt:"Aplicação — I–VI–II–V com cara de samba. Ouça o loop e entre com a levada tradicional.",prog:["C7M","A7","Dm7","G7","C6"],bpm:92},
+ex:[["Fácil — Levada em um acorde","70 BPM","Só C7M: baixo no 1 e 3, acorde sincopado, 2 minutos sem acelerar.","Pulso firme gravado no celular."],["Médio — Baixaria simples","84 BPM","C7M – C#dim7 – Dm7 – G7 com baixo subindo.","Baixo audível em cada troca."],["Difícil — Partido-alto","100 BPM","Levada de partido sobre I–VI–II–V em dois tons.","Síncope limpa sem perder o baixo."]],
+erros:["Acelerar nas trocas difíceis.","Baixo fraco: no samba o polegar é o surdo.","Acorde cheio demais abafando a levada."],
+check:["Seguro levada tradicional e partido-alto","Faço baixaria com diminuto de passagem"],
+quiz:[["Diminuto de passagem clássico no samba liga...",["I ao IIm","IV ao V","I ao IV"],0,"Ex.: C7M – C#dim7 – Dm7."],["Final clássico de samba é acorde...",["6","dim7","sus4"],0,"Ex.: C6."],["Quem marca o baixo na levada?",["Polegar","Indicador","Palheta sempre"],0,"Polegar nos tempos fortes."]],
+next:"Músicas: aplicar tudo em repertório de verdade."},
+musicas:{serve:"Teoria só vira música tocando música: repertório fácil para consolidar troca de acorde, ritmo e ouvido.",
+steps:["Escolha pelo nível: 2–3 acordes primeiro.","Ouça o loop e toque junto devagar, sem parar nas trocas.","Identifique os graus da progressão: é o campo harmônico em ação.","Suba o BPM de 5 em 5 só quando estiver limpo.","Transponha uma música conhecida para outro tom pelo ciclo."],
+app:{txt:"Aplicação — loop de 4 acordes abertos, base de dezenas de músicas pop/MPB.",prog:["G","D","Em","C"],bpm:84},
+ex:[["Fácil — Sem parar","70 BPM","Uma música de 3 acordes inteira sem interromper a mão direita.","Erro não para a música."],["Médio — Graus de ouvido","84 BPM","Ouça uma progressão do módulo e diga os graus.","Acertar a função de cada acorde."],["Difícil — Transpor","90 BPM","Leve uma música de G para C e para D.","Mesma levada nos três tons."]],
+erros:["Parar a cada erro em vez de seguir o pulso.","Só tocar no tom original.","Acelerar antes de limpar as trocas."],
+check:["Toco 5 músicas sem parar","Sei os graus das progressões que toco"],
+quiz:[["G–D–Em–C em graus é...",["I V VIm IV","I IV V I","IIm V I"],0,"Campo de Sol maior."],["Para transpor, o que se mantém?",["Os graus","Os desenhos abertos","O BPM"],0,"Graus iguais, tom novo."],["Melhor treino de troca de acorde?",["Mão direita sem parar, devagar","Parar e corrigir cada erro","Só velocidade"],0,"Pulso primeiro."]],
+next:"Ouvido: reconhecer sem olhar."},
+ouvido:{serve:"Tirar música de ouvido e improvisar com intenção: reconhecer intervalo e qualidade do acorde pelo som.",
+steps:["Associe cada intervalo a uma referência melódica conhecida.","Ouça primeiro a cor: maior × menor × dominante × 7M.","Cante a nota antes de conferir no braço.","Pouco por dia: 10 intervalos bem ouvidos valem mais que 100 no chute.","Aplique: ouça uma progressão e cante a tônica de cada acorde."],
+app:{txt:"Aplicação — ouça II–V–I e cante a tônica de cada acorde junto com o loop.",prog:["Dm7","G7","C7M"],bpm:72},
+ex:[["Fácil — Maior ou menor?","—","10 acordes do treinador, só classificar a cor.","8 de 10 certos."],["Médio — Intervalos cantados","—","Ouça, cante de volta, depois responda no quiz.","Cantar antes de clicar."],["Difícil — Progressão de ouvido","80 BPM","Ouça um loop do módulo de músicas e escreva os graus.","Conferir depois no app."]],
+erros:["Responder no chute sem cantar.","Treinar só com o mesmo tom e mesma oitava."],
+check:["Distingo 7M, m7 e 7 pelo som","Reconheço terça, quinta e sétima"],
+quiz:[["Som 'pedindo resolução' é típico de...",["Dominante 7","7M","m6"],0,"Trítono interno do V7."],["Terça menor soa...",["Melancólica","Alegre","Suspensa"],0,"Define o acorde menor."],["Melhor forma de fixar intervalo?",["Cantar de volta","Decorar a tabela","Tocar rápido"],0,"Voz liga ouvido e braço."]],
+next:"Progresso: plano semanal para manter a trilha."},
+progresso:{serve:"Constância vence intensidade: plano curto e diário para percorrer a trilha sem travar.",
+steps:["Siga a ordem da trilha: braço → intervalos → acordes → campo → ciclo → escalas → CAGED → arpejos → samba → músicas → ouvido.","20 minutos por dia: 5 técnica, 5 teoria aplicada, 5 repertório, 5 ouvido.","Marque o módulo só quando fizer os 3 exercícios dele.","Revisite o módulo anterior 1x por semana.","Grave 1 minuto por semana e compare."],
+app:{txt:"Aplicação — revisão da semana em um loop só: II–V–I com arpejo e levada de samba.",prog:["Dm7","G7","C7M","A7"],bpm:84},
+ex:[["Fácil — Semana 1","60–70 BPM","Braço + intervalos, 20 min/dia.","5 dias na semana."],["Médio — Semanas 2–3","75–85 BPM","Acordes, campo e ciclo com transposição.","II–V–I em 4 tons."],["Difícil — Semana 4 em diante","85–100 BPM","Escalas, arpejos, samba e repertório.","Tocar 2 músicas com levada e baixaria."]],
+erros:["Estudar só o que já sabe.","Pular o metrônomo.","Marcar módulo sem fazer os exercícios."],
+check:["Tenho horário fixo de estudo","Gravo e comparo minha evolução"],
+quiz:[["Ordem certa da trilha?",["Braço → intervalos → acordes → campo","Samba → braço → ouvido","Escalas antes das notas"],0,"Base antes de aplicação."],["20 min todo dia ou 2h no domingo?",["20 min todo dia","2h no domingo","Tanto faz"],0,"Constância fixa."]],
+next:"Volte ao braço e suba o nível de cada exercício."}
+};
+function appendDidactic(m,el){
+ const d=DID[m.id];if(!d)return;
+ const sec=document.createElement("div");sec.className="didactic";
+ let h=`<hr><h3>🎯 Para que serve</h3><p class="lead">${d.serve}</p>`;
+ h+=`<h3>🧭 Passo a passo</h3><ol>${d.steps.map(s=>`<li>${s}</li>`).join("")}</ol>`;
+ h+=`<h3>🎵 Exemplo de aplicação</h3><p>${d.app.txt}</p><div class="controls"><span>${d.app.prog.map(c=>`<span class="progCh">${c}</span>`).join(" → ")}</span>
+ <button class="act" data-didloop>▶ Ouvir em loop (${d.app.bpm} BPM)</button><button class="sec" data-didstop>■ Parar</button></div>`;
+ h+=`<h3>🏋️ Exercícios guiados</h3><div class="grid">${d.ex.map((e,i)=>`<div class="box"><b>${e[0]}</b><br><span class="mut">Metrônomo: ${e[1]}</span><p>${e[2]}</p><p><b>Consegui quando:</b> ${e[3]}</p>
+ <button class="sec" data-ref="${i}">▶ Ouvir referência</button></div>`).join("")}</div>`;
+ h+=`<h3>❓ Quiz rápido</h3><div data-quiz></div><p class="mut" data-score></p>`;
+ h+=`<h3>⚠️ Erros comuns</h3><ul>${d.erros.map(e=>`<li>${e}</li>`).join("")}</ul>`;
+ h+=`<h3>✅ Checklist do módulo</h3>${d.check.map(c=>`<p><label><input type="checkbox" data-check> ${c}</label></p>`).join("")}`;
+ h+=`<div class="box"><b>➡️ Próximo passo:</b> ${d.next}</div>`;
+ sec.innerHTML=h;el.appendChild(sec);
+ const loopBtn=sec.querySelector("[data-didloop]");
+ loopBtn.onclick=()=>playProgLoop(d.app.prog,d.app.bpm,sec);
+ sec.querySelector("[data-didstop]").onclick=stopDid;
+ sec.querySelectorAll("[data-ref]").forEach(b=>b.onclick=()=>playProgLoop(d.app.prog,d.app.bpm,sec));
+ const qz=sec.querySelector("[data-quiz]");let answered=0,correct=0;
+ qz.innerHTML=d.quiz.map((q,qi)=>`<div class="box" style="margin:.6rem 0"><p><b>${qi+1}.</b> ${q[0]}</p>
+  <div class="controls">${q[1].map((o,oi)=>`<button class="sec" data-q="${qi}" data-o="${oi}">${o}</button>`).join("")}</div>
+  <p data-fb="${qi}"></p></div>`).join("");
+ qz.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{
+  const qi=+b.dataset.q,oi=+b.dataset.o,q=d.quiz[qi],fb=qz.querySelector(`[data-fb="${qi}"]`);
+  if(fb.dataset.done)return;fb.dataset.done=1;answered++;
+  if(oi===q[2]){correct++;fb.innerHTML="✅ <b>Certo!</b> "+q[3]}else{fb.innerHTML="❌ <b>Quase:</b> "+q[3]}
+  const store=JSON.parse(localStorage.getItem("tv_quiz")||"{}");store[m.id]={answered,correct};
+  localStorage.setItem("tv_quiz",JSON.stringify(store));
+  sec.querySelector("[data-score]").textContent=`Placar deste módulo: ${correct}/${answered} (salvo neste aparelho)`;
+ });
+ const store=JSON.parse(localStorage.getItem("tv_quiz")||"{}");
+ if(store[m.id])sec.querySelector("[data-score]").textContent=`Placar anterior: ${store[m.id].correct}/${store[m.id].answered}`;
+}
+/* ===== MÓDULO ARPEJOS ===== */
+const ARP_QUAL=[["","Maior"],["m","Menor"],["dim","Diminuto"],["aug","Aumentado"],["7M","7M"],["m7","m7"],["7","Dominante 7"],["m7b5","Meio-diminuto"],["dim7","Diminuto 7"],["m7M","m7M"],["6","Sexta"],["m6","m6"],["add9","Add9"],["9","9"]];
+module("arpejos","R · Arpejos",el=>{
+ el.innerHTML=`<h2>Arpejos: o acorde como melodia</h2>
+ <p class="lead">Acorde blocado = notas juntas. <b>Arpejo</b> = as mesmas notas uma a uma. Escala = arpejo + notas de passagem. Quem domina arpejo fraseia mirando o acorde.</p>
+ <div class="controls">${rootSelect("rArp")}<label>Qualidade <select id="arpQ">${ARP_QUAL.map(q=>`<option value="${q[0]}">${q[1]}</option>`).join("")}</select></label>
+ <label>Região <select id="arpReg"><option value="0">Aberta / casa 0–5</option><option value="5">Meio / casa 5–9</option><option value="9">Aguda / casa 9–14</option></select></label></div>
+ <div id="arpInfo"></div><div id="arpBoard"></div>
+ <div class="controls"><button class="act" id="arpUp">▶ Subindo e descendo</button>
+ <button class="sec" id="arpPat">▶ Padrão 1-3-5-7-9</button>
+ <button class="sec" id="arpInv">▶ Começando na terça/quinta/sétima</button></div>
+ <h3>Técnica: três jeitos de tocar</h3>
+ <div class="grid">
+ <div class="box"><b>Dedos (violão/samba)</b><br>Polegar nos baixos (6ª/5ª), indicador/médio/anular nas cordas agudas. É o jeito do samba e da bossa: arpejo vira acompanhamento.</div>
+ <div class="box"><b>Palhetada alternada</b><br>Baixo-cima-baixo-cima sem exceção, metrônomo lento. Precisão e fraseado de jazz/rock.</div>
+ <div class="box"><b>Sweep picking</b><br>Uma palhetada varrendo as cordas na subida e outra na descida, abafando cada nota ao sair. Só depois do arpejo limpo devagar.</div>
+ </div>
+ <h3>Arpejo sobre progressões</h3>
+ <p>Troque o arpejo junto com o acorde e ligue pela nota mais próxima. Ouça o loop e toque 4 notas por acorde:</p>
+ <div class="controls">
+ <button class="sec" data-arpprog="Dm7,G7,C7M,C7M">II–V–I maior</button>
+ <button class="sec" data-arpprog="Dm7b5,G7,Cm7,Cm7">II–V–I menor</button>
+ <button class="sec" data-arpprog="C7M,A7,Dm7,G7">Samba I–VI–II–V</button>
+ <button class="sec" data-arpprog="A7,D7,A7,E7">Blues</button>
+ <button class="sec" id="arpStop">■ Parar</button></div>
+ <p class="mut">Combinando: use o arpejo como nota-alvo nos tempos fortes e a escala do módulo 2 como caminho entre um alvo e outro.</p>`;
+ const draw=()=>{
+  const q=el.querySelector("#arpQ").value,reg=+el.querySelector("#arpReg").value;
+  const iv=(EXT_IV[q]||CHORDS[q].iv);
+  const notes=iv.map(s=>pcName(rootPc+s));
+  el.querySelector("#arpInfo").innerHTML=`<p class="big">${pcName(rootPc)}${q} — notas: ${notes.join(" · ")}</p><p class="mut">Fórmula em semitons: ${iv.join(" – ")}. Cor por função no braço: tônica, terça, quinta, sétima/extensão.</p>`;
+  const hl=chordHighlight(rootPc,iv);
+  el.querySelector("#arpBoard").innerHTML=fretboard(hl,reg+5,false)+legend();
+  bindBoard(el.querySelector("#arpBoard"));
+  const seq=iv.map(s=>48+((rootPc+s)%12)+(s>=12?12:0)).sort((a,b)=>a-b);
+  el.querySelector("#arpUp").onclick=()=>playSeq([...seq,...[...seq].reverse().slice(1)],.34);
+  el.querySelector("#arpPat").onclick=()=>{const ext=[...iv,14].map(s=>48+((rootPc+s)%12)+(s>=12?12:0));playSeq(ext,.3)};
+  el.querySelector("#arpInv").onclick=()=>{seq.slice(1).forEach((_,i)=>playSeq([...seq.slice(i+1),...seq.slice(0,i+1).map(m=>m+12)],.3))};
+ };
+ el.querySelector("#rArp").onchange=e=>{rootPc=+e.target.value;draw()};
+ el.querySelector("#arpQ").onchange=draw;el.querySelector("#arpReg").onchange=draw;
+ el.querySelectorAll("[data-arpprog]").forEach(b=>b.onclick=()=>{
+  stopDid();const syms=b.dataset.arpprog.split(",");let i=0;
+  const tick=()=>{const c=parseChord(syms[i%syms.length]);if(c){const seq=c.iv.map(s=>48+((c.root+s)%12)+(s>=12?12:0)).sort((a,b)=>a-b);playSeq(seq,.36)}i++};
+  tick();didTimers.push(setInterval(tick,1800));
+ });
+ el.querySelector("#arpStop").onclick=stopDid;
+ draw();
+});
+
+/* NAVEGAÇÃO */
+const nav=document.getElementById("nav"),main=document.getElementById("main");
+MODULES.forEach((m,i)=>{
+ const b=document.createElement("button");b.textContent=m.title;b.dataset.i=i;
+ b.onclick=()=>show(i);nav.appendChild(b);
+ const s=document.createElement("section");s.id="sec-"+m.id;main.appendChild(s);m.el=s;m.render(s);appendDidactic(m,s)});
+function show(i){MODULES.forEach((m,j)=>{m.el.classList.toggle("on",i===j);
+ nav.children[j].classList.toggle("on",i===j)});window.scrollTo({top:0,behavior:"smooth"})}
+show(0);
+document.addEventListener("keydown",e=>{
+ if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;
+ const n=parseInt(e.key,10);
+ if(!isNaN(n)){const i=n===0?MODULES.length-1:n-1;if(MODULES[i])show(i)}
+ if(e.key==="ArrowRight"||e.key==="ArrowLeft"){rootPc=(rootPc+(e.key==="ArrowRight"?7:5))%12;
+  document.querySelectorAll("select[id^=r]").forEach(s=>{s.value=rootPc;s.dispatchEvent(new Event("change"))})}
+ if(e.key==="m"||e.key==="M"){const i=MODULES.findIndex(m=>m.id==="musicas");if(i>=0)show(i)}
+ if(e.key==="e"||e.key==="E"){const i=MODULES.findIndex(m=>m.id==="escalas");if(i>=0)show(i)}
+ if(e.key==="r"||e.key==="R"){const i=MODULES.findIndex(m=>m.id==="arpejos");if(i>=0)show(i)}
+ if(e.key==="a"||e.key==="A"){const i=MODULES.findIndex(m=>m.id==="acordes");if(i>=0)show(i)}
+ if(e.key===" "){e.preventDefault();playChord(chordMidis(rootPc,CHORDS["7M"].iv))}
+});
+</script>
+</body>
+</html>
