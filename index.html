@@ -592,7 +592,7 @@ module("campo","5 · Campo harmônico",el=>{
  <button class="sec" data-cad="1,6,2,5">I – VI – II – V</button>
  <button class="sec" data-cad="6,4,1,5">VI – IV – I – V</button>
  </div><p class="mut">Clique e ouça a história: sair de casa, criar tensão e voltar.</p>`;
- const MAJ=[["I","7M",[0,4,7,11],"Tônica"],["II","m7",[0,3,7,10],"Subdominante"],["III","m7",[0,3,7,10],"Tônica"],["IV","7M",[0,4,7,11],"Subdominante"],["V","7",[0,4,7,10],"Dominante"],["VI","m7",[0,3,7,10],"Tônica"],["VII","m7b5",[0,3,6,10],"Dominante"]];
+ const MAJ=[["I","7M",[0,4,7,11],"Tônica","","Maior"],["II","m7",[0,3,7,10],"Subdominante","m","Menor"],["III","m7",[0,3,7,10],"Tônica","m","Menor"],["IV","7M",[0,4,7,11],"Subdominante","","Maior"],["V","7",[0,4,7,10],"Dominante","","Maior"],["VI","m7",[0,3,7,10],"Tônica","m","Menor"],["VII","m7b5",[0,3,6,10],"Dominante","°","Diminuto"]];
  const MIN=[["I","m7M",[0,3,7,11],"Tônica"],["II","m7b5",[0,3,6,10],"Subdominante"],["III","7M(#5)",[0,4,8,11],"Tônica"],["IV","m7",[0,3,7,10],"Subdominante"],["V","7",[0,4,7,10],"Dominante"],["VI","7M",[0,4,7,11],"Subdominante"],["VII","dim7",[0,3,6,9],"Dominante"]];
  const draw=()=>{const menor=el.querySelector("#mode").value==="menor";
   const steps=menor?SCALES.menorHarm.steps:SCALES.maior.steps,defs=menor?MIN:MAJ;
@@ -632,13 +632,16 @@ module("ciclo","6 · Ciclo de quintas",el=>{
  const order=[0,7,2,9,4,11,6,1,8,3,10,5];
  const ARM={0:"nenhum acidente",7:"1 sustenido (F#)",2:"2 sustenidos (F# C#)",9:"3 sustenidos (F# C# G#)",4:"4 sustenidos (F# C# G# D#)",11:"5 sustenidos (F# C# G# D# A#)",6:"6 sustenidos / 6 bemóis (F# C# G# D# A# E# ou Bb Eb Ab Db Gb Cb)",1:"5 bemóis (Bb Eb Ab Db Gb)",8:"4 bemóis (Bb Eb Ab Db)",3:"3 bemóis (Bb Eb Ab)",10:"2 bemóis (Bb Eb)",5:"1 bemol (Bb)"};
  const MAJ=[["I","7M",[0,4,7,11],"Tônica"],["II","m7",[0,3,7,10],"Subdominante"],["III","m7",[0,3,7,10],"Tônica"],["IV","7M",[0,4,7,11],"Subdominante"],["V","7",[0,4,7,10],"Dominante"],["VI","m7",[0,3,7,10],"Tônica"],["VII","m7b5",[0,3,6,10],"Dominante"]];
- const MINN=[["I","m7",[0,3,7,10],"Tônica"],["II","m7b5",[0,3,6,10],"Subdominante"],["III","7M",[0,4,7,11],"Tônica"],["IV","m7",[0,3,7,10],"Subdominante"],["V","m7",[0,3,7,10],"Dominante (natural)"],["VI","7M",[0,4,7,11],"Subdominante"],["VII","7",[0,4,7,10],"Dominante (natural)"]];
+ const MINN=[["I","m7",[0,3,7,10],"Tônica","m","Menor"],["II","m7b5",[0,3,6,10],"Subdominante","°","Diminuto"],["III","7M",[0,4,7,11],"Tônica","","Maior"],["IV","m7",[0,3,7,10],"Subdominante","m","Menor"],["V","m7",[0,3,7,10],"Dominante (natural)","m","Menor"],["VI","7M",[0,4,7,11],"Subdominante","","Maior"],["VII","7",[0,4,7,10],"Dominante (natural)","","Maior"]];
  const STEPS_MAJ=[0,2,4,5,7,9,11],STEPS_MIN=[0,2,3,5,7,8,10];
  function campoTable(titulo,tonica,steps,defs){
-   let h=`<h3>${titulo}</h3><table><tr><th>Grau</th><th>Acorde</th><th>Notas do acorde</th><th>Função</th><th>Ouvir</th></tr>`;
+   const cor={"Maior":"#ffd166","Menor":"#4cc9f0","Diminuto":"#ef476f"};
+   let h=`<h3>${titulo}</h3><p class="small">Respeitando o campo harmônico: <span style="color:#ffd166">● Maior</span> · <span style="color:#4cc9f0">● Menor</span> · <span style="color:#ef476f">● Diminuto</span> — o tipo vem da terça e da quinta de cada grau (maior = 3+5, menor = ♭3+5, diminuto = ♭3+♭5).</p><table><tr><th>Grau</th><th>Tríade (tipo)</th><th>Tétrade</th><th>Notas do acorde</th><th>Função</th><th>Ouvir tríade</th><th>Ouvir tétrade</th></tr>`;
    defs.forEach((d,i)=>{const r=(tonica+steps[i])%12;
-     h+=`<tr><td><b>${d[0]}</b></td><td class="big" style="font-size:1.1rem">${pcName(r)}${d[1]}</td><td>${d[2].map(x=>pcName(r+x)).join(" – ")}</td><td>${d[3]}</td><td><button class="sec" data-cycplay="${r}|${d[2].join(",")}">▶</button></td></tr>`});
-   return h+"</table>";
+     const tri=d[2].slice(0,3);
+     h+=`<tr><td><b>${d[0]}</b></td><td class="big" style="font-size:1.1rem;color:${cor[d[5]]}">${pcName(r)}${d[4]} <span class="small">(${d[5]})</span></td><td class="big" style="font-size:1.1rem">${pcName(r)}${d[1]}</td><td>${d[2].map(x=>pcName(r+x)).join(" – ")}</td><td>${d[3]}</td><td><button class="sec" data-cycplay="${r}|${tri.join(",")}">▶</button></td><td><button class="sec" data-cycplay="${r}|${d[2].join(",")}">▶</button></td></tr>`});
+   const resumo=defs.map((d,i)=>pcName(tonica+steps[i])+d[4]).join(" · ");
+   return h+`</table><p class="small"><b>Resumo das tríades:</b> ${resumo}</p>`;
  }
  function draw(){
    let svg='<svg viewBox="0 0 420 420" style="max-width:440px;width:100%">';
